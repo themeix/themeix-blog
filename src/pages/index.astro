@@ -13,9 +13,6 @@ const posts = await getPublishedPosts();
 const authorsMap = await getAuthorsMap();
 const tagsMap = await getTagsMap();
 
-const featuredPost = posts[0];
-const otherPosts = posts.slice(1);
-
 // Top tags by post count
 const tagCounts = new Map<string, number>();
 for (const p of posts) {
@@ -25,15 +22,12 @@ for (const p of posts) {
 }
 const topTags = Array.from(tagCounts.entries())
   .sort((a, b) => b[1] - a[1])
-  .slice(0, 10)
+  .slice(0, 7)
   .map(([slug, count]) => ({
     slug,
     count,
     name: tagsMap.get(slug)?.name || slug,
   }));
-
-const featuredAuthor = featuredPost ? authorsMap.get(featuredPost.data.author) : undefined;
-const featuredTags = featuredPost ? resolvePostTags(featuredPost.data.tags, tagsMap) : [];
 ---
 
 <BaseLayout
@@ -43,30 +37,29 @@ const featuredTags = featuredPost ? resolvePostTags(featuredPost.data.tags, tags
   schemaType="WebSite"
   breadcrumbs={[{ name: 'Home', url: 'https://themeix.com/' }, { name: 'Blog', url: 'https://themeix.com/blog/' }]}
 >
-  <!-- Hero Section -->
-  <section class="bg-themeix-gradient border-b border-slate-100 py-14 md:py-20">
+  <!-- Compact Hero + Search Toolbar -->
+  <section class="bg-themeix-gradient border-b border-slate-100 py-8 md:py-10">
     <div class="max-w-[1280px] mx-auto px-[15px]">
-      <div class="max-w-3xl">
-        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#e2e7ff] text-[#2e4dfe] text-xs font-bold uppercase tracking-wider mb-5">
-          Themeix Editorial
-        </span>
-        <h1 class="text-4xl md:text-5xl lg:text-[54px] font-bold text-[#001f3f] leading-[1.12] mb-5">
-          Web Design, Ghost CMS &amp; Digital Growth Insights
-        </h1>
-        <p class="text-lg text-[#5c6671] leading-relaxed mb-8">
-          Practical tutorials, theme customization guides, and performance strategies for creators, publishers, and developers.
-        </p>
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <h1 class="text-3xl md:text-4xl font-bold text-[#001f3f] leading-tight mb-2">
+            Themeix Blog &amp; Insights
+          </h1>
+          <p class="text-[15px] md:text-base font-medium text-[#475569]">
+            Tutorials, Ghost CMS guides, and web design strategies for modern publishers.
+          </p>
+        </div>
 
-        <!-- Search input -->
-        <div class="relative max-w-md">
+        <!-- Compact Inline Search -->
+        <div class="relative w-full lg:w-80 shrink-0">
           <input
             id="blog-search"
             type="search"
-            placeholder="Search articles, Ghost tutorials, SEO..."
-            class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white border border-slate-200 text-[#001f3f] placeholder:text-slate-400 focus:outline-none focus:border-[#2e4dfe] focus:ring-2 focus:ring-[#2e4dfe]/15 shadow-sm"
+            placeholder="Search articles..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-medium text-[#001f3f] placeholder:text-slate-400 focus:outline-none focus:border-[#2e4dfe] focus:ring-2 focus:ring-[#2e4dfe]/15"
           />
           <svg
-            class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+            class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -81,14 +74,13 @@ const featuredTags = featuredPost ? resolvePostTags(featuredPost.data.tags, tags
         </div>
       </div>
 
-      <!-- Popular Tags -->
-      <div class="flex flex-wrap items-center gap-2.5 mt-8">
-        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 mr-1">Topics:</span>
+      <!-- Compact Topic Pills -->
+      <div class="flex flex-wrap items-center gap-2 mt-5">
         {
           topTags.map((tag) => (
             <a
               href={`/blog/tag/${tag.slug}/`}
-              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-[#001f3f] hover:border-[#2e4dfe] hover:text-[#2e4dfe] transition-colors"
+              class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-white/90 border border-slate-200/80 text-[#001f3f] hover:border-[#2e4dfe] hover:text-[#2e4dfe] transition-colors"
             >
               <span>{tag.name}</span>
               <span class="text-slate-400">({tag.count})</span>
@@ -97,7 +89,7 @@ const featuredTags = featuredPost ? resolvePostTags(featuredPost.data.tags, tags
         }
         <a
           href="/blog/tags/"
-          class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#2e4dfe] hover:underline"
+          class="inline-flex items-center px-2.5 py-1 text-xs font-semibold text-[#2e4dfe] hover:underline"
         >
           All tags &rarr;
         </a>
@@ -105,78 +97,12 @@ const featuredTags = featuredPost ? resolvePostTags(featuredPost.data.tags, tags
     </div>
   </section>
 
-  <!-- Featured Post -->
-  {
-    featuredPost && (
-      <section id="featured-section" class="max-w-[1280px] mx-auto px-[15px] pt-12">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white rounded-[24px] border border-slate-200/80 p-5 md:p-8 shadow-sm hover:shadow-xl hover:shadow-[#2e4dfe]/5 transition-all">
-          <a
-            href={`/blog/${featuredPost.id}/`}
-            class="lg:col-span-7 block aspect-[2/1] rounded-2xl overflow-hidden bg-[#f5f5f7]"
-          >
-            <img
-              src={featuredPost.data.featuredImage || '/blog/images/logo.png'}
-              alt={featuredPost.data.featuredImageAlt || featuredPost.data.title}
-              class="w-full h-full object-cover object-center hover:scale-[1.02] transition-transform duration-500"
-            />
-          </a>
-          <div class="lg:col-span-5 space-y-4">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#2e4dfe] text-white">
-                Latest
-              </span>
-              {featuredTags.slice(0, 2).map((t) => (
-                <a
-                  href={`/blog/tag/${t.slug}/`}
-                  class="px-3 py-1 rounded-full text-xs font-semibold bg-[#f2f4fb] text-[#2e4dfe] hover:bg-[#e2e7ff]"
-                >
-                  {t.name}
-                </a>
-              ))}
-            </div>
-            <h2 class="text-2xl md:text-3xl font-bold text-[#001f3f] leading-tight hover:text-[#2e4dfe] transition-colors">
-              <a href={`/blog/${featuredPost.id}/`}>{featuredPost.data.title}</a>
-            </h2>
-            <p class="text-[15px] font-medium text-[#475569] leading-relaxed line-clamp-3">
-              {featuredPost.data.description}
-            </p>
-            <div class="flex items-center justify-between pt-3 text-sm font-medium text-[#475569]">
-              {featuredAuthor && (
-                <a
-                  href={`/blog/author/${featuredAuthor.slug}/`}
-                  class="inline-flex items-center gap-2.5 font-semibold text-[#001f3f] hover:text-[#2e4dfe]"
-                >
-                  <img
-                    src={featuredAuthor.avatar}
-                    alt={featuredAuthor.name}
-                    width="32"
-                    height="32"
-                    class="w-8 h-8 rounded-full object-cover border border-slate-200"
-                  />
-                  <span>{featuredAuthor.name}</span>
-                </a>
-              )}
-              <span>
-                {featuredPost.data.pubDate.toLocaleDateString('en-US', {
-                  year: 'numeric',
-                  month: 'short',
-                  day: 'numeric',
-                })}{' '}
-                &middot; {estimateReadingTime(featuredPost.body)}
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-    )
-  }
-
-  <!-- All Posts Grid -->
-  <section class="max-w-[1280px] mx-auto px-[15px] pt-12">
-    <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+  <!-- 3-Column Borderless Blog Grid -->
+  <section class="max-w-[1280px] mx-auto px-[15px] pt-10">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-7">
       <div class="flex items-center gap-3">
-        <h2 id="articles-heading" class="text-2xl md:text-3xl font-bold text-[#001f3f]">
-          All Articles <span class="text-slate-400 font-medium text-lg">({posts.length})</span>
+        <h2 id="articles-heading" class="text-xl md:text-2xl font-bold text-[#001f3f]">
+          Latest Articles <span class="text-slate-400 font-medium text-base">({posts.length})</span>
         </h2>
         <button
           id="clear-search-btn"
@@ -191,16 +117,14 @@ const featuredTags = featuredPost ? resolvePostTags(featuredPost.data.tags, tags
       </a>
     </div>
 
-    <div id="posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+    <div id="posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-11">
       {
-        posts.map((post, idx) => {
+        posts.map((post) => {
           const author = authorsMap.get(post.data.author);
           const tags = resolvePostTags(post.data.tags, tagsMap);
-          const isFeatured = idx === 0;
           return (
             <div
-              class:list={['post-item', isFeatured && 'hidden']}
-              data-featured={isFeatured ? 'true' : 'false'}
+              class="post-item"
               data-search={`${post.data.title} ${post.data.description} ${post.id.replace(/-/g, ' ')} ${tags.map((t) => t.name).join(' ')} ${author?.name || ''}`.toLowerCase()}
             >
               <PostCard
@@ -229,7 +153,6 @@ const featuredTags = featuredPost ? resolvePostTags(featuredPost.data.tags, tags
 <script is:inline>
   (function () {
     const searchInput = document.getElementById('blog-search');
-    const featuredSection = document.getElementById('featured-section');
     const heading = document.getElementById('articles-heading');
     const clearBtn = document.getElementById('clear-search-btn');
     const items = document.querySelectorAll('.post-item');
@@ -240,22 +163,16 @@ const featuredTags = featuredPost ? resolvePostTags(featuredPost.data.tags, tags
       const q = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
       const isSearching = q.length > 0;
 
-      if (featuredSection) {
-        featuredSection.style.display = isSearching ? 'none' : '';
-      }
       if (clearBtn) {
         clearBtn.classList.toggle('hidden', !isSearching);
       }
 
       let visible = 0;
       items.forEach(function (el) {
-        const isFeat = el.getAttribute('data-featured') === 'true';
         if (!isSearching) {
-          el.classList.toggle('hidden', isFeat);
-          el.style.display = isFeat ? 'none' : '';
-          if (!isFeat) visible++;
+          el.style.display = '';
+          visible++;
         } else {
-          el.classList.remove('hidden');
           const hay = el.getAttribute('data-search') || '';
           const terms = q.split(/\s+/).filter(Boolean);
           const match = terms.every(function (t) {
@@ -268,8 +185,8 @@ const featuredTags = featuredPost ? resolvePostTags(featuredPost.data.tags, tags
 
       if (heading) {
         heading.innerHTML = isSearching
-          ? 'Search Results <span class="text-slate-400 font-medium text-lg">(' + visible + ')</span>'
-          : 'All Articles <span class="text-slate-400 font-medium text-lg">(' + totalCount + ')</span>';
+          ? 'Search Results <span class="text-slate-400 font-medium text-base">(' + visible + ')</span>'
+          : 'Latest Articles <span class="text-slate-400 font-medium text-base">(' + totalCount + ')</span>';
       }
       if (noResults) {
         noResults.classList.toggle('hidden', visible > 0);

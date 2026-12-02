@@ -30,8 +30,11 @@ const formattedDate = pubDate.toLocaleDateString('en-US', {
 });
 ---
 
-<article class="group flex flex-col bg-white rounded-[20px] border border-slate-200/80 overflow-hidden hover:shadow-xl hover:shadow-[#2e4dfe]/5 hover:border-[#2e4dfe]/30 transition-all duration-300">
-  <a href={`/blog/${slug}/`} class="block aspect-[2/1] overflow-hidden bg-[#f5f5f7]">
+<article class="group flex flex-col">
+  <a
+    href={`/blog/${slug}/`}
+    class="block aspect-[2/1] rounded-2xl overflow-hidden bg-[#f5f5f7] mb-4"
+  >
     {
       featuredImage ? (
         <img
@@ -48,14 +51,14 @@ const formattedDate = pubDate.toLocaleDateString('en-US', {
     }
   </a>
 
-  <div class="flex flex-col flex-1 p-6">
+  <div class="flex flex-col flex-1">
     {
       tags.length > 0 && (
-        <div class="flex flex-wrap gap-2 mb-3">
+        <div class="flex flex-wrap gap-2 mb-2.5">
           {tags.slice(0, 2).map((tag) => (
             <a
               href={`/blog/tag/${tag.slug}/`}
-              class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-[#f2f4fb] text-[#2e4dfe] hover:bg-[#2e4dfe] hover:text-white transition-colors"
+              class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#f2f4fb] text-[#2e4dfe] hover:bg-[#2e4dfe] hover:text-white transition-colors"
             >
               {tag.name}
             </a>
@@ -64,19 +67,19 @@ const formattedDate = pubDate.toLocaleDateString('en-US', {
       )
     }
 
-    <h2 class="text-xl font-bold text-[#001f3f] leading-snug mb-2.5 group-hover:text-[#2e4dfe] transition-colors line-clamp-2">
+    <h2 class="text-xl font-bold text-[#001f3f] leading-snug mb-2 group-hover:text-[#2e4dfe] transition-colors line-clamp-2">
       <a href={`/blog/${slug}/`}>{title}</a>
     </h2>
 
     {
       description && (
-        <p class="text-[15px] font-medium text-[#475569] leading-relaxed line-clamp-3 mb-5 flex-1">
+        <p class="text-[15px] font-medium text-[#475569] leading-relaxed line-clamp-2 mb-4 flex-1">
           {description}
         </p>
       )
     }
 
-    <div class="flex items-center justify-between pt-4 border-t border-slate-100 mt-auto text-xs font-medium text-[#475569]">
+    <div class="flex items-center justify-between mt-auto text-xs font-medium text-[#475569]">
       {
         author ? (
           <a
@@ -86,10 +89,9 @@ const formattedDate = pubDate.toLocaleDateString('en-US', {
             <img
               src={author.avatar || '/blog/images/logo.png'}
               alt={author.name}
-              loading="lazy"
-              width="24"
-              height="24"
-              class="w-6 h-6 rounded-full object-cover border border-slate-200"
+              width="22"
+              height="22"
+              class="w-5.5 h-5.5 rounded-full object-cover"
             />
             <span>{author.name}</span>
           </a>
@@ -98,7 +100,7 @@ const formattedDate = pubDate.toLocaleDateString('en-US', {
         )
       }
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5">
         <time datetime={pubDate.toISOString()}>{formattedDate}</time>
         {readingTime && (
           <>
