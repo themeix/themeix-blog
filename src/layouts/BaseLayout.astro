@@ -1,0 +1,24 @@
+---
+import '../styles/global.css';
+import SEOHead, { type Props as SEOProps } from '../components/SEOHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+export interface Props extends SEOProps {}
+
+const seoProps = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <SEOHead {...seoProps} />
+  </head>
+  <body class="min-h-screen flex flex-col bg-white text-[#5c6671] antialiased">
+    <Header />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

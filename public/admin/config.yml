@@ -1,0 +1,83 @@
+backend:
+  name: github
+  repo: themeix/themeix-blog
+  branch: main
+
+# Run `npx decap-server` in another terminal to edit locally without GitHub auth
+local_backend: true
+
+site_url: https://themeix.com/blog/
+display_url: https://themeix.com/blog/
+logo_url: /blog/images/themeix-logo.svg
+
+media_folder: "public/content/images"
+public_folder: "/blog/content/images"
+
+collections:
+  - name: "blog"
+    label: "Blog Posts"
+    label_singular: "Blog Post"
+    folder: "src/content/blog"
+    create: true
+    extension: "mdx"
+    format: "frontmatter"
+    slug: "{{slug}}"
+    summary: "{{title}} ({{pubDate}})"
+    sortable_fields: ["pubDate", "title"]
+    fields:
+      - { label: "Title", name: "title", widget: "string", required: true }
+      - { label: "Description", name: "description", widget: "text", required: false }
+      - { label: "Publish Date", name: "pubDate", widget: "datetime", required: true }
+      - { label: "Updated Date", name: "updatedDate", widget: "datetime", required: false }
+      - label: "Author"
+        name: "author"
+        widget: "relation"
+        collection: "authors"
+        search_fields: ["name", "slug"]
+        value_field: "slug"
+        display_fields: ["name"]
+        default: "themeix"
+      - label: "Tags"
+        name: "tags"
+        widget: "relation"
+        collection: "tags"
+        search_fields: ["name", "slug"]
+        value_field: "slug"
+        display_fields: ["name"]
+        multiple: true
+        required: false
+      - { label: "Featured Image", name: "featuredImage", widget: "image", required: false }
+      - { label: "Featured Image Alt", name: "featuredImageAlt", widget: "string", required: false }
+      - { label: "Canonical URL", name: "canonicalUrl", widget: "string", required: false }
+      - { label: "Draft", name: "draft", widget: "boolean", default: false }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "authors"
+    label: "Authors"
+    label_singular: "Author"
+    folder: "src/content/authors"
+    create: true
+    extension: "json"
+    format: "json"
+    slug: "{{slug}}"
+    fields:
+      - { label: "Name", name: "name", widget: "string", required: true }
+      - { label: "Slug", name: "slug", widget: "string", required: true }
+      - { label: "Bio", name: "bio", widget: "text", required: false }
+      - { label: "Avatar", name: "avatar", widget: "image", default: "/blog/images/logo.png" }
+      - { label: "Website", name: "website", widget: "string", required: false }
+      - { label: "Twitter Handle", name: "twitter", widget: "string", required: false }
+
+  - name: "tags"
+    label: "Tags"
+    label_singular: "Tag"
+    folder: "src/content/tags"
+    create: true
+    extension: "json"
+    format: "json"
+    slug: "{{slug}}"
+    fields:
+      - { label: "Name", name: "name", widget: "string", required: true }
+      - { label: "Slug", name: "slug", widget: "string", required: true }
+      - { label: "Description", name: "description", widget: "text", required: false }
+      - { label: "Image", name: "image", widget: "image", required: false }

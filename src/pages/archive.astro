@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPublishedPosts, getTagsMap, resolvePostTags } from '../lib/blog';
+
+const posts = await getPublishedPosts();
+const tagsMap = await getTagsMap();
+
+const postsByYear = new Map<number, typeof posts>();
+for (const p of posts) {
+  const yr = p.data.pubDate.getFullYear();
+  if (!postsByYear.has(yr)) postsByYear.set(yr, []);
+  postsByYear.get(yr)!.push(p);
+}
+
+const years = Array.from(postsByYear.keys()).sort((a, b) => b - a);
+---
+
+<BaseLayout
+  title="Blog Archive - Themeix Blog"
+  description="Complete chronological archive of all articles published on Themeix Blog."
+  canonical="https://themeix.com/blog/archive/"
+  schemaType="CollectionPage"
+  breadcrumbs={[
+    { name: 'Home', url: 'https://themeix.com/' },
+    { name: 'Blog', url: 'https://themeix.com/blog/' },
+    { name: 'Archive', url: 'https://themeix.com/blog/archive/' },
+  ]}
+>
+  <section class="bg-themeix-gradient border-b border-slate-100 py-14">
+    <div class="max-w-[960px] mx-auto px-[15px]">
+      <h1 class="text-3xl md:text-5xl font-bold text-[#001f3f] mb-4">Blog Archive</h1>
+      <p class="text-lg text-[#5c6671]">
+        Every article ({posts.length} total) organized chronologically by year.
+      </p>
+    </div>
+  </section>
+
+  <section class="max-w-[960px] mx-auto px-[15px] pt-12 space-y-12">
+    {
+      years.map((year) => {
+        const yearPosts = postsByYear.get(year)!;
+        return (
+          <div>
+            <div class="flex items-center gap-3 mb-5 pb-3 border-b border-slate-200">
+              <h2 class="text-2xl font-bold text-[#001f3f]">{year}</h2>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#e2e7ff] text-[#2e4dfe]">
+                {yearPosts.length}
+              </span>
+            </div>
+            <ul class="divide-y divide-slate-100">
+              {yearPosts.map((post) => {
+                const tags = resolvePostTags(post.data.tags, tagsMap);
+                return (
+                  <li class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                      <a
+                        href={`/blog/${post.id}/`}
+                        class="text-base md:text-lg font-semibold text-[#001f3f] hover:text-[#2e4dfe] transition-colors"
+                      >
+                        {post.data.title}
+                      </a>
+                      {tags[0] && (
+                        <a
+                          href={`/blog/tag/${tags[0].slug}/`}
+                          class="ml-2 inline-block text-xs font-semibold px-2 py-0.5 rounded-full bg-[#f2f4fb] text-[#2e4dfe]"
+                        >
+                          {tags[0].name}
+                        </a>
+                      )}
+                    </div>
+                    <time
+                      datetime={post.data.pubDate.toISOString()}
+                      class="text-sm text-[#5c6671] shrink-0"
+                    >
+                      {post.data.pubDate.toLocaleDateString('en-US', {
+                        month: 'short',
+                        day: 'numeric',
+                      })}
+                    </time>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        );
+      })
+    }
+  </section>
+</BaseLayout>

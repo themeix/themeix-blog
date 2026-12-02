@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import {
+  getPublishedPosts,
+  getAuthorsMap,
+  getTagsMap,
+  estimateReadingTime,
+  resolvePostTags,
+} from '../../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  const authorsMap = await getAuthorsMap();
+
+  const allAuthorSlugs = new Set<string>(authorsMap.keys());
+  for (const p of posts) {
+    if (p.data.author) allAuthorSlugs.add(p.data.author);
+  }
+
+  return Array.from(allAuthorSlugs).map((slug) => ({
+    params: { author: slug },
+    props: {
+      authorSlug: slug,
+      authorData: authorsMap.get(slug),
+    },
+  }));
+}
+
+const { authorSlug, authorData } = Astro.props;
+const allPosts = await getPublishedPosts();
+const tagsMap = await getTagsMap();
+
+const authorPosts = allPosts.filter((p) => p.data.author === authorSlug);
+const authorName = authorData?.name || authorSlug;
+const authorBio = authorData?.bio || `Articles written by ${authorName} on Themeix Blog.`;
+const authorAvatar = authorData?.avatar || '/blog/images/logo.png';
+const canonicalUrl = `https://themeix.com/blog/author/${authorSlug}/`;
+---
+
+<BaseLayout
+  title={`Articles by ${authorName} - Themeix`}
+  description={`${authorBio} Read tutorials, guides, and articles by ${authorName} on Themeix Blog.`}
+  canonical={canonicalUrl}
+  image={authorAvatar}
+  authorName={authorName}
+  authorUrl={canonicalUrl}
+  schemaType="ProfilePage"
+  breadcrumbs={[
+    { name: 'Home', url: 'https://themeix.com/' },
+    { name: 'Blog', url: 'https://themeix.com/blog/' },
+    { name: authorName, url: canonicalUrl },
+  ]}
+>
+  <section class="bg-themeix-gradient border-b border-slate-100 py-14">
+    <div class="max-w-[1280px] mx-auto px-[15px]">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+        <img
+          src={authorAvatar}
+          alt={authorName}
+          width="88"
+          height="88"
+          class="w-22 h-22 rounded-full object-cover border-4 border-white shadow-md"
+        />
+        <div>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#e2e7ff] text-[#2e4dfe] mb-2">
+            {authorPosts.length} {authorPosts.length === 1 ? 'Article' : 'Articles'}
+          </span>
+          <h1 class="text-3xl md:text-4xl font-bold text-[#001f3f] mb-2">{authorName}</h1>
+          <p class="text-[#5c6671] max-w-2xl leading-relaxed">{authorBio}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-[1280px] mx-auto px-[15px] pt-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      {
+        authorPosts.map((post) => (
+          <PostCard
+            slug={post.id}
+            title={post.data.title}
+            description={post.data.description}
+            pubDate={post.data.pubDate}
+            featuredImage={post.data.featuredImage}
+            featuredImageAlt={post.data.featuredImageAlt}
+            tags={resolvePostTags(post.data.tags, tagsMap)}
+            author={{ slug: authorSlug, name: authorName, avatar: authorAvatar }}
+            readingTime={estimateReadingTime(post.body)}
+          />
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

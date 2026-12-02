@@ -1,0 +1,104 @@
+---
+title: "How to Deploy Your Ghost Theme with GitHub Actions (automation guide)"
+description: "Learn how to automate Ghost theme deployment using GitHub Actions. Step-by-step setup, GitHub secrets, and copy-paste workflow YAML to push your theme on every commit."
+pubDate: "2025-10-03T00:00:00.000Z"
+updatedDate: "2026-05-20T01:58:39.000Z"
+author: "nurullah"
+tags: ["ghost-cms"]
+featuredImage: "/blog/content/images/2026/05/deploy-ghost-theme-using-github-1.webp"
+featuredImageAlt: "How to Deploy Your Ghost Theme with GitHub Actions (automation guide)"
+draft: false
+---
+Manually uploading a theme every time you change a template is slow and error-prone. With GitHub Actions you can automate theme deployment so pushes to your repo automatically upload and activate the theme on your Ghost site. This guide shows a reliable, production-ready setup and includes a copy-paste workflow you can use right away.
+
+### TL;DR: what to do (one-line)
+
+Create a Ghost custom integration → add two GitHub secrets → add the workflow file using the official TryGhost action → push to main and the theme auto-deploys.
+
+### What you need (prerequisites)
+
+- A Ghost site (self-hosted or Ghost(Pro)).
+- Your theme in a GitHub repo (or create one).
+- Ghost Admin API URL and Admin API Key from a custom integration.
+- A repo on GitHub where you can add Actions and Secrets.
+
+### Step-by-step: automation setup (exact steps)
+
+Step 1: Create a Ghost integration (get credentials)
+
+- Log in to Ghost Admin → Settings → Integrations.
+- Click Add custom integration and name it (e.g., GitHub Deploy).
+- Copy the Admin API Key and the API URL, you’ll store these as secrets in GitHub.
+
+### Step 2: Add repo secrets on GitHub
+
+- In your theme repo on GitHub go to Settings → Secrets and variables → Actions.
+- Add two secrets:
+- `GHOST_ADMIN_API_URL`
+- : paste the API URL value.
+- `GHOST_ADMIN_API_KEY`
+- : paste the Admin API Key value.
+
+Secrets are encrypted and safe for Actions to use; never hardcode keys into code.
+
+The GitHub action automatically [deploys ghost theme](https://github.com/marketplace/actions/deploy-ghost-theme?ref=themeix.com) whenever you push a new update to your repository's main branch, saving you time from manual uploads. To set up this tool for automatic deployment, create a new Custom Integration in your Ghost Admin and check the theme deployment actions list in your GitHub repository's Settings > Actions section.
+
+### Add Custom Ghost Integration
+
+First, you must create a new Custom Integration in Ghost Admin → Integrations. You can give the new integration a new name, then press Create.
+
+![deploy ghost theme](/blog/content/images/2026/05/deploy-ghost-theme.webp)
+
+This will generate the Admin API Key and API URL which will be the next step.
+
+### Add GitHub Repo Secrets
+
+Now, go to your theme repo on GitHub and click Settings > Secrets. Create two new secrets:
+
+- GHOST\_ADMIN\_API\_KEY - use the Custom Integration value Admin API Key
+- GHOST\_ADMIN\_API\_URL - use the Custom Integration value Api URL
+
+![github secrets ghost](/blog/content/images/2026/05/github-secrets-ghost.webp)
+
+### Add the GitHub Deployment Config File
+
+Once the Custom Integration and GitHub Secrets are in place, the config file with the basic setup must be added. **Copy and paste the code below into.github/workflows/deploy-theme.yml.**
+
+```markup
+name: Deploy Ghost Theme
+on:
+  push:
+    branches:
+      - main
+```
+
+The action zips your theme and uploads via the Ghost Admin API, after a successful run your theme will be available on the site (and the action can also activate it). Use this if you want straightforward automation without extra scripting.
+
+### Step 4: (Optional) Build step for themes that need compiling
+
+If your theme needs `npm run build` (for assets, Tailwind, etc.), add a build step before the deploy step:
+
+```markup
+- name: Install dependencies
+  run: npm ci
+```
+
+### Step 5: Push and verify
+
+- Commit and push the workflow file to main.
+- Open your repo → Actions tab to watch the run logs.
+- Check Ghost Admin → Design → Themes to confirm the uploaded theme. (GitHub Actions logs give file & HTTP responses when something fails.)
+
+Note : If you prefer a custom script (not using the action), you can zip and POST to the Admin API. Note: using the Admin API directly typically requires generating a JWT from the Admin API key (the action wraps that complexity for you). Use the official Ghost API docs and community examples if you go this route.
+
+### Quick checklist
+
+- Create Ghost custom integration → get API URL + Admin API Key.
+- Ghost
+- Add GHOST_ADMIN_API_URL and GHOST_ADMIN_API_KEY to GitHub repo secrets.
+- GitHub Docs
+- Add .github/workflows/deploy-theme.yml with the TryGhost action snippet above.
+- GitHub
+- Push → check Actions → verify theme in Ghost Admin.
+
+For further details, please visit the official [GitHub Action Documentation](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions?ref=themeix.com#on). To get further information about ghost cms, then you can visit the official blog site here- [themeix.com](/blog/).

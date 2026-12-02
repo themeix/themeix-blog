@@ -1,0 +1,123 @@
+---
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { label: 'Themes', href: 'https://themeix.com/products/', external: true },
+  { label: 'Bundles', href: 'https://themeix.com/bundles/', external: true },
+  { label: 'Showcase', href: 'https://themeix.com/showcase/', external: true },
+  { label: 'Blog', href: '/blog/', external: false },
+  { label: 'Tags', href: '/blog/tags/', external: false },
+  { label: 'Archive', href: '/blog/archive/', external: false },
+  { label: 'Contact', href: 'https://themeix.com/contact/', external: true },
+];
+---
+
+<header
+  id="header"
+  class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-100 transition-shadow duration-300"
+>
+  <div class="max-w-[1280px] mx-auto px-[15px]">
+    <div class="flex items-center justify-between h-20">
+      <!-- Logo -->
+      <div class="flex items-center gap-3">
+        <a href="https://themeix.com/" class="inline-flex items-center" aria-label="Themeix Home">
+          <img
+            src="/blog/images/themeix-logo.svg"
+            alt="Themeix"
+            width="156"
+            height="38"
+            class="w-[140px] md:w-[156px] h-auto"
+          />
+        </a>
+        <a
+          href="/blog/"
+          class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#e2e7ff] text-[#2e4dfe] hover:bg-[#2e4dfe] hover:text-white transition-colors"
+        >
+          Blog
+        </a>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden xl:flex items-center gap-8" aria-label="Main Navigation">
+        {
+          navLinks.map((item) => {
+            const isActive =
+              !item.external &&
+              (item.href === '/blog/'
+                ? currentPath === '/blog/' || currentPath === '/blog'
+                : currentPath.startsWith(item.href));
+            return (
+              <a
+                href={item.href}
+                class:list={[
+                  'font-semibold text-[15px] leading-[22px] transition-colors',
+                  isActive ? 'text-[#2e4dfe]' : 'text-[#001f3f] hover:text-[#2e4dfe]',
+                ]}
+              >
+                {item.label}
+              </a>
+            );
+          })
+        }
+      </nav>
+
+      <!-- CTA + Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <a
+          href="https://themeix.com/products/"
+          class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#2e4dfe] text-white text-sm font-semibold hover:bg-[#1e3ae8] transition-colors shadow-sm shadow-[#2e4dfe]/20"
+        >
+          Explore Themes
+        </a>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="xl:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-[#001f3f] hover:bg-[#f2f4fb] transition-colors"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-menu" class="hidden xl:hidden border-t border-slate-100 bg-white">
+    <nav class="max-w-[1280px] mx-auto px-[15px] py-4 flex flex-col gap-3" aria-label="Mobile Navigation">
+      {
+        navLinks.map((item) => (
+          <a
+            href={item.href}
+            class="py-2 px-3 rounded-lg font-semibold text-[#001f3f] hover:bg-[#f2f4fb] hover:text-[#2e4dfe] transition-colors"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a
+        href="https://themeix.com/products/"
+        class="mt-2 inline-flex items-center justify-center px-5 py-3 rounded-xl bg-[#2e4dfe] text-white text-sm font-semibold hover:bg-[#1e3ae8] transition-colors"
+      >
+        Explore Themes
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  btn?.addEventListener('click', () => {
+    const isHidden = menu?.classList.toggle('hidden');
+    btn.setAttribute('aria-expanded', String(!isHidden));
+  });
+</script>

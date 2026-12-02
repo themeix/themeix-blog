@@ -1,0 +1,253 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import {
+  getPublishedPosts,
+  getAuthorsMap,
+  getTagsMap,
+  estimateReadingTime,
+  resolvePostTags,
+} from '../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+
+const allPosts = await getPublishedPosts();
+const authorsMap = await getAuthorsMap();
+const tagsMap = await getTagsMap();
+
+const author = authorsMap.get(post.data.author) || {
+  name: 'Themeix',
+  slug: 'themeix',
+  bio: 'Official Ghost Partner crafting high-performance Tailwind CSS themes.',
+  avatar: '/blog/images/logo.png',
+};
+
+const tags = resolvePostTags(post.data.tags, tagsMap);
+const readingTime = estimateReadingTime(post.body);
+const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+
+// Related posts by overlapping tags
+const relatedPosts = allPosts
+  .filter((p) => p.id !== post.id)
+  .map((p) => ({
+    post: p,
+    score: p.data.tags.filter((t) => post.data.tags.includes(t)).length,
+  }))
+  .sort((a, b) => b.score - a.score || b.post.data.pubDate.getTime() - a.post.data.pubDate.getTime())
+  .slice(0, 3)
+  .map((item) => item.post);
+
+const canonicalUrl = post.data.canonicalUrl || `https://themeix.com/blog/${post.id}/`;
+const formattedPub = post.data.pubDate.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  canonical={canonicalUrl}
+  ogType="article"
+  image={post.data.featuredImage || '/blog/images/logo.png'}
+  imageAlt={post.data.featuredImageAlt || post.data.title}
+  pubDate={post.data.pubDate}
+  updatedDate={post.data.updatedDate}
+  authorName={author.name}
+  authorUrl={`https://themeix.com/blog/author/${author.slug}/`}
+  tags={tags.map((t) => t.name)}
+  schemaType="Article"
+  breadcrumbs={[
+    { name: 'Home', url: 'https://themeix.com/' },
+    { name: 'Blog', url: 'https://themeix.com/blog/' },
+    { name: post.data.title, url: canonicalUrl },
+  ]}
+>
+  <article class="pb-16">
+    <!-- Article Header -->
+    <header class="bg-themeix-gradient border-b border-slate-100 py-12 md:py-16">
+      <div class="max-w-[960px] mx-auto px-[15px]">
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-medium text-[#5c6671] mb-6">
+          <a href="https://themeix.com/" class="hover:text-[#2e4dfe]">Home</a>
+          <span>/</span>
+          <a href="/blog/" class="hover:text-[#2e4dfe]">Blog</a>
+          {
+            tags[0] && (
+              <>
+                <span>/</span>
+                <a href={`/blog/tag/${tags[0].slug}/`} class="hover:text-[#2e4dfe]">
+                  {tags[0].name}
+                </a>
+              </>
+            )
+          }
+        </nav>
+
+        <!-- Tags -->
+        {
+          tags.length > 0 && (
+            <div class="flex flex-wrap gap-2 mb-5">
+              {tags.map((t) => (
+                <a
+                  href={`/blog/tag/${t.slug}/`}
+                  class="px-3 py-1 rounded-full text-xs font-semibold bg-[#e2e7ff] text-[#2e4dfe] hover:bg-[#2e4dfe] hover:text-white transition-colors"
+                >
+                  {t.name}
+                </a>
+              ))}
+            </div>
+          )
+        }
+
+        <h1 class="text-3xl sm:text-4xl lg:text-[46px] font-bold text-[#001f3f] leading-[1.15] mb-5">
+          {post.data.title}
+        </h1>
+
+        {
+          post.data.description && (
+            <p class="text-lg text-[#5c6671] leading-relaxed mb-7">
+              {post.data.description}
+            </p>
+          )
+        }
+
+        <!-- Author & Meta -->
+        <div class="flex flex-wrap items-center gap-5 pt-2 text-sm text-[#5c6671]">
+          <a
+            href={`/blog/author/${author.slug}/`}
+            class="inline-flex items-center gap-3 font-semibold text-[#001f3f] hover:text-[#2e4dfe] transition-colors"
+          >
+            <img
+              src={author.avatar}
+              alt={author.name}
+              width="40"
+              height="40"
+              class="w-10 h-10 rounded-full object-cover border border-slate-200"
+            />
+            <span>{author.name}</span>
+          </a>
+          <span class="text-slate-300">&bull;</span>
+          <time datetime={post.data.pubDate.toISOString()}>{formattedPub}</time>
+          <span class="text-slate-300">&bull;</span>
+          <span>{readingTime}</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Featured Image -->
+    {
+      post.data.featuredImage && (
+        <div class="max-w-[1040px] mx-auto px-[15px] -mt-6 md:-mt-8 mb-10">
+          <div class="rounded-[24px] overflow-hidden border border-slate-200/80 shadow-lg bg-[#f5f5f7]">
+            <img
+              src={post.data.featuredImage}
+              alt={post.data.featuredImageAlt || post.data.title}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              class="w-full h-auto object-contain"
+            />
+          </div>
+        </div>
+      )
+    }
+
+    <!-- Body + TOC Grid -->
+    <div class="max-w-[1200px] mx-auto px-[15px] pt-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <!-- Main Content -->
+        <div class="lg:col-span-8 lg:col-start-2">
+          <div class="prose prose-lg prose-themeix max-w-none">
+            <Content />
+          </div>
+
+          <!-- Author Box -->
+          <div class="mt-14 p-6 md:p-8 rounded-[20px] bg-[#f2f4fb] border border-[#e2e7ff] flex flex-col sm:flex-row items-start sm:items-center gap-5">
+            <img
+              src={author.avatar}
+              alt={author.name}
+              loading="lazy"
+              width="68"
+              height="68"
+              class="w-16 h-16 rounded-full object-cover border-2 border-white shadow-sm shrink-0"
+            />
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-[#2e4dfe] mb-1">
+                Written by
+              </div>
+              <h3 class="text-xl font-bold text-[#001f3f] mb-1">
+                <a href={`/blog/author/${author.slug}/`} class="hover:text-[#2e4dfe] transition-colors">
+                  {author.name}
+                </a>
+              </h3>
+              <p class="text-sm text-[#5c6671] leading-relaxed">{author.bio}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky Sidebar TOC -->
+        {
+          tocHeadings.length > 0 && (
+            <aside class="hidden lg:block lg:col-span-3">
+              <div class="sticky top-28 p-5 rounded-[20px] border border-slate-200/80 bg-white">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-[#001f3f] mb-3">
+                  On this page
+                </h2>
+                <ul class="space-y-2 text-sm">
+                  {tocHeadings.map((h) => (
+                    <li class={h.depth === 3 ? 'pl-3' : ''}>
+                      <a
+                        href={`#${h.slug}`}
+                        class="block text-[#5c6671] hover:text-[#2e4dfe] transition-colors leading-snug"
+                      >
+                        {h.text}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </aside>
+          )
+        }
+      </div>
+    </div>
+  </article>
+
+  <!-- Related Posts -->
+  {
+    relatedPosts.length > 0 && (
+      <section class="border-t border-slate-100 bg-[#f5f5f7]/60 py-14">
+        <div class="max-w-[1280px] mx-auto px-[15px]">
+          <h2 class="text-2xl md:text-3xl font-bold text-[#001f3f] mb-8">Related Articles</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+            {relatedPosts.map((rel) => (
+              <PostCard
+                slug={rel.id}
+                title={rel.data.title}
+                description={rel.data.description}
+                pubDate={rel.data.pubDate}
+                featuredImage={rel.data.featuredImage}
+                featuredImageAlt={rel.data.featuredImageAlt}
+                tags={resolvePostTags(rel.data.tags, tagsMap)}
+                author={authorsMap.get(rel.data.author)}
+                readingTime={estimateReadingTime(rel.body)}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

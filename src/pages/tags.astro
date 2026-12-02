@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPublishedPosts, getTagsMap } from '../lib/blog';
+
+const posts = await getPublishedPosts();
+const tagsMap = await getTagsMap();
+
+const counts = new Map<string, number>();
+for (const p of posts) {
+  for (const t of p.data.tags) {
+    counts.set(t, (counts.get(t) || 0) + 1);
+  }
+}
+
+const allTags = Array.from(new Set([...tagsMap.keys(), ...counts.keys()]))
+  .map((slug) => ({
+    slug,
+    name: tagsMap.get(slug)?.name || slug,
+    description: tagsMap.get(slug)?.description || '',
+    count: counts.get(slug) || 0,
+  }))
+  .sort((a, b) => b.count - a.count);
+---
+
+<BaseLayout
+  title="All Topics & Tags - Themeix Blog"
+  description="Browse all topics, tutorials, and categories covered on Themeix Blog."
+  canonical="https://themeix.com/blog/tags/"
+  schemaType="CollectionPage"
+  breadcrumbs={[
+    { name: 'Home', url: 'https://themeix.com/' },
+    { name: 'Blog', url: 'https://themeix.com/blog/' },
+    { name: 'Tags', url: 'https://themeix.com/blog/tags/' },
+  ]}
+>
+  <section class="bg-themeix-gradient border-b border-slate-100 py-14">
+    <div class="max-w-[1280px] mx-auto px-[15px]">
+      <h1 class="text-3xl md:text-5xl font-bold text-[#001f3f] mb-4">All Topics &amp; Tags</h1>
+      <p class="text-lg text-[#5c6671] max-w-2xl">
+        Explore {allTags.length} curated topics covering Ghost CMS, Tailwind CSS, Jekyll, Framer, WordPress, and SEO.
+      </p>
+    </div>
+  </section>
+
+  <section class="max-w-[1280px] mx-auto px-[15px] pt-12">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {
+        allTags.map((tag) => (
+          <a
+            href={`/blog/tag/${tag.slug}/`}
+            class="group p-6 rounded-[20px] bg-white border border-slate-200/80 hover:border-[#2e4dfe]/40 hover:shadow-lg hover:shadow-[#2e4dfe]/5 transition-all"
+          >
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-xl font-bold text-[#001f3f] group-hover:text-[#2e4dfe] transition-colors">
+                {tag.name}
+              </h2>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#f2f4fb] text-[#2e4dfe]">
+                {tag.count}
+              </span>
+            </div>
+            <p class="text-sm text-[#5c6671] line-clamp-2">{tag.description}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

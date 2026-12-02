@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found - Themeix Blog"
+  description="The page you are looking for could not be found. Browse the latest articles on Themeix Blog."
+  canonical="https://themeix.com/blog/404/"
+  noindex
+>
+  <section class="py-24">
+    <div class="max-w-[720px] mx-auto px-[15px] text-center">
+      <p class="text-sm font-bold uppercase tracking-wider text-[#2e4dfe] mb-3">404</p>
+      <h1 class="text-4xl font-bold text-[#001f3f] mb-4">Page not found</h1>
+      <p class="text-lg mb-8">The page you are looking for may have moved or no longer exists.</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/blog/" class="px-5 py-2.5 rounded-full bg-[#2e4dfe] text-white font-semibold">Back to Blog</a>
+        <a href="/blog/archive/" class="px-5 py-2.5 rounded-full border border-slate-200 font-semibold text-[#001f3f]">Browse Archive</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
