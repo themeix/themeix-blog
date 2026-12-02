@@ -1,6 +1,10 @@
 {
-  "name": "Themeix Blog",
+  "name": "Themeix Team",
   "slug": "themeix",
-  "bio": "Author at Themeix (Themeix Blog).",
-  "avatar": "/blog/images/logo.png"
+  "bio": "Official editorial and engineering team at Themeix — Certified Ghost Partner crafting high-performance Tailwind CSS themes, templates, and publishing guides for Ghost CMS, Jekyll, Framer, and modern web.",
+  "avatar": "/blog/images/logo.png",
+  "website": "https://themeix.com",
+  "twitter": "@themeix_com",
+  "facebook": "https://www.facebook.com/themeix/",
+  "linkedin": "https://linkedin.com/company/themeix/"
 }
