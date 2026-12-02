@@ -67,15 +67,32 @@ jobs:
         run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}
         working-directory: ${{ env.BUILD_PATH }}
       - name: Build with Astro
+        run: ${{ steps.detect-package-manager.outputs.runner }} astro build
+        working-directory: ${{ env.BUILD_PATH }}
+      - name: Package /blog subpath for GitHub Pages + Reverse Proxy
         run: |
-          ${{ steps.detect-package-manager.outputs.runner }} astro build \
-            --site "${{ steps.pages.outputs.origin }}" \
-            --base "${{ steps.pages.outputs.base_path }}"
+          mkdir -p _pages/blog
+          cp -r dist/* _pages/blog/
+          mv _pages/blog/CNAME _pages/CNAME
+          cat << 'EOF' > _pages/index.html
+          <!doctype html>
+          <html>
+            <head>
+              <meta charset="utf-8" />
+              <meta http-equiv="refresh" content="0; url=/blog/" />
+              <link rel="canonical" href="https://themeix.com/blog/" />
+              <title>Redirecting to Themeix Blog...</title>
+            </head>
+            <body>
+              <a href="/blog/">Go to Themeix Blog</a>
+            </body>
+          </html>
+          EOF
         working-directory: ${{ env.BUILD_PATH }}
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ${{ env.BUILD_PATH }}/dist
+          path: ${{ env.BUILD_PATH }}/_pages
 
   deploy:
     environment:

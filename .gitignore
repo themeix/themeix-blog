@@ -3,6 +3,7 @@ node_modules/
 
 # Astro build output & generated types
 dist/
+_pages/
 .astro/
 
 # Environment variables

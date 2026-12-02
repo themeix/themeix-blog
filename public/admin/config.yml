@@ -2,6 +2,8 @@ backend:
   name: github
   repo: themeix/themeix-blog
   branch: main
+  base_url: https://themeix-decap-oauth.themeix.workers.dev
+  auth_endpoint: auth
 
 # Run `npx decap-server` in another terminal to edit locally without GitHub auth
 local_backend: true
