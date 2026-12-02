@@ -76,99 +76,98 @@ const formattedPub = post.data.pubDate.toLocaleDateString('en-US', {
 >
   <article class="pb-16">
     <!-- Article Header -->
-    <header class="bg-themeix-gradient border-b border-slate-100 py-12 md:py-16">
-      <div class="max-w-[960px] mx-auto px-[15px]">
-        <!-- Breadcrumb -->
-        <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-medium text-[#5c6671] mb-6">
-          <a href="https://themeix.com/" class="hover:text-[#2e4dfe]">Home</a>
-          <span>/</span>
-          <a href="/blog/" class="hover:text-[#2e4dfe]">Blog</a>
+    <header class="bg-themeix-gradient border-b border-slate-100 py-10 md:py-12">
+      <div class="max-w-[1280px] mx-auto px-[15px]">
+        <div class="max-w-3xl">
+          <!-- Breadcrumb -->
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-medium text-[#5c6671] mb-5">
+            <a href="https://themeix.com/" class="hover:text-[#2e4dfe]">Home</a>
+            <span>/</span>
+            <a href="/blog/" class="hover:text-[#2e4dfe]">Blog</a>
+            {
+              tags[0] && (
+                <>
+                  <span>/</span>
+                  <a href={`/blog/tag/${tags[0].slug}/`} class="hover:text-[#2e4dfe]">
+                    {tags[0].name}
+                  </a>
+                </>
+              )
+            }
+          </nav>
+
+          <!-- Tags -->
           {
-            tags[0] && (
-              <>
-                <span>/</span>
-                <a href={`/blog/tag/${tags[0].slug}/`} class="hover:text-[#2e4dfe]">
-                  {tags[0].name}
-                </a>
-              </>
+            tags.length > 0 && (
+              <div class="flex flex-wrap gap-2 mb-4">
+                {tags.map((t) => (
+                  <a
+                    href={`/blog/tag/${t.slug}/`}
+                    class="px-3 py-1 rounded-full text-xs font-semibold bg-[#e2e7ff] text-[#2e4dfe] hover:bg-[#2e4dfe] hover:text-white transition-colors"
+                  >
+                    {t.name}
+                  </a>
+                ))}
+              </div>
             )
           }
-        </nav>
 
-        <!-- Tags -->
-        {
-          tags.length > 0 && (
-            <div class="flex flex-wrap gap-2 mb-5">
-              {tags.map((t) => (
-                <a
-                  href={`/blog/tag/${t.slug}/`}
-                  class="px-3 py-1 rounded-full text-xs font-semibold bg-[#e2e7ff] text-[#2e4dfe] hover:bg-[#2e4dfe] hover:text-white transition-colors"
-                >
-                  {t.name}
-                </a>
-              ))}
-            </div>
-          )
-        }
+          <h1 class="text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#001f3f] leading-[1.15] mb-4">
+            {post.data.title}
+          </h1>
 
-        <h1 class="text-3xl sm:text-4xl lg:text-[46px] font-bold text-[#001f3f] leading-[1.15] mb-5">
-          {post.data.title}
-        </h1>
+          {
+            post.data.description && (
+              <p class="text-lg font-medium text-[#475569] leading-relaxed mb-6">
+                {post.data.description}
+              </p>
+            )
+          }
 
-        {
-          post.data.description && (
-            <p class="text-lg text-[#5c6671] leading-relaxed mb-7">
-              {post.data.description}
-            </p>
-          )
-        }
-
-        <!-- Author & Meta -->
-        <div class="flex flex-wrap items-center gap-5 pt-2 text-sm text-[#5c6671]">
-          <a
-            href={`/blog/author/${author.slug}/`}
-            class="inline-flex items-center gap-3 font-semibold text-[#001f3f] hover:text-[#2e4dfe] transition-colors"
-          >
-            <img
-              src={author.avatar}
-              alt={author.name}
-              width="40"
-              height="40"
-              class="w-10 h-10 rounded-full object-cover border border-slate-200"
-            />
-            <span>{author.name}</span>
-          </a>
-          <span class="text-slate-300">&bull;</span>
-          <time datetime={post.data.pubDate.toISOString()}>{formattedPub}</time>
-          <span class="text-slate-300">&bull;</span>
-          <span>{readingTime}</span>
+          <!-- Author & Meta -->
+          <div class="flex flex-wrap items-center gap-4 pt-1 text-sm font-medium text-[#475569]">
+            <a
+              href={`/blog/author/${author.slug}/`}
+              class="inline-flex items-center gap-2.5 font-semibold text-[#001f3f] hover:text-[#2e4dfe] transition-colors"
+            >
+              <img
+                src={author.avatar}
+                alt={author.name}
+                width="36"
+                height="36"
+                class="w-9 h-9 rounded-full object-cover border border-slate-200"
+              />
+              <span>{author.name}</span>
+            </a>
+            <span class="text-slate-300">&bull;</span>
+            <time datetime={post.data.pubDate.toISOString()}>{formattedPub}</time>
+            <span class="text-slate-300">&bull;</span>
+            <span>{readingTime}</span>
+          </div>
         </div>
       </div>
     </header>
 
-    <!-- Featured Image -->
-    {
-      post.data.featuredImage && (
-        <div class="max-w-[1040px] mx-auto px-[15px] -mt-6 md:-mt-8 mb-10">
-          <div class="rounded-[24px] overflow-hidden border border-slate-200/80 shadow-lg bg-[#f5f5f7]">
-            <img
-              src={post.data.featuredImage}
-              alt={post.data.featuredImageAlt || post.data.title}
-              loading="eager"
-              fetchpriority="high"
-              decoding="async"
-              class="w-full h-auto object-contain"
-            />
-          </div>
-        </div>
-      )
-    }
-
-    <!-- Body + TOC Grid -->
-    <div class="max-w-[1200px] mx-auto px-[15px] pt-4">
+    <!-- Body + TOC Grid (TOC aligned from the very top) -->
+    <div class="max-w-[1280px] mx-auto px-[15px] pt-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
         <!-- Main Content -->
-        <div class="lg:col-span-8 lg:col-start-2">
+        <div class="lg:col-span-8">
+          {
+            post.data.featuredImage && (
+              <div class="mb-8 rounded-2xl overflow-hidden border border-slate-200/80 bg-[#f5f5f7]">
+                <img
+                  src={post.data.featuredImage}
+                  alt={post.data.featuredImageAlt || post.data.title}
+                  loading="eager"
+                  fetchpriority="high"
+                  decoding="async"
+                  class="w-full h-auto object-contain"
+                />
+              </div>
+            )
+          }
+
           <div class="prose prose-lg prose-themeix max-w-none">
             <Content />
           </div>
@@ -183,7 +182,7 @@ const formattedPub = post.data.pubDate.toLocaleDateString('en-US', {
               height="68"
               class="w-16 h-16 rounded-full object-cover border-2 border-white shadow-sm shrink-0"
             />
-            <div>
+            <div class="flex-1">
               <div class="text-xs font-bold uppercase tracking-wider text-[#2e4dfe] mb-1">
                 Written by
               </div>
@@ -192,7 +191,29 @@ const formattedPub = post.data.pubDate.toLocaleDateString('en-US', {
                   {author.name}
                 </a>
               </h3>
-              <p class="text-sm text-[#5c6671] leading-relaxed">{author.bio}</p>
+              <p class="text-sm font-medium text-[#475569] leading-relaxed">{author.bio}</p>
+              <div class="flex flex-wrap items-center gap-3 mt-3 text-xs font-semibold">
+                {'facebook' in author && author.facebook && (
+                  <a href={author.facebook} target="_blank" rel="noopener noreferrer" class="text-[#2e4dfe] hover:underline">
+                    Facebook
+                  </a>
+                )}
+                {'linkedin' in author && author.linkedin && (
+                  <a href={author.linkedin} target="_blank" rel="noopener noreferrer" class="text-[#2e4dfe] hover:underline">
+                    LinkedIn
+                  </a>
+                )}
+                {'tiktok' in author && author.tiktok && (
+                  <a href={author.tiktok} target="_blank" rel="noopener noreferrer" class="text-[#2e4dfe] hover:underline">
+                    TikTok
+                  </a>
+                )}
+                {'website' in author && author.website && (
+                  <a href={author.website} target="_blank" rel="noopener noreferrer" class="text-[#2e4dfe] hover:underline">
+                    Website
+                  </a>
+                )}
+              </div>
             </div>
           </div>
         </div>
@@ -200,17 +221,17 @@ const formattedPub = post.data.pubDate.toLocaleDateString('en-US', {
         <!-- Sticky Sidebar TOC -->
         {
           tocHeadings.length > 0 && (
-            <aside class="hidden lg:block lg:col-span-3">
-              <div class="sticky top-28 p-5 rounded-[20px] border border-slate-200/80 bg-white">
-                <h2 class="text-xs font-bold uppercase tracking-wider text-[#001f3f] mb-3">
-                  On this page
+            <aside class="hidden lg:block lg:col-span-4">
+              <div class="sticky top-28 p-6 rounded-[20px] border border-slate-200/80 bg-white">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-[#001f3f] mb-4">
+                  Table of Contents
                 </h2>
-                <ul class="space-y-2 text-sm">
+                <ul class="space-y-2.5 text-sm font-medium">
                   {tocHeadings.map((h) => (
-                    <li class={h.depth === 3 ? 'pl-3' : ''}>
+                    <li class={h.depth === 3 ? 'pl-3.5' : ''}>
                       <a
                         href={`#${h.slug}`}
-                        class="block text-[#5c6671] hover:text-[#2e4dfe] transition-colors leading-snug"
+                        class="block text-[#475569] hover:text-[#2e4dfe] transition-colors leading-snug"
                       >
                         {h.text}
                       </a>

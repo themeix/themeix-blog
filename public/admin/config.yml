@@ -69,6 +69,9 @@ collections:
       - { label: "Avatar", name: "avatar", widget: "image", default: "/blog/images/logo.png" }
       - { label: "Website", name: "website", widget: "string", required: false }
       - { label: "Twitter Handle", name: "twitter", widget: "string", required: false }
+      - { label: "Facebook URL", name: "facebook", widget: "string", required: false }
+      - { label: "LinkedIn URL", name: "linkedin", widget: "string", required: false }
+      - { label: "TikTok URL", name: "tiktok", widget: "string", required: false }
 
   - name: "tags"
     label: "Tags"

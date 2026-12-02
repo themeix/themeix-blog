@@ -26,6 +26,9 @@ const authors = defineCollection({
     avatar: z.string().default('/blog/images/logo.png'),
     website: z.string().optional(),
     twitter: z.string().optional(),
+    facebook: z.string().optional(),
+    linkedin: z.string().optional(),
+    tiktok: z.string().optional(),
   }),
 });
 

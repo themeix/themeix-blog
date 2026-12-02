@@ -67,7 +67,63 @@ const canonicalUrl = `https://themeix.com/blog/author/${authorSlug}/`;
             {authorPosts.length} {authorPosts.length === 1 ? 'Article' : 'Articles'}
           </span>
           <h1 class="text-3xl md:text-4xl font-bold text-[#001f3f] mb-2">{authorName}</h1>
-          <p class="text-[#5c6671] max-w-2xl leading-relaxed">{authorBio}</p>
+          <p class="text-[15px] md:text-base font-medium text-[#475569] max-w-2xl leading-relaxed">{authorBio}</p>
+          {
+            (authorData?.facebook || authorData?.linkedin || authorData?.tiktok || authorData?.twitter || authorData?.website) && (
+              <div class="flex flex-wrap items-center gap-2.5 mt-4">
+                {authorData?.facebook && (
+                  <a
+                    href={authorData.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-[#001f3f] hover:border-[#2e4dfe] hover:text-[#2e4dfe] transition-colors"
+                  >
+                    Facebook
+                  </a>
+                )}
+                {authorData?.linkedin && (
+                  <a
+                    href={authorData.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-[#001f3f] hover:border-[#2e4dfe] hover:text-[#2e4dfe] transition-colors"
+                  >
+                    LinkedIn
+                  </a>
+                )}
+                {authorData?.tiktok && (
+                  <a
+                    href={authorData.tiktok}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-[#001f3f] hover:border-[#2e4dfe] hover:text-[#2e4dfe] transition-colors"
+                  >
+                    TikTok
+                  </a>
+                )}
+                {authorData?.twitter && (
+                  <a
+                    href={authorData.twitter.startsWith('http') ? authorData.twitter : `https://x.com/${authorData.twitter.replace(/^@/, '')}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-[#001f3f] hover:border-[#2e4dfe] hover:text-[#2e4dfe] transition-colors"
+                  >
+                    X (Twitter)
+                  </a>
+                )}
+                {authorData?.website && (
+                  <a
+                    href={authorData.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-[#001f3f] hover:border-[#2e4dfe] hover:text-[#2e4dfe] transition-colors"
+                  >
+                    Website
+                  </a>
+                )}
+              </div>
+            )
+          }
         </div>
       </div>
     </div>
