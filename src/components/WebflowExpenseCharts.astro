@@ -1,0 +1,142 @@
+---
+const categories = [
+  { label: 'tormont-50', amount: 572.0, note: 'CMS → Premium Hosting' },
+  { label: 'Other / Unallocated', amount: 515.3, note: 'Multi-line & adjustments' },
+  { label: 'Templates (4x)', amount: 476.0, note: 'Asteria, Scientis, CorporateAgency, Corpkit X' },
+  { label: 'delphx', amount: 456.0, note: 'CMS → Premium Hosting' },
+  { label: 'hope-neuron-new-site', amount: 446.0, note: 'CMS → Premium Hosting' },
+  { label: 'Workspace (Core)', amount: 308.0, note: '$28/mo seat plan' },
+  { label: 'tormont-strategies', amount: 87.0, note: 'CMS Hosting' },
+];
+
+const maxAmount = 600;
+
+const monthlyPoints = [
+  { m: 'Apr 25', v: 49 },
+  { m: 'Jun 25', v: 169 },
+  { m: 'Sep 25', v: 418.76 },
+  { m: 'Oct 25', v: 283.31 },
+  { m: 'Nov 25', v: 285 },
+  { m: 'Dec 25', v: 285 },
+  { m: 'Jan 26', v: 109.23 },
+  { m: 'Feb 26', v: 115 },
+  { m: 'Mar 26', v: 115 },
+  { m: 'Apr 26', v: 115 },
+  { m: 'May 26', v: 115 },
+  { m: 'Jun 26', v: 115 },
+  { m: 'Jul 26', v: 145 },
+  { m: 'Aug 26', v: 145 },
+  { m: 'Sep 26', v: 145 },
+  { m: 'Oct 26', v: 145 },
+  { m: 'Nov 26', v: 106 },
+];
+
+const svgW = 640;
+const svgH = 210;
+const padL = 44;
+const padR = 16;
+const padT = 18;
+const padB = 30;
+const plotW = svgW - padL - padR;
+const plotH = svgH - padT - padB;
+const maxV = 450;
+
+const coords = monthlyPoints.map((pt, i) => {
+  const x = padL + (i / (monthlyPoints.length - 1)) * plotW;
+  const y = padT + plotH - (pt.v / maxV) * plotH;
+  return { ...pt, x: Number(x.toFixed(1)), y: Number(y.toFixed(1)) };
+});
+const polylinePoints = coords.map((c) => `${c.x},${c.y}`).join(' ');
+const areaPoints = `${padL},${padT + plotH} ${polylinePoints} ${coords[coords.length - 1].x},${padT + plotH}`;
+---
+
+<div class="not-prose my-10 space-y-6">
+  <!-- KPI Summary Strip -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="p-4 rounded-2xl bg-[#f2f4fb] border border-[#e2e7ff]">
+      <div class="text-xs font-bold uppercase tracking-wider text-[#5c6671] mb-1">Total Charged</div>
+      <div class="text-2xl font-bold text-[#001f3f]">$2,860.30</div>
+      <div class="text-xs font-medium text-[#475569] mt-0.5">Apr 2025 – Nov 2026</div>
+    </div>
+    <div class="p-4 rounded-2xl bg-[#f2f4fb] border border-[#e2e7ff]">
+      <div class="text-xs font-bold uppercase tracking-wider text-[#5c6671] mb-1">Non-Template Bills</div>
+      <div class="text-2xl font-bold text-[#2e4dfe]">$2,384.30</div>
+      <div class="text-xs font-medium text-[#475569] mt-0.5">Hosting &amp; Workspace</div>
+    </div>
+    <div class="p-4 rounded-2xl bg-[#f2f4fb] border border-[#e2e7ff]">
+      <div class="text-xs font-bold uppercase tracking-wider text-[#5c6671] mb-1">Templates</div>
+      <div class="text-2xl font-bold text-[#001f3f]">$476.00</div>
+      <div class="text-xs font-medium text-[#475569] mt-0.5">4 template purchases</div>
+    </div>
+    <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+      <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-1">After Astro Migration</div>
+      <div class="text-2xl font-bold text-emerald-700">$0 / mo</div>
+      <div class="text-xs font-medium text-emerald-700 mt-0.5">Existing cPanel / Edge</div>
+    </div>
+  </div>
+
+  <!-- Charts Grid -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Category Breakdown Bar Chart -->
+    <div class="p-6 rounded-2xl bg-white border border-slate-200/90">
+      <h3 class="text-base font-bold text-[#001f3f] mb-1">Total Charges by Website / Category</h3>
+      <p class="text-xs font-medium text-[#5c6671] mb-5">Webflow billing export (USD)</p>
+      <div class="space-y-3.5">
+        {
+          categories.map((cat) => {
+            const pct = Math.round((cat.amount / maxAmount) * 100);
+            return (
+              <div>
+                <div class="flex items-center justify-between text-xs font-semibold mb-1">
+                  <span class="text-[#001f3f]">{cat.label}</span>
+                  <span class="text-[#2e4dfe]">${cat.amount.toFixed(2)}</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-[#f2f4fb] overflow-hidden">
+                  <div
+                    class="h-full rounded-full bg-gradient-to-r from-[#2e4dfe] to-[#6495ed]"
+                    style={`width: ${pct}%`}
+                  />
+                </div>
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+
+    <!-- Monthly Trend SVG Chart -->
+    <div class="p-6 rounded-2xl bg-white border border-slate-200/90 flex flex-col justify-between">
+      <div>
+        <h3 class="text-base font-bold text-[#001f3f] mb-1">Monthly Webflow Charges Trend</h3>
+        <p class="text-xs font-medium text-[#5c6671] mb-4">Peak $418.76 in Sep 2025; steady $115–$145/mo</p>
+      </div>
+      <svg viewBox={`0 0 ${svgW} ${svgH}`} class="w-full h-auto overflow-visible" role="img" aria-label="Monthly Webflow Charges Chart">
+        <defs>
+          <linearGradient id="wfArea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2e4dfe" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#2e4dfe" stop-opacity="0.01" />
+          </linearGradient>
+        </defs>
+        {[0, 150, 300, 450].map((tick) => {
+          const y = padT + plotH - (tick / maxV) * plotH;
+          return (
+            <g>
+              <line x1={padL} y1={y} x2={svgW - padR} y2={y} stroke="#e2e8f0" stroke-dasharray="3 3" />
+              <text x={padL - 8} y={y + 4} text-anchor="end" font-size="11" fill="#64748b">${tick}</text>
+            </g>
+          );
+        })}
+        <polygon points={areaPoints} fill="url(#wfArea)" />
+        <polyline fill="none" stroke="#2e4dfe" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points={polylinePoints} />
+        {coords.map((c, idx) => (
+          <g>
+            <circle cx={c.x} cy={c.y} r="3.5" fill="#ffffff" stroke="#2e4dfe" stroke-width="2" />
+            {idx % 4 === 0 && (
+              <text x={c.x} y={svgH - 8} text-anchor="middle" font-size="10" fill="#64748b">{c.m}</text>
+            )}
+          </g>
+        ))}
+      </svg>
+    </div>
+  </div>
+</div>

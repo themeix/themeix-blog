@@ -1,99 +1,94 @@
 ---
-title: "Webflow to Astro Case Study: How We Uncovered $2,860.30 in Hidden Costs and Migrated to $0/Month Hosting"
-description: "A real-world case study of auditing a 10-year client's Webflow invoices ($2,860.30 across 74 records), canceling recurring subscriptions, and migrating every site to Astro with 100% identical design and faster performance."
+title: "Webflow Alternative & Astro Migration Case Study: How We Saved $2,860.30 in Hidden Webflow Costs"
+description: "Looking for a fast, zero-cost Webflow alternative? Read our real-world Astro migration case study for Kara Wood—uncovering $2,860.30 across 74 Webflow invoices and migrating every site to Astro with 100% identical design."
 pubDate: "2026-12-02T15:00:00.000Z"
-updatedDate: "2026-12-02T15:00:00.000Z"
+updatedDate: "2026-12-02T15:30:00.000Z"
 author: "nurullah"
 tags: ["case-study", "astro", "seo", "tips-tricks"]
 featuredImage: "/blog/content/images/2026/12/webflow-to-astro-case-study.webp"
-featuredImageAlt: "Webflow to Astro Migration Case Study: Saving $2,860.30"
+featuredImageAlt: "Webflow Alternative & Astro Migration Case Study: Saving $2,860.30"
 draft: false
 ---
+import WebflowExpenseCharts from '../../components/WebflowExpenseCharts.astro';
+import LightboxGallery from '../../components/LightboxGallery.astro';
 
-If you are running your business or client websites on Webflow, here is a quick exercise: **open your Webflow billing history and add up every invoice from the last 12 to 18 months.**
+If you are evaluating a **Webflow alternative** or considering a **Webflow to Astro migration**, start with one simple exercise: **open your Webflow billing history and add up every invoice from the last 12 to 18 months.**
 
-Most Webflow users never do this. Why? Because each individual charge looks small and reasonable—$29/month here, $39/month there, $28/month for a workspace seat, or a one-time template fee. Nothing raises an alarm on a single credit card statement.
+Most businesses running sites on Webflow never do this audit. Every individual charge looks small and reasonable on its own—$29/month for CMS hosting, $39/month for a tier bump, $28/month for a workspace seat, or a one-time template purchase. Nothing triggers an alarm on a single monthly statement.
 
-Until you look at the total.
+Until you look at the cumulative total.
 
-I have been working with one of my long-term clients for nearly **10 years**. Because of that long-standing trust, I had full access to their Webflow account. Recently, I decided to export and audit their complete Webflow invoice history—and what I found shocked both of us.
+For nearly **10 years**, I have worked closely with [Kara Wood](https://karawoodandco.com/) on her digital properties and web infrastructure. Because of that long-term partnership, I had full access to her Webflow workspace. Recently, I exported and audited every single Webflow invoice from **April 30, 2025 to November 21, 2026**—and the numbers were an eye-opener for both of us.
 
-## The Audit: $2,860.30 Across 74 Invoices
+## The Billing Audit: $2,860.30 Across 74 Webflow Invoices
 
-Between **April 30, 2025 and November 21, 2026**, Webflow billed the client a grand total of **$2,860.30** across **74 separate invoice records**.
+Over that 19-month window, Webflow charged a grand total of **$2,860.30 USD** across **74 invoice records**. Every charge followed Webflow's standard pricing—multiple site plans, a Core monthly workspace subscription, four paid templates, and multi-line adjustments—yet the client had no idea the quiet recurring burn had nearly reached **$3,000**.
 
-Every single charge was legitimate under Webflow's pricing model—CMS hosting, Premium hosting upgrades, a Core monthly workspace plan, four templates, and multi-line adjustments. Yet the client had no idea the cumulative total had quietly crossed nearly **$3,000** in under 19 months.
+<WebflowExpenseCharts />
 
-Here is the exact breakdown from the Webflow invoice export:
+### Proof from the Webflow Billing Export
 
-| Website / Expense Category | Total Charged (USD) | Billing Details |
-| --- | --- | --- |
-| `tormont-50` | $572.00 | CMS Hosting, later Premium Hosting |
-| `delphx` | $456.00 | CMS Hosting, later Premium Hosting |
-| `hope-neuron-new-site` | $446.00 | CMS Hosting, later Premium Hosting |
-| `tormont-strategies` | $87.00 | CMS Hosting |
-| Workspace Subscription | $308.00 | Core monthly workspace plan ($28/mo) |
-| Templates (4 purchases) | $476.00 | Asteria ($49), Scientis ($169), CorporateAgency ($129), Corpkit X ($129) |
-| Other / Unallocated | $515.30 | Generic multi-line invoices & adjustments, net of credits |
-| **Grand Total** | **$2,860.30** | **74 invoice records (Apr 2025 – Nov 2026)** |
+Click any of the three invoice screenshots below to inspect the full, unedited Webflow billing history (from April 2025 through June 2026 and beyond):
 
-### How the Monthly Bills Compounded
+<LightboxGallery
+  images={[
+    {
+      src: "/blog/content/images/2026/12/webflow-invoices-1.webp",
+      alt: "Webflow billing history screenshot 1 — January to June 2026",
+      caption: "Invoices: Jan 2026 – Jun 2026",
+    },
+    {
+      src: "/blog/content/images/2026/12/webflow-invoices-2.webp",
+      alt: "Webflow billing history screenshot 2 — September 2025 to January 2026",
+      caption: "Invoices: Sep 2025 – Jan 2026",
+    },
+    {
+      src: "/blog/content/images/2026/12/webflow-invoices-3.webp",
+      alt: "Webflow billing history screenshot 3 — April to September 2025",
+      caption: "Invoices: Apr 2025 – Sep 2025",
+    },
+  ]}
+/>
 
-Notice what happened over time:
-- **Template purchases alone** cost **$476.00** upfront (`Asteria` $49, `Scientis` $169, `CorporateAgency` $129, `Corpkit X` $129).
-- **Non-template recurring charges** totaled **$2,384.30**.
-- Individual sites started at **$29/month** (CMS Hosting) and silently jumped to **$39/month** (Premium Hosting) in July 2026, while the Core Workspace added another **$28/month** on top.
-- Peak months like September 2025 hit **$418.76**, and even steady-state months with three active sites + workspace ran **$115 to $145 every single month**.
+### Where Every Dollar Went
 
-## The ROI Reality Check
+- **Site Hosting ($1,561.00):** `tormont-50` ($572.00), `delphx` ($456.00), `hope-neuron-new-site` ($446.00), and `tormont-strategies` ($87.00). Each active site started on $29/month CMS Hosting and jumped to $39/month Premium Hosting in July 2026.
+- **Workspace Subscription ($308.00):** Core monthly workspace plan at $28/month just to keep managing the projects.
+- **Template Purchases ($476.00):** Four separate templates—*Asteria* ($49), *Scientis* ($169), *CorporateAgency* ($129), and *Corpkit X* ($129).
+- **Other / Unallocated ($515.30):** Generic multi-line invoices (`2 line items`, `3 line items`, `Limited (+1)`, `Full (+1)`) net of credits.
 
-When we put that **$2,860.30** figure on the table, the real question wasn't whether Webflow is a good visual builder—it was **Return on Investment (ROI)**.
+In peak months like September 2025, total Webflow charges hit **$418.76**. Even during normal steady-state months, the client was paying **$115 to $145 every single month**.
 
-Ask yourself the same question:
-1. How much total money have you spent on Webflow hosting, workspaces, and templates over the full lifecycle of your website?
-2. How much measurable profit or revenue did that website actually generate in return?
+## The ROI Reality Check for Webflow Users
 
-For many informational, SaaS marketing, agency, and corporate sites, paying $1,500–$3,000 every 18 months just to keep static pages online makes zero financial sense—especially when modern static and edge architectures can deliver **faster load times for $0/month**.
+Every charge on that report was technically valid under Webflow's pricing—which is exactly why it is so dangerous for your budget. When you look at the full lifecycle of a website, you have to ask:
 
-## The Client's Reaction
+1. **How much have you actually paid Webflow** over the past 12–24 months across hosting, workspaces, and templates?
+2. **What is your real Return on Investment (ROI)** from those websites?
 
-When I shared the full expense report with the client, they were genuinely stunned. After working together for almost a decade, they hadn't realized how fragmented the Webflow billing had become across sites, workspaces, and line items.
+For marketing sites, portfolios, SaaS landing pages, and content-driven businesses, paying $1,500–$3,000 every 18 months just to keep static HTML and CSS online kills ROI—especially when an **Astro migration** gives you a faster, cleaner **Webflow alternative** at **$0/month**.
 
-> "I honestly had no idea we had spent over $2,860 on Webflow in just a year and a half—each monthly charge looked small on its own. Thank you so much for digging into this and catching it for us. Moving everything off Webflow without losing our design is a huge relief."
+## Kara Wood's Reaction After Seeing the Report
 
-## The Solution: Migrating Every Site to Astro at $0 Extra Cost
+When I walked [Kara Wood](https://karawoodandco.com/) through the $2,860.30 invoice breakdown, she was genuinely shocked. After nearly 10 years of working together, she hadn't realized how silently those $28–$39 charges were stacking up across multiple sites.
 
-Instead of letting another $145/month burn through their budget, we took decisive action:
+> "I had no idea we had spent over $2,860 on Webflow in just a year and a half—every individual charge looked small on its own. Thank you so much for investigating this and bringing it to my attention. Moving everything off Webflow without changing our design is an incredible relief."
+> — **Kara Wood**, [karawoodandco.com](https://karawoodandco.com/)
 
-1. **Canceled every Webflow hosting and workspace subscription** after backing up and exporting all assets, content, and SEO metadata.
-2. **Rebuilt and migrated all sites to Astro**—a modern, zero-JavaScript-by-default web framework built for speed and SEO.
-3. **Preserved 100% of the exact design:** Every layout, font, color palette, responsive breakpoint, and visual detail remained **100% identical** to the original Webflow sites. Zero design compromise.
-4. **Deployed on existing cPanel hosting for $0 extra:** Because the client already had cPanel hosting for their business, all the migrated Astro sites now run directly on their existing server with **zero additional monthly fees**.
+## Why Astro Is the Best Webflow Alternative
 
-### Even Without cPanel: $0/Month Hosting with GitHub Pages & Cloudflare Workers
+After canceling all Webflow hosting and workspace subscriptions, we executed a complete **Webflow to Astro migration** for every site. Here is why **Astro** is the ideal **Webflow alternative** for performance-focused businesses:
 
-What if you don't even have cPanel hosting—or don't want to pay for any server at all?
+1. **100% Identical Design Parity:** We preserved every layout, font, color token, animation, and responsive breakpoint from the original Webflow builds. Visually, visitors cannot tell anything changed—except the sites feel noticeably faster.
+2. **$0 Extra Hosting on Existing cPanel:** Because the client already had cPanel hosting, we deployed the compiled Astro builds directly onto her existing server with **zero additional monthly cost**.
+3. **Free Static & Functional Hosting Anywhere:** Don't have cPanel? You can host an Astro site **100% free** on **GitHub Pages**, or pair Astro with **Cloudflare Workers / Pages** to run dynamic forms, API endpoints, redirects, and headless CMS workflows—still at **$0/month**.
+4. **Superior Speed & Technical SEO:** Astro ships zero unnecessary JavaScript by default, resulting in instant Time to First Byte (TTFB), higher Core Web Vitals scores, and total control over JSON-LD schema markup, `robots.txt`, `sitemap.xml`, and `llms.txt`.
 
-With **Astro**, you can deploy and host your entire website **100% free** using:
-- **GitHub Pages** for instant static hosting with automated builds via GitHub Actions.
-- **Cloudflare Workers / Pages** when you need dynamic or functional features—like contact form handlers, API proxies, redirects, or CMS authentication—still at **$0/month** on Cloudflare's generous free tier.
+## Need Help with Your Webflow to Astro Migration?
 
-We actually run this very blog (`themeix.com/blog`) on Astro + GitHub Pages + Cloudflare Workers + Decap CMS with zero monthly CMS or hosting fees.
+If you want to stop paying recurring Webflow hosting and workspace fees without sacrificing your design or SEO rankings, an **Astro migration** pays for itself almost immediately.
 
-## Performance Results After Migration
+We handle end-to-end **Webflow to Astro migrations**—preserving 100% of your existing design, URLs, redirects, and forms, and deploying to your existing cPanel, GitHub Pages, or Cloudflare Workers:
 
-Moving from Webflow to Astro didn't just eliminate **$1,500+ per year** in recurring platform bills—it also made the websites noticeably better:
-
-- **Faster Page Loads:** Static HTML + minimal CSS/JS means near-instant Time to First Byte (TTFB) and snappy navigation.
-- **Better Core Web Vitals:** Cleaner DOM structure without Webflow's bundled runtime scripts.
-- **Full Code & SEO Ownership:** Complete control over JSON-LD schema markup, `robots.txt`, `sitemap.xml`, `llms.txt`, and URL structure—no vendor lock-in ever again.
-
-## Want to Cut Your Webflow Bills to $0?
-
-If you suspect your Webflow account is quietly draining thousands of dollars a year, start by exporting your invoices and calculating your real ROI.
-
-And if you want to migrate your Webflow site to **Astro**—keeping **100% of your existing design, animations, and SEO rankings** while running on your existing cPanel, GitHub Pages, or Cloudflare Workers—we can handle the entire migration for you.
-
-- **Contact us:** [themeix.com/contact](https://themeix.com/contact/)
-- **WhatsApp:** [+880 1616 220200](https://wa.me/8801616220200)
-- **Email:** [support@themeix.com](mailto:support@themeix.com)
+- **Direct Migration Inquiry (Themeix):** [themeix.com/contact](https://themeix.com/contact/) · WhatsApp [+880 1616 220200](https://wa.me/8801616220200) · [support@themeix.com](mailto:support@themeix.com)
+- **Dedicated Website Migration Services:** You can also explore specialized [website migration services from Web Solutions & Graphics](https://websolutionsandgraphics.com/services/website-migration/) for hands-off platform transitions, SEO preservation, and zero-downtime launches.

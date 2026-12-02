@@ -1,0 +1,152 @@
+---
+export interface GalleryImage {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
+export interface Props {
+  images: GalleryImage[];
+}
+
+const { images } = Astro.props;
+---
+
+<div class="not-prose my-8">
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    {
+      images.map((img, index) => (
+        <button
+          type="button"
+          class="gallery-trigger group relative rounded-2xl overflow-hidden border border-slate-200 bg-white text-left cursor-zoom-in focus:outline-none focus:ring-2 focus:ring-[#2e4dfe]"
+          data-index={index}
+          data-src={img.src}
+          data-alt={img.alt}
+          data-caption={img.caption || img.alt}
+          aria-label={`View ${img.alt} full size`}
+        >
+          <div class="aspect-[4/3] overflow-hidden bg-[#f5f5f7]">
+            <img
+              src={img.src}
+              alt={img.alt}
+              loading="lazy"
+              class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
+            />
+          </div>
+          {img.caption && (
+            <div class="px-3.5 py-2.5 text-xs font-semibold text-[#001f3f] bg-white border-t border-slate-100 flex items-center justify-between">
+              <span class="truncate">{img.caption}</span>
+              <span class="text-[#2e4dfe] shrink-0 ml-2">Zoom &rarr;</span>
+            </div>
+          )}
+        </button>
+      ))
+    }
+  </div>
+</div>
+
+<!-- Lightbox Modal -->
+<div
+  id="blog-lightbox"
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Invoice Screenshot Lightbox"
+>
+  <button
+    id="lb-close"
+    type="button"
+    class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-xl font-bold transition-colors"
+    aria-label="Close lightbox"
+  >
+    &times;
+  </button>
+
+  <button
+    id="lb-prev"
+    type="button"
+    class="absolute left-3 md:left-6 z-10 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-lg font-bold transition-colors"
+    aria-label="Previous image"
+  >
+    &#8592;
+  </button>
+
+  <div class="max-w-5xl max-h-[90vh] flex flex-col items-center">
+    <img
+      id="lb-img"
+      src=""
+      alt=""
+      class="max-h-[82vh] w-auto rounded-xl shadow-2xl object-contain bg-white"
+    />
+    <p id="lb-caption" class="mt-3 text-sm font-medium text-slate-200 text-center"></p>
+  </div>
+
+  <button
+    id="lb-next"
+    type="button"
+    class="absolute right-3 md:right-6 z-10 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-lg font-bold transition-colors"
+    aria-label="Next image"
+  >
+    &#8594;
+  </button>
+</div>
+
+<script is:inline>
+  (function () {
+    const triggers = Array.from(document.querySelectorAll('.gallery-trigger'));
+    const modal = document.getElementById('blog-lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbCaption = document.getElementById('lb-caption');
+    const closeBtn = document.getElementById('lb-close');
+    const prevBtn = document.getElementById('lb-prev');
+    const nextBtn = document.getElementById('lb-next');
+
+    if (!modal || !lbImg || triggers.length === 0) return;
+
+    let currentIdx = 0;
+
+    function show(idx) {
+      currentIdx = (idx + triggers.length) % triggers.length;
+      const el = triggers[currentIdx];
+      lbImg.src = el.getAttribute('data-src') || '';
+      lbImg.alt = el.getAttribute('data-alt') || '';
+      if (lbCaption) {
+        lbCaption.textContent = el.getAttribute('data-caption') || '';
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function hide() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    triggers.forEach((btn, i) => {
+      btn.addEventListener('click', () => show(i));
+    });
+
+    closeBtn?.addEventListener('click', hide);
+    prevBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      show(currentIdx - 1);
+    });
+    nextBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      show(currentIdx + 1);
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) hide();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') hide();
+      if (e.key === 'ArrowLeft') show(currentIdx - 1);
+      if (e.key === 'ArrowRight') show(currentIdx + 1);
+    });
+  })();
+</script>
