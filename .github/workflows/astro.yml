@@ -73,6 +73,7 @@ jobs:
         run: |
           mkdir -p _pages/blog
           cp -r dist/* _pages/blog/
+          touch _pages/.nojekyll _pages/blog/.nojekyll
           mv _pages/blog/CNAME _pages/CNAME
           cat << 'EOF' > _pages/index.html
           <!doctype html>
