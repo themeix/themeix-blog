@@ -1,0 +1,41 @@
+---
+const astro = [
+  'Most pages are content: blog, docs, marketing site, portfolio',
+  'You care about Core Web Vitals and want them good by default',
+  'You want cheap hosting: cPanel, GitHub Pages, any CDN',
+  'Your team mixes React, Vue or Svelte, or plain HTML',
+  'Editors write in Markdown, MDX or a headless CMS',
+];
+const next = [
+  'Users log in and see their own data',
+  'You are building a dashboard, SaaS app or store with a cart',
+  'Most of the UI is interactive and shares state',
+  'Your team already thinks in React and wants one mental model',
+  'You plan to deploy on Vercel or run a Node server anyway',
+];
+---
+
+<div class="not-prose my-10 grid grid-cols-1 md:grid-cols-2 gap-5">
+  <div class="p-6 rounded-[20px] bg-[#f2f4fb] border border-[#e2e7ff]">
+    <div class="text-xs font-bold uppercase tracking-wider text-[#2e4dfe] mb-2">Pick Astro if</div>
+    <ul class="space-y-2.5">
+      {astro.map((item) => (
+        <li class="flex gap-2.5 text-sm text-[#334155] leading-relaxed">
+          <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#2e4dfe]" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="p-6 rounded-[20px] bg-white border border-slate-200">
+    <div class="text-xs font-bold uppercase tracking-wider text-[#001f3f] mb-2">Pick Next.js if</div>
+    <ul class="space-y-2.5">
+      {next.map((item) => (
+        <li class="flex gap-2.5 text-sm text-[#334155] leading-relaxed">
+          <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#001f3f]" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>

@@ -99,6 +99,23 @@
   padding: 1.25rem 1.5rem;
 }
 
+.prose-themeix :where(blockquote):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  border-left: none;
+  background-color: #f2f4fb;
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  font-style: normal;
+}
+
+.prose-themeix :where(table):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.prose-themeix :where(th, td):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  padding: 0.75rem 1rem;
+}
+
 .prose-themeix :where(code):not(:where(pre *, [class~="not-prose"], [class~="not-prose"] *)) {
   background-color: #f2f4fb;
   color: #2e4dfe;

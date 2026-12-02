@@ -183,16 +183,16 @@ const formattedPub = post.data.pubDate.toLocaleDateString('en-US', {
               class="w-16 h-16 rounded-full object-cover border-2 border-white shadow-sm shrink-0"
             />
             <div class="flex-1">
-              <div class="text-xs font-bold uppercase tracking-wider text-[#2e4dfe] mb-1">
+              <div class="text-sm font-bold uppercase tracking-wider text-[#2e4dfe] mb-1">
                 Written by
               </div>
-              <h3 class="text-xl font-bold text-[#001f3f] mb-1">
+              <h3 class="text-xl font-bold text-[#001f3f] mb-1.5">
                 <a href={`/blog/author/${author.slug}/`} class="hover:text-[#2e4dfe] transition-colors">
                   {author.name}
                 </a>
               </h3>
-              <p class="text-sm font-medium text-[#475569] leading-relaxed">{author.bio}</p>
-              <div class="flex flex-wrap items-center gap-3 mt-3 text-xs font-semibold">
+              <p class="text-[15px] font-medium text-[#475569] leading-relaxed">{author.bio}</p>
+              <div class="flex flex-wrap items-center gap-4 mt-3.5 text-sm font-semibold">
                 {'facebook' in author && author.facebook && (
                   <a href={author.facebook} target="_blank" rel="noopener noreferrer" class="text-[#2e4dfe] hover:underline">
                     Facebook
@@ -223,15 +223,15 @@ const formattedPub = post.data.pubDate.toLocaleDateString('en-US', {
           tocHeadings.length > 0 && (
             <aside class="hidden lg:block lg:col-span-4">
               <div class="sticky top-28 p-6 rounded-[20px] border border-slate-200/80 bg-white">
-                <h2 class="text-xs font-bold uppercase tracking-wider text-[#001f3f] mb-4">
+                <h2 class="text-sm font-bold uppercase tracking-wider text-[#001f3f] mb-4">
                   Table of Contents
                 </h2>
-                <ul class="space-y-2.5 text-sm font-medium">
+                <ul class="space-y-3 text-[15px] font-medium">
                   {tocHeadings.map((h) => (
                     <li class={h.depth === 3 ? 'pl-3.5' : ''}>
                       <a
                         href={`#${h.slug}`}
-                        class="block text-[#475569] hover:text-[#2e4dfe] transition-colors leading-snug"
+                        class="block text-[#475569] hover:text-[#2e4dfe] transition-colors leading-relaxed"
                       >
                         {h.text}
                       </a>
