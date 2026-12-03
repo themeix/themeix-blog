@@ -1,11 +1,22 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { blogNow } from './scheduled.mjs';
 
 export type BlogPost = CollectionEntry<'blog'>;
 export type AuthorEntry = CollectionEntry<'authors'>;
 export type TagEntry = CollectionEntry<'tags'>;
 
+/**
+ * Posts that are live. A post with a future pubDate is scheduled: it is left
+ * out of production builds until a build runs on or after that date (the
+ * GitHub Actions workflow rebuilds daily). In `astro dev` scheduled posts are
+ * shown so they can be previewed locally.
+ */
 export async function getPublishedPosts() {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const now = blogNow();
+  const posts = await getCollection(
+    'blog',
+    ({ data }) => !data.draft && (import.meta.env.DEV || data.pubDate <= now)
+  );
   return posts.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 }
 

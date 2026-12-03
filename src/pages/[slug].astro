@@ -34,7 +34,15 @@ const author = authorsMap.get(post.data.author) || {
 
 const tags = resolvePostTags(post.data.tags, tagsMap);
 const readingTime = estimateReadingTime(post.body);
+const faqs = post.data.faqs;
 const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+if (faqs.length > 0) {
+  tocHeadings.push({ depth: 2, slug: 'faq', text: 'Frequently asked questions' });
+}
+const wordCount = post.body ? post.body.trim().split(/\s+/).length : undefined;
+const authorSameAs = [author.website, author.twitter, author.facebook, author.linkedin, author.tiktok].filter(
+  (u): u is string => typeof u === 'string' && u.startsWith('http')
+);
 
 // Related posts by overlapping tags
 const relatedPosts = allPosts
@@ -68,6 +76,9 @@ const formattedPub = post.data.pubDate.toLocaleDateString('en-US', {
   authorUrl={`https://themeix.com/blog/author/${author.slug}/`}
   tags={tags.map((t) => t.name)}
   schemaType="Article"
+  faqs={faqs}
+  authorSameAs={authorSameAs}
+  wordCount={wordCount}
   breadcrumbs={[
     { name: 'Home', url: 'https://themeix.com/' },
     { name: 'Blog', url: 'https://themeix.com/blog/' },
@@ -170,6 +181,19 @@ const formattedPub = post.data.pubDate.toLocaleDateString('en-US', {
 
           <div class="prose prose-lg prose-themeix max-w-none">
             <Content />
+            {
+              faqs.length > 0 && (
+                <section aria-labelledby="faq">
+                  <h2 id="faq">Frequently asked questions</h2>
+                  {faqs.map((f) => (
+                    <>
+                      <h3>{f.q}</h3>
+                      <p>{f.a}</p>
+                    </>
+                  ))}
+                </section>
+              )
+            }
           </div>
 
           <!-- Author Box -->

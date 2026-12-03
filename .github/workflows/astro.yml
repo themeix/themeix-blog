@@ -12,6 +12,11 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
+  # Daily rebuild so scheduled posts (future pubDate) go live on their date.
+  # Posts are scheduled for 00:00 UTC; this runs shortly after.
+  schedule:
+    - cron: "20 0 * * *"
+
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
@@ -65,6 +70,9 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Install dependencies
         run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}
+        working-directory: ${{ env.BUILD_PATH }}
+      - name: Check internal links
+        run: node scripts/check-links.mjs --strict
         working-directory: ${{ env.BUILD_PATH }}
       - name: Build with Astro
         run: ${{ steps.detect-package-manager.outputs.runner }} astro build

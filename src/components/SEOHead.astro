@@ -19,6 +19,9 @@ export interface Props {
   breadcrumbs?: BreadcrumbItem[];
   noindex?: boolean;
   schemaType?: 'WebSite' | 'Article' | 'CollectionPage' | 'ProfilePage';
+  faqs?: { q: string; a: string }[];
+  authorSameAs?: string[];
+  wordCount?: number;
 }
 
 const {
@@ -36,6 +39,9 @@ const {
   breadcrumbs = [],
   noindex = false,
   schemaType = 'WebSite',
+  faqs = [],
+  authorSameAs = [],
+  wordCount,
 } = Astro.props;
 
 const siteOrigin = 'https://themeix.com';
@@ -82,9 +88,12 @@ const primarySchema =
           '@type': 'Person',
           name: authorName,
           url: authorUrl,
+          ...(authorSameAs.length > 0 && { sameAs: authorSameAs }),
         },
         publisher: organizationSchema,
         keywords: tags.join(', '),
+        inLanguage: 'en',
+        ...(wordCount && { wordCount }),
       }
     : schemaType === 'ProfilePage'
       ? {
@@ -127,6 +136,19 @@ const breadcrumbSchema =
           position: idx + 1,
           name: item.name,
           item: item.url.startsWith('http') ? item.url : new URL(item.url, siteOrigin).toString(),
+        })),
+      }
+    : null;
+
+const faqSchema =
+  faqs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
         })),
       }
     : null;
@@ -188,3 +210,4 @@ const breadcrumbSchema =
 {breadcrumbSchema && (
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 )}
+{faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}

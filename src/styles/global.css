@@ -99,21 +99,80 @@
   padding: 1.25rem 1.5rem;
 }
 
+/* Blockquotes render as callout cards, so plain Markdown posts get
+   "Short answer" / "Key takeaways" boxes with a simple `>` block. */
 .prose-themeix :where(blockquote):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  border-left: none;
+  border-left: 4px solid #2e4dfe;
   background-color: #f2f4fb;
-  border-radius: 16px;
+  border-radius: 0 18px 18px 0;
   padding: 1.25rem 1.5rem;
+  margin: 2rem 0;
   font-style: normal;
+  font-weight: 500;
+  color: #001f3f;
 }
 
+.prose-themeix :where(blockquote p):not(:where([class~="not-prose"], [class~="not-prose"] *))::before,
+.prose-themeix :where(blockquote p):not(:where([class~="not-prose"], [class~="not-prose"] *))::after {
+  content: none;
+}
+
+.prose-themeix :where(blockquote > p:first-child > strong:first-child):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #2e4dfe;
+  margin-bottom: 0.35rem;
+}
+
+.prose-themeix :where(blockquote ul, blockquote ol):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+}
+
+/* Tables: card look, tinted header, horizontal scroll on small screens. */
 .prose-themeix :where(table):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  font-size: 1rem;
-  line-height: 1.65;
+  display: block;
+  overflow-x: auto;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.prose-themeix :where(thead th):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  background-color: #f2f4fb;
+  color: #001f3f;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .prose-themeix :where(th, td):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
   padding: 0.75rem 1rem;
+}
+
+.prose-themeix :where(tbody td:first-child):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  font-weight: 600;
+  color: #001f3f;
+}
+
+.prose-themeix :where(tbody tr:nth-child(even)):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  background-color: #fafbff;
+}
+
+.prose-themeix :where(ol > li)::marker {
+  font-weight: 700;
+}
+
+.prose-themeix :where(h2):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  scroll-margin-top: 7rem;
+}
+
+.prose-themeix :where(h3):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  scroll-margin-top: 7rem;
 }
 
 .prose-themeix :where(code):not(:where(pre *, [class~="not-prose"], [class~="not-prose"] *)) {

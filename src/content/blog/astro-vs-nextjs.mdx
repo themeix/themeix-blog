@@ -8,6 +8,19 @@ tags: ["astro", "nextjs", "seo"]
 featuredImage: "/blog/content/images/2026/12/astro-vs-nextjs.webp"
 featuredImageAlt: "Astro vs Next.js comparison for 2027"
 draft: false
+faqs:
+  - q: "Is Astro faster than Next.js?"
+    a: "For content pages, usually yes, because Astro ships no JavaScript unless you ask for it. On our sites, an Astro blog post loads 0.2 KB of JavaScript while our Next.js storefront homepage loads about 323 KB. For highly interactive apps the gap shrinks, since both need JavaScript in the browser."
+  - q: "Is Next.js better for SEO than Astro?"
+    a: "No. Both output server-rendered HTML that search engines can read. Astro tends to score better on Core Web Vitals for content sites by default, which helps page experience. Next.js can rank just as well if you keep key content in Server Components."
+  - q: "Can I use React components in Astro?"
+    a: "Yes. Install the React integration and use your components inside .astro pages. They render to HTML by default, and you add a directive like client:load or client:visible only to the ones that need to be interactive."
+  - q: "Is Astro good for ecommerce?"
+    a: "For a content-led store with a hosted checkout such as Shopify, Snipcart or Lemon Squeezy, yes. For a store with accounts, wishlists, complex filtering and custom checkout logic, Next.js is usually easier to build and maintain."
+  - q: "Should I migrate my blog from Next.js to Astro?"
+    a: "If the blog is mostly static articles and you're seeing slow page loads or high hosting bills, it's worth it. Keep every URL the same, carry over titles, descriptions and canonical tags, and add redirects for anything that changes. We kept all 100 URLs when we moved this blog, and that is the part that protects your rankings."
+  - q: "What will matter most in 2027?"
+    a: "Fast pages, clean HTML, and content that answers questions directly. Search engines and AI answer tools both reward that. Pick the framework that makes those things easy for your kind of site, and keep things simple everywhere else."
 ---
 import AstroVsNextStats from '../../components/AstroVsNextStats.astro';
 import FrameworkPicker from '../../components/FrameworkPicker.astro';
@@ -32,7 +45,7 @@ I have built client sites, storefronts and theme demos with both. So this isn't 
 | **Content workflow** | Content collections with typed Markdown and MDX | Bring your own (MDX, CMS, database) |
 | **Cheapest hosting** | Any static host, even cPanel or GitHub Pages | Vercel or a Node server for full features |
 | **Current version (Dec 2026)** | Astro 6 | Next.js 16 |
-| **Backed by** | Cloudflare (since January 2026) | Vercel |
+| **Backed by** | Cloudflare ([since January 2026](https://blog.cloudflare.com/astro-joins-cloudflare/)) | Vercel |
 | **Learning curve** | Low if you know HTML | Medium to high, mostly caching rules |
 
 ## What we measured on our own sites
@@ -47,7 +60,7 @@ The storefront is a lot more interactive, so the comparison isn't even. The real
 
 This one idea explains most of the other differences.
 
-**Astro** renders your components to HTML at build time and then drops the JavaScript. If a piece of the page needs to be interactive, like a search box or an image slider, you mark it, and only that piece hydrates. Astro calls these islands.
+**Astro** renders your components to HTML at build time and then drops the JavaScript. If a piece of the page needs to be interactive, like a search box or an image slider, you mark it, and only that piece hydrates. Astro calls these [islands](https://docs.astro.build/en/concepts/islands/).
 
 ```astro
 ---
@@ -58,7 +71,7 @@ import SearchBox from '../components/SearchBox.jsx';
 <SearchBox client:visible />   <!-- loads JS only when scrolled into view -->
 ```
 
-**Next.js** treats the page as a React application. With the App Router, components are Server Components by default, so a lot of work happens on the server. Anything that needs state or event handlers gets a `'use client'` directive, and the React runtime ships to the browser so those parts can work.
+**Next.js** treats the page as a React application. With the App Router, components are Server Components by default, so a lot of work happens on the server. Anything that needs state or event handlers gets a `'use client'` directive ([React Server Components docs](https://react.dev/reference/rsc/server-components)), and the React runtime ships to the browser so those parts can work.
 
 ```tsx
 // app/blog/[slug]/page.tsx  (Server Component by default)
@@ -78,8 +91,8 @@ We moved this blog from Ghost to Astro in late 2026. Every one of the 100 old UR
 Astro is the right pick when:
 
 - **Content is the product.** Blogs, documentation, landing pages, agency and portfolio sites. Content collections give you typed frontmatter, so a missing title or a bad date fails the build instead of going live.
-- **You want good Core Web Vitals without fighting for them.** Less JavaScript means less main-thread work, which is what usually drags down INP and LCP on content sites.
-- **Hosting cost matters.** A static Astro build is a folder of HTML, CSS and images. Upload it to the cPanel you already pay for, GitHub Pages, or Cloudflare. In our [Webflow to Astro migration case study](/blog/webflow-to-astro-migration-case-study/), a client went from paying Webflow every month to paying nothing extra for hosting.
+- **You want good [Core Web Vitals](https://web.dev/articles/vitals) without fighting for them.** Less JavaScript means less main-thread work, which is what usually drags down INP and LCP on content sites. Our guide to [why websites are slow](/blog/why-is-my-website-so-slow/) covers the other usual causes.
+- **Hosting cost matters.** A static Astro build is a folder of HTML, CSS and images. Upload it to the cPanel you already pay for, [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages), or [Cloudflare Pages](https://developers.cloudflare.com/pages/). We explain the setup in [how to start a website without monthly fees](/blog/how-to-start-a-website-without-monthly-fees/). In our [Webflow to Astro migration case study](/blog/webflow-to-astro-migration-case-study/), a client went from paying Webflow every month to paying nothing extra for hosting.
 - **Your team isn't all React.** Astro lets you drop in a Vue widget or a Svelte component next to plain `.astro` files. Designers who know HTML and CSS pick it up in an afternoon.
 
 Where Astro gets awkward: complex logged-in experiences. You can do auth, server endpoints and Actions in Astro, and it works, but once most of your screens are interactive and share state, you're writing a single-page app inside a framework designed for documents.
@@ -95,7 +108,7 @@ Next.js is the right pick when:
 - **You need many rendering modes in one app.** Static marketing pages, server-rendered product pages, cached API data, and streaming all live side by side.
 - **Your team already works in React.** One component model, one router, a very large ecosystem, and plenty of developers who already know it.
 
-Where Next.js hurts: caching and hosting. The caching model has changed several times across versions 13 to 16, and "why is this page stale?" is still the most common Next.js question I get from clients. Also, features like middleware, ISR and image optimization work best on Vercel. You can self-host with Node or use adapters such as OpenNext for other platforms, but it takes more setup than uploading an Astro build.
+Where Next.js hurts: caching and hosting. The caching model has changed several times across versions 13 to 16, and "why is this page stale?" is still the most common Next.js question I get from clients. Also, features like middleware, ISR and image optimization work best on Vercel. You can self-host with Node or use adapters such as [OpenNext](https://opennext.js.org/) for other platforms, but it takes more setup than uploading an Astro build.
 
 ## SEO, AEO and GEO: which ranks better?
 
@@ -124,9 +137,9 @@ A content site on Astro can cost close to nothing to host for years. A Next.js a
 
 ## Developer experience in 2027
 
-**Astro 6** brought a redesigned dev server that can run your code in the same runtime as production, a built-in Fonts API, a CSP API and live content collections. It feels calm. There's not much hidden behavior, and a page does what its file says.
+**[Astro 6](https://astro.build/blog/astro-6/)** brought a redesigned dev server that can run your code in the same runtime as production, a built-in Fonts API, a CSP API and live content collections. It feels calm. There's not much hidden behavior, and a page does what its file says.
 
-**Next.js 16** made Turbopack the default bundler, so dev builds are fast. Cache Components and the `"use cache"` directive make caching more explicit, which helps, but you still have to understand what runs on the server, what runs on the client, and what is cached. Junior developers on our team need more time to get comfortable with Next.js than with Astro.
+**[Next.js 16](https://nextjs.org/blog/next-16)** made Turbopack the default bundler, so dev builds are fast. Cache Components and the `"use cache"` directive make caching more explicit, which helps, but you still have to understand what runs on the server, what runs on the client, and what is cached. Junior developers on our team need more time to get comfortable with Next.js than with Astro.
 
 ## You don't have to choose only one
 
@@ -146,31 +159,12 @@ Each part uses the framework that suits it. The store gets React and server logi
 
 <FrameworkPicker />
 
-## Frequently asked questions
+## Related guides
 
-### Is Astro faster than Next.js?
-
-For content pages, usually yes, because Astro ships no JavaScript unless you ask for it. On our sites, an Astro blog post loads 0.2 KB of JavaScript while our Next.js storefront homepage loads about 323 KB. For highly interactive apps the gap shrinks, since both need JavaScript in the browser.
-
-### Is Next.js better for SEO than Astro?
-
-No. Both output server-rendered HTML that search engines can read. Astro tends to score better on Core Web Vitals for content sites by default, which helps page experience. Next.js can rank just as well if you keep key content in Server Components.
-
-### Can I use React components in Astro?
-
-Yes. Install the React integration and use your components inside `.astro` pages. They render to HTML by default, and you add a directive like `client:load` or `client:visible` only to the ones that need to be interactive.
-
-### Is Astro good for ecommerce?
-
-For a content-led store with a hosted checkout such as Shopify, Snipcart or Lemon Squeezy, yes. For a store with accounts, wishlists, complex filtering and custom checkout logic, Next.js is usually easier to build and maintain.
-
-### Should I migrate my blog from Next.js to Astro?
-
-If the blog is mostly static articles and you're seeing slow page loads or high hosting bills, it's worth it. Keep every URL the same, carry over titles, descriptions and canonical tags, and add redirects for anything that changes. We kept all 100 URLs when we moved this blog, and that is the part that protects your rankings.
-
-### What will matter most in 2027?
-
-Fast pages, clean HTML, and content that answers questions directly. Search engines and AI answer tools both reward that. Pick the framework that makes those things easy for your kind of site, and keep things simple everywhere else.
+- [Static website vs dynamic website](/blog/static-website-vs-dynamic-website/): the idea behind Astro's approach, in plain English
+- [Why is my website so slow?](/blog/why-is-my-website-so-slow/): 12 common causes, including too much JavaScript
+- [How to start a website without monthly fees](/blog/how-to-start-a-website-without-monthly-fees/): hosting an Astro site for free
+- [Webflow to Astro migration case study](/blog/webflow-to-astro-migration-case-study/): a real migration with real numbers
 
 ## My take
 

@@ -1,0 +1,181 @@
+---
+title: "Why Is My Website So Slow? 12 Common Reasons (and Fixes)"
+description: "Slow website? These are the 12 most common causes we find in real site audits, from oversized images to too many plugins, with a simple fix for each one."
+pubDate: "2026-12-09T00:00:00.000Z"
+updatedDate: "2026-12-09T00:00:00.000Z"
+author: "nurullah"
+tags: ["tips-tricks", "seo", "web-hosting"]
+featuredImage: "/blog/content/images/2026/12/why-is-my-website-so-slow.webp"
+featuredImageAlt: "Why is my website so slow: 12 common reasons and fixes for page speed"
+draft: false
+faqs:
+  - q: "What is the most common reason a website is slow?"
+    a: "Oversized images. A single uncompressed photo can be several megabytes, larger than the rest of the page combined. Resizing images to the size they are displayed at and converting them to WebP or AVIF fixes a large share of slow sites."
+  - q: "How do I test my website speed?"
+    a: "Use Google PageSpeed Insights, which shows both lab results and real-user Core Web Vitals data when available. Test your homepage and your most visited inner pages, on mobile, because mobile results are usually worse."
+  - q: "Does a slow website hurt SEO?"
+    a: "Yes, to a degree. Page experience, including Core Web Vitals, is part of how Google evaluates pages. More importantly, slow pages lose visitors before they read anything, which hurts conversions whether or not rankings change."
+  - q: "Is my hosting the reason my site is slow?"
+    a: "Sometimes. If the server takes more than about a second to respond before anything loads, hosting or a lack of caching is likely the cause. If the server responds quickly but the page still takes a long time to appear, the problem is usually the page itself: images, scripts, fonts or the theme."
+  - q: "Why is my website slow on mobile but fine on desktop?"
+    a: "Phones have slower processors and often slower connections. Heavy JavaScript, large images and many third-party scripts hurt mobile far more than desktop. PageSpeed Insights tests mobile with a simulated mid-range phone, which is why its mobile scores are lower."
+  - q: "What are good Core Web Vitals scores?"
+    a: "Google considers Largest Contentful Paint of 2.5 seconds or less, Interaction to Next Paint of 200 milliseconds or less, and Cumulative Layout Shift of 0.1 or less to be good, measured at the 75th percentile of real visits."
+---
+A slow site costs you twice. Visitors leave before they see what you offer, and [Google takes page experience into account](https://developers.google.com/search/docs/appearance/page-experience). Fixing speed can feel like a dark art, with endless plugins, scores that jump around and advice that contradicts itself.
+
+It doesn't need to be. In the site audits we run, the cause is rarely mysterious. It's almost always one or more of the same twelve problems. This guide shows how to find yours and fix it, starting with the changes that make the biggest difference for the least effort.
+
+> **Short answer**
+> Most websites are slow because of **oversized images**, **too many plugins or third-party scripts**, a **heavy theme**, **no caching**, or **slow hosting**. Test your site with Google PageSpeed Insights on mobile, fix the biggest item on the list first, then test again.
+
+## What "fast" actually means
+
+Google measures page experience with three [Core Web Vitals](https://web.dev/articles/vitals). These are the thresholds for a "good" score, measured on real visits:
+
+| Metric | What it measures | Good | Needs improvement | Poor |
+|---|---|---|---|---|
+| LCP (Largest Contentful Paint) | How fast the main content appears | 2.5 s or less | 2.5–4 s | Over 4 s |
+| INP (Interaction to Next Paint) | How fast the page responds to taps and clicks | 200 ms or less | 200–500 ms | Over 500 ms |
+| CLS (Cumulative Layout Shift) | How much the layout jumps while loading | 0.1 or less | 0.1–0.25 | Over 0.25 |
+
+Thresholds are from [Google's Core Web Vitals documentation](https://developers.google.com/search/docs/appearance/core-web-vitals). If your real-user numbers in PageSpeed Insights or Search Console are in the yellow or red, keep reading.
+
+## Step 1: Find out where the time goes
+
+Don't start by installing a speed plugin. Start by measuring.
+
+1. **Run [PageSpeed Insights](https://pagespeed.web.dev/) on mobile.** Test your homepage and one busy inner page, such as a product page or popular blog post. Mobile results show problems that desktop hides.
+2. **Check the server response time.** Look for "Reduce initial server response time" or the time to first byte. If the server takes longer than about a second to start sending the page, the problem is hosting, caching or the backend.
+3. **Read the Opportunities and Diagnostics sections.** They list the largest files and slowest scripts. Fix from the top of the list down, not the easiest item first.
+4. **Write down your before numbers.** You'll want to know what actually helped.
+
+## The 12 most common reasons websites are slow
+
+### 1. Images are far too big
+
+A 4000-pixel-wide photo shown in an 800-pixel box still downloads every pixel. We regularly find single images of 3 to 8 MB on homepages, heavier than everything else on the page combined.
+
+**Fix:**
+
+- Resize images to roughly the largest size they're displayed at
+- Convert to [WebP](https://web.dev/articles/serve-images-webp) or AVIF, which are much smaller than JPEG and PNG at the same quality
+- [Lazy-load images](https://web.dev/articles/browser-level-image-lazy-loading) below the fold, so they load only when the visitor scrolls near them
+- Make sure the main hero image is not lazy-loaded, because it should appear immediately
+
+### 2. Too many plugins or apps
+
+Every WordPress plugin or Shopify app can add scripts, styles and database queries, often on every page, even pages that don't use it.
+
+**Fix:** List every plugin or app and ask what it does and whether you'd notice if it were gone. Remove anything that isn't earning its place. Replace three small single-purpose plugins with one well-built one where you can. On WordPress, one tool can replace several speed plugins; we covered an example in [speeding up WordPress with NitroPack](/blog/speed-up-your-wordpress-website-using-nitropack/).
+
+### 3. Third-party scripts
+
+Chat widgets, heatmaps, several analytics tools, ad pixels, social media embeds, cookie banners. Each one loads code from someone else's server, and you have no control over how fast it is.
+
+**Fix:** Keep only the tools you actually use and look at. Load chat widgets only when someone clicks the chat button. Replace embedded social feeds with a simple link.
+
+### 4. A heavy theme or page builder
+
+Multipurpose themes and visual page builders often load code for dozens of features you'll never use: sliders, animations, icon libraries, several font families.
+
+**Fix:** Use a lightweight theme built for your type of site. We wrote about [lightweight Ghost themes](/blog/lightweight-ghost-themes/) for exactly this reason. Switching themes is a bigger job, but it often fixes speed at the root instead of patching it.
+
+### 5. No page caching
+
+Without caching, the server builds every page from scratch for every visitor: running code, querying the database, assembling HTML. That's slow, and it gets slower under load.
+
+**Fix:** Enable your host's built-in cache or a reputable caching plugin. For content sites, static generation goes further: pages are built once, ahead of time.
+
+### 6. Slow or overcrowded hosting
+
+Very cheap shared plans can pack hundreds of sites onto one server. When your neighbours are busy, you slow down.
+
+**Fix:** If server response is consistently slow even with caching enabled, move to a better host. You don't necessarily need to spend much more. Our guide to [reducing hosting costs](/blog/how-to-reduce-website-hosting-costs/) covers how to choose without overpaying, and [cheap vs premium hosting](/blog/cheap-hosting-vs-premium-hosting/) explains what the extra money actually buys.
+
+### 7. No CDN
+
+If your server is in the US and your visitor is in Asia or Europe, every file travels across the world.
+
+**Fix:** Use a CDN to serve images, CSS and JavaScript from a location near each visitor. Cloudflare's free plan is enough for most small sites.
+
+### 8. Web fonts loaded badly
+
+Loading four font families in six weights from an external service can delay text from appearing, or cause it to jump when the font swaps in.
+
+**Fix:** Use one or two families and only the weights you need. Host fonts yourself when possible, preload the main one, and use [`font-display: swap`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-face/font-display) so text shows immediately.
+
+### 9. Render-blocking CSS and JavaScript
+
+Large CSS and JavaScript files in the page head make the browser wait before showing anything at all.
+
+**Fix:** Defer non-critical scripts, load CSS only for components the page uses, and move tracking scripts so they load after the main content.
+
+### 10. Too much JavaScript in general
+
+Modern sites often ship a full app framework to show pages that are mostly text. Phones have to download, parse and run all of it before the page feels responsive. This is the most common reason for a poor INP score.
+
+That's a big part of why we moved this blog to Astro: an article here ships about 208 bytes of JavaScript, compared with hundreds of kilobytes on many framework-based sites. More on that in [Astro vs Next.js](/blog/astro-vs-nextjs/).
+
+### 11. Video backgrounds and sliders
+
+Autoplaying background videos and large homepage sliders are heavy, often hurt LCP, and rarely improve conversions. Most visitors never see slide three.
+
+**Fix:** Use one strong static image. If you need video, show a poster image with a play button and load the video only when it's clicked.
+
+### 12. A bloated database
+
+Years of post revisions, spam comments, expired temporary data and tables left behind by deleted plugins slow every database query.
+
+**Fix:** Limit stored revisions, clear spam and expired transients, and remove leftover tables from plugins you've deleted. Take a backup first.
+
+## Bonus: layout shift problems (CLS)
+
+If your page jumps around while loading, that's [layout shift](https://web.dev/articles/optimize-cls). Common causes:
+
+- Images without width and height set
+- Ads, embeds or banners that load in late and push content down
+- Web fonts that swap with very different sizes
+
+Setting image dimensions and reserving space for late-loading elements fixes most CLS issues.
+
+## Quick wins vs bigger fixes
+
+| Fix | Effort | Typical impact |
+|---|---|---|
+| Compress and resize images | Low | High |
+| Remove unused plugins and scripts | Low | Medium to high |
+| Turn on caching + free CDN | Low | High |
+| Fix font loading | Low | Medium |
+| Switch to a lightweight theme | Medium | High |
+| Move to better hosting | Medium | Medium to high |
+| Rebuild as a static site | Higher | Very high for content sites |
+
+Start at the top. Most sites get most of their speed back from the first three rows.
+
+## A simple speed routine
+
+Speed isn't a one-time fix. Sites get slower as new plugins, images and scripts are added. A light routine keeps it in check:
+
+- **Monthly:** run PageSpeed Insights on your key pages and compare with last month
+- **Before adding any plugin or script:** ask what it costs in speed
+- **Before uploading images:** resize and convert them
+- **Yearly:** review your theme, hosting and third-party tools
+
+## Related guides
+
+- [How much traffic can shared hosting handle?](/blog/how-much-traffic-can-shared-hosting-handle/): when the server is the bottleneck
+- [Cheap hosting vs premium hosting](/blog/cheap-hosting-vs-premium-hosting/): does faster hosting help?
+- [Ghost blog SEO: a complete guide](/blog/ghost-blog-seo/): speed is one part of SEO
+- [Lightweight Ghost themes](/blog/lightweight-ghost-themes/): fast themes from the start
+- [Static website vs dynamic website](/blog/static-website-vs-dynamic-website/): the fastest architecture for content sites
+
+> **Key takeaways**
+>
+> - Test with PageSpeed Insights on mobile before changing anything.
+> - Images, plugins and third-party scripts cause most slow websites.
+> - Caching plus a free CDN is the cheapest big speed win.
+> - Too much JavaScript is the most common cause of poor responsiveness on phones.
+> - For content sites, a lightweight theme or static build fixes speed at the root.
+
+Still slow after the quick wins? [Ask Themeix for a speed audit](https://themeix.com/contact/). We'll find what's actually holding your site back and tell you which fixes are worth the effort.

@@ -1,0 +1,187 @@
+---
+title: "How to Start a Website Without Monthly Fees (2027 Guide)"
+description: "Yes, you can run a real website for about $12 a year. Here's how to start one with no monthly fees using static sites and free hosting, and when it won't work."
+pubDate: "2026-12-05T00:00:00.000Z"
+updatedDate: "2026-12-05T00:00:00.000Z"
+author: "nurullah"
+tags: ["beginners", "web-hosting", "astro"]
+featuredImage: "/blog/content/images/2026/12/how-to-start-a-website-without-monthly-fees.webp"
+featuredImageAlt: "Start a website without monthly fees: $0 per month hosting with free SSL, domain and static hosting"
+draft: false
+faqs:
+  - q: "Can I really have a website with no monthly fees?"
+    a: "Yes. A static website hosted on GitHub Pages or Cloudflare Pages has no hosting bill. The only required cost is a domain name, usually around $10 to $20 per year. You can even skip that and use a free subdomain, though a custom domain looks more professional."
+  - q: "What is the catch with free website hosting?"
+    a: "Free static hosting serves pre-built pages, so it does not run PHP or a database. That means no WordPress on the same host, and features like forms, search or logins need a third-party service or a small serverless function. For most brochure sites, portfolios and blogs that is not a problem."
+  - q: "Is free hosting bad for SEO?"
+    a: "No. Google does not rank sites by what you pay for hosting. Static sites on a global CDN are usually very fast, which helps page experience. What matters is your content, your page speed and a correct technical setup with titles, sitemaps and HTTPS."
+  - q: "Do I need to know how to code?"
+    a: "Some comfort with files helps, but you do not need to be a developer. Starting from a ready-made static theme, you mostly edit Markdown text files. A one-time setup by a developer, followed by you editing content, also works well."
+  - q: "Can I add a contact form to a static website?"
+    a: "Yes. Use a form service with a free tier, or a small serverless function on Cloudflare that emails submissions to you. The form looks and works like any other contact form for your visitors."
+  - q: "What happens if my free host shuts down or changes its terms?"
+    a: "Because a static site is just files in a Git repository, you can move it to another host in minutes. That is one of the biggest advantages over website builders, where leaving usually means rebuilding."
+---
+Most people assume a website means a monthly bill forever. $15 here, $29 there, a bit more when you upgrade. That's how website builders work. It isn't how websites have to work.
+
+The blog you're reading costs nothing to host. It's a static site built with Astro, stored on GitHub and deployed automatically every day. This guide shows how you can run your own site the same way, what you give up, and when you shouldn't try it.
+
+> **Short answer**
+> Build your site as a **static website** (with Astro, Jekyll, Hugo or a ready-made static theme), host it free on **GitHub Pages** or **Cloudflare Pages**, and pay only for a **domain name**, roughly $10 to $20 a year. There's no hosting bill and no monthly fee.
+
+## What a no-monthly-fee website really costs
+
+| Item | Cost | Notes |
+|---|---|---|
+| Hosting | $0 | GitHub Pages or Cloudflare Pages free plans |
+| SSL certificate (HTTPS) | $0 | Issued and renewed automatically |
+| Domain name | ~$10–20 per year | The only required cost. Check the renewal price |
+| Theme or template | $0–150 once | Free starters exist. Premium themes save time |
+| Contact form | $0 | Free tier of a form service or a serverless function |
+| **Total ongoing** | **~$1–2 per month** | Effectively just the domain |
+
+Compare that with a typical website builder plan at $17 to $40 a month. Over five years, that's the difference between about $60 and $1,000 to $2,400.
+
+## Why static sites can be hosted for free
+
+To understand why this works, it helps to know what normal hosting does.
+
+A WordPress site builds each page when someone visits. PHP code runs, the database gets queried, and the server assembles the HTML on the spot. That needs a server running all day, every day, and servers cost money. That's what your monthly bill pays for.
+
+A static site does that work **once**, when you publish. The build step turns your content and design into a folder of finished HTML, CSS and image files. After that, there's nothing to compute. The host just hands out files.
+
+Serving files is cheap, especially from a CDN (a network of servers around the world). So companies like GitHub and Cloudflare offer it free to developers, open-source projects and small sites. For you, that means:
+
+- **No hosting bill.** The free plans are generous enough for most small sites.
+- **Fast pages.** Files come from a server near the visitor, with nothing to compute first.
+- **Better security.** No database to break into, no admin login to brute-force, no plugins to patch.
+- **Easy moves.** Your whole site is a folder of files. Moving hosts takes minutes.
+
+## Who this is for (and who it isn't)
+
+Static sites aren't right for everything. Be honest about what your site needs.
+
+**Great fit:**
+
+- Portfolios and personal sites
+- Blogs, newsletter archives and documentation
+- Service business sites: consultants, trades, clinics, agencies
+- Landing pages, event pages and product launch pages
+- Small business sites that change a few times a month
+
+**Not a great fit:**
+
+- Online stores with carts and customer accounts (unless you use a hosted checkout link)
+- Membership sites with logins and paywalls
+- Sites edited daily by many people who expect a visual page builder
+- Apps where every page depends on live data
+
+If your site is in the second list, paying for hosting is fine. Our guide on [how much it costs to build a website in 2027](/blog/how-much-does-it-cost-to-build-a-website/) shows what each kind of setup really costs per year.
+
+## What you need
+
+1. **A static site tool or theme.** [Astro](https://docs.astro.build/en/getting-started/), [Jekyll](https://jekyllrb.com/) and [Hugo](https://gohugo.io/) are the most popular. Starting from a finished template saves days of work. Our [Jekyll themes](https://themeix.com/product/category/jekyll-themes/) are built for exactly this. For more options, see our roundups of [GitHub Pages templates](/blog/best-github-pages-templates/) and [minimalist Jekyll themes](/blog/best-minimalist-jekyll-themes/).
+2. **A free GitHub account.** This is where your site files live, with full version history.
+3. **A free host.** GitHub Pages or Cloudflare Pages.
+4. **A domain name** from any registrar. Compare renewal prices, not just the first-year deal.
+5. **About a day** for the first setup, if you're doing it yourself.
+
+## Step by step: launch a website with no monthly fees
+
+### Step 1: Pick a static theme or starter
+
+Choose a template that's close to what you want: a blog, portfolio, business site or documentation layout. The closer it is, the less you have to change. Look for one that's fast, mobile-friendly and has clear documentation.
+
+### Step 2: Create a GitHub repository
+
+Sign up at GitHub and create a new repository. Upload the theme files, or use the "fork" or "use this template" button if the theme offers one. GitHub keeps every version of every file, so any mistake can be undone.
+
+### Step 3: Edit your content
+
+In most static themes, pages and posts are **Markdown files**: plain text with simple formatting like `#` for headings and `**bold**`. Settings such as your site name, logo, menu and social links live in one configuration file.
+
+You can edit files directly on GitHub in the browser, or on your computer with a free editor like VS Code. If you'd prefer an admin screen, a Git-based CMS like [Decap](https://decapcms.org/) gives you one. This blog uses Decap. Writers log in, write posts in a visual editor, and the CMS saves them to GitHub.
+
+### Step 4: Connect free hosting
+
+You have two good options:
+
+- **GitHub Pages:** Turn on Pages in your repository settings, or use a GitHub Actions workflow if your theme needs a build step (Astro does). Every time you push a change, the site rebuilds.
+- **Cloudflare Pages:** Connect your GitHub repository, choose the framework preset, and Cloudflare builds and deploys on every change.
+
+Either way, your site is live on a free subdomain within a few minutes.
+
+### Step 5: Add your own domain
+
+Buy a domain, then add it in your host's settings. You'll be told which DNS records to create at your registrar. HTTPS is set up for you automatically, usually with a free [Let's Encrypt](https://letsencrypt.org/) certificate, and it renews itself. There's nothing to pay for here.
+
+### Step 6: Set up the SEO basics
+
+- Check that every page has a unique title and meta description.
+- Make sure the theme generates a [sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview), and submit it in [Google Search Console](https://search.google.com/search-console/about).
+- Add Open Graph tags so links look good when shared on social media.
+- Compress images before uploading them.
+
+Good static themes handle most of this for you.
+
+## GitHub Pages vs Cloudflare Pages
+
+Both are good choices. The free plans differ in the details:
+
+| | GitHub Pages | Cloudflare Pages |
+|---|---|---|
+| Price | Free | Free |
+| Bandwidth | Soft limit of 100 GB per month | Static requests not metered |
+| Site size | Up to 1 GB | Up to 20,000 files |
+| Builds | Through GitHub Actions | 500 per month |
+| Custom domain + HTTPS | Yes | Yes |
+| Server-side code | No | Yes, via Functions (free daily quota) |
+| Best for | Simple sites, developers already on GitHub | Sites that need forms, redirects or small APIs |
+
+Limits are from the official [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) and [Cloudflare Pages limits](https://developers.cloudflare.com/pages/platform/limits/) documentation at the time of writing. For a small business or personal site, you won't come close to any of them. 100 GB a month is a lot of page views for a site with properly optimized images.
+
+## Adding the "dynamic" features without a server
+
+The most common worry is: "But I need a contact form." Here's how to add the usual features while staying free or close to it.
+
+| Feature | How to add it to a static site |
+|---|---|
+| Contact form | A form service with a free tier, or a Cloudflare Function that emails you |
+| Newsletter signup | Embed the signup form from your email provider |
+| Comments | GitHub-based comment widgets or a hosted comment service |
+| Site search | Client-side search built at publish time. Works well up to a few thousand pages |
+| Analytics | [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/) (free) or another privacy-friendly tool |
+| Editing without code | A Git-based CMS like Decap |
+| Selling a few products | A hosted checkout link from your payment provider |
+
+## Mistakes to avoid
+
+- **Ignoring the domain renewal price.** A $1 first-year domain that renews at $40 isn't a bargain.
+- **Uploading huge images.** Free hosting is fast, but a 5 MB photo is still a 5 MB photo. Resize and convert to WebP first.
+- **Registering the domain in someone else's name.** If a freelancer sets things up, make sure the domain and GitHub repository are in your account.
+- **Choosing a theme with no documentation.** You'll be the one maintaining it.
+- **Forgetting backups of your content.** GitHub is your backup, as long as everything lives there.
+
+## Real numbers from our own work
+
+When we moved a long-term client from Webflow to static Astro sites, the hosting bill went from $115 to $145 a month to nothing. Over the 19 months before the move, they had paid **$2,860.30** across 74 invoices. The full breakdown is in our [Webflow to Astro migration case study](/blog/webflow-to-astro-migration-case-study/).
+
+This blog runs the same way. More than 100 pages build in about two seconds, deploy through a free GitHub workflow, and cost nothing to host. If you're choosing between modern frameworks for a static build, our comparison of [Astro vs Next.js](/blog/astro-vs-nextjs/) explains which one fits which kind of site.
+
+## Related guides
+
+- [Static website vs dynamic website](/blog/static-website-vs-dynamic-website/): how static sites work and when they don't fit
+- [How much does it cost to build a website in 2027?](/blog/how-much-does-it-cost-to-build-a-website/): build and running costs by setup
+- [How to reduce website hosting costs](/blog/how-to-reduce-website-hosting-costs/): if you already pay for hosting
+- [Astro vs Next.js](/blog/astro-vs-nextjs/): choosing a framework for a static build
+- [Best GitHub Pages templates](/blog/best-github-pages-templates/): ready-made designs for free hosting
+
+> **Key takeaways**
+>
+> - A static website on GitHub Pages or Cloudflare Pages has no hosting bill.
+> - Your only required cost is a domain name, around $10 to $20 a year.
+> - Forms, search, comments and newsletters can be added with free services.
+> - You own every file, so moving hosts later takes minutes, not a rebuild.
+> - Stores and membership sites usually still need paid hosting or a platform.
+
+Want a static site without doing the setup yourself? [Contact Themeix](https://themeix.com/contact/). We'll build it, hand it over with everything in your name, and you'll never see a hosting invoice.

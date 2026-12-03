@@ -52,6 +52,13 @@ collections:
       - { label: "Featured Image Alt", name: "featuredImageAlt", widget: "string", required: false }
       - { label: "Canonical URL", name: "canonicalUrl", widget: "string", required: false }
       - { label: "Draft", name: "draft", widget: "boolean", default: false }
+      - label: "FAQs (shown at the end of the post + FAQ schema)"
+        name: "faqs"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Question", name: "q", widget: "string" }
+          - { label: "Answer", name: "a", widget: "text" }
       - { label: "Body", name: "body", widget: "markdown" }
 
   - name: "authors"

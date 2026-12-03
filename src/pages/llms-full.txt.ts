@@ -1,8 +1,10 @@
 import type { APIRoute } from 'astro';
 import { getPublishedPosts } from '../lib/blog';
+import { hiddenSlugs, unlinkHiddenPosts } from '../lib/scheduled.mjs';
 
 export const GET: APIRoute = async () => {
   const posts = await getPublishedPosts();
+  const hidden = import.meta.env.DEV ? new Set<string>() : hiddenSlugs();
 
   const sections = posts.map((p) => {
     return [
@@ -13,7 +15,10 @@ export const GET: APIRoute = async () => {
       `Tags: ${p.data.tags.join(', ')}`,
       `Description: ${p.data.description}`,
       '',
-      p.body || '',
+      unlinkHiddenPosts(p.body || '', hidden),
+      ...(p.data.faqs.length > 0
+        ? ['', '## Frequently asked questions', '', ...p.data.faqs.flatMap((f) => [`### ${f.q}`, '', f.a, ''])]
+        : []),
       '',
       '---',
       '',

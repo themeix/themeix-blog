@@ -3,33 +3,17 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
-import fs from 'node:fs';
-import path from 'node:path';
 
-/**
- * Map of post URL -> last modified date, read from post frontmatter,
- * so sitemap entries carry an accurate <lastmod>.
- */
-function buildLastmodMap() {
-  const dir = path.resolve('./src/content/blog');
-  const map = new Map();
-  for (const file of fs.readdirSync(dir)) {
-    if (!/\.mdx?$/.test(file)) continue;
-    const src = fs.readFileSync(path.join(dir, file), 'utf-8');
-    const fm = src.match(/^---\n([\s\S]*?)\n---/);
-    if (!fm) continue;
-    if (/^draft:\s*true/m.test(fm[1])) continue;
-    const get = (key) => fm[1].match(new RegExp(`^${key}:\\s*["']?([^"'\\n]+)`, 'm'))?.[1];
-    const date = get('updatedDate') || get('pubDate');
-    if (!date) continue;
-    const d = new Date(date);
-    if (!isNaN(d.getTime())) {
-      map.set(`https://themeix.com/blog/${file.replace(/\.mdx?$/, '')}/`, d.toISOString());
-    }
-  }
-  return map;
-}
-const lastmodMap = buildLastmodMap();
+import { readPostDates, remarkScheduledLinks } from './src/lib/scheduled.mjs';
+
+const isDev = process.argv.includes('dev');
+
+/** Post URL -> last modified date, so sitemap entries carry an accurate <lastmod>. */
+const lastmodMap = new Map(
+  [...readPostDates()]
+    .filter(([, d]) => !d.draft && (d.updatedDate || d.pubDate))
+    .map(([slug, d]) => [`https://themeix.com/blog/${slug}/`, (d.updatedDate || d.pubDate).toISOString()])
+);
 
 /** Rehype plugin: lazy-load + async-decode images inside post content. */
 function rehypeLazyImages() {
@@ -76,6 +60,7 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   markdown: {
+    remarkPlugins: [remarkScheduledLinks({ enabled: !isDev })],
     rehypePlugins: [rehypeLazyImages],
     shikiConfig: {
       theme: 'github-dark',

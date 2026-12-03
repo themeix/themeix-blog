@@ -1,0 +1,176 @@
+---
+title: "How to Move Your Website to a New Hosting Provider"
+description: "A step-by-step guide to moving your website to a new host with no downtime and no lost SEO: backups, DNS, email, SSL and the checks to run after the switch."
+pubDate: "2026-12-12T00:00:00.000Z"
+updatedDate: "2026-12-12T00:00:00.000Z"
+author: "nurullah"
+tags: ["web-hosting", "tutorial", "wordpress"]
+featuredImage: "/blog/content/images/2026/12/how-to-move-your-website-to-a-new-hosting-provider.webp"
+featuredImageAlt: "Move your website to a new hosting provider with no downtime"
+draft: false
+faqs:
+  - q: "Will moving hosts hurt my SEO?"
+    a: "Not if your domain and URLs stay the same. Search engines care about the address and content, not which server it comes from. Problems happen when URLs change without redirects, the site goes down for long, or the new server blocks crawlers by mistake."
+  - q: "How long does it take to move a website to a new host?"
+    a: "Copying a small site takes an hour or two. DNS changes usually spread within a few hours but can take up to 48 hours. Plan for a day, and keep the old hosting active for at least a week after the switch."
+  - q: "Can I move my website without downtime?"
+    a: "Yes. Copy the site to the new host first, test it with a temporary URL or your hosts file, lower your DNS TTL a day before, then switch DNS. Both servers serve the same site during the changeover, so visitors see no gap."
+  - q: "What happens to my email when I change hosts?"
+    a: "If your email is hosted with your web host, it moves only if you move it. Check your MX records before changing DNS. If you use Google Workspace or Microsoft 365, keep their MX records exactly as they are."
+  - q: "Do I need to transfer my domain when I change hosts?"
+    a: "No. Your domain registration and your hosting are separate. You only need to update the DNS records so the domain points to the new server. Transferring the domain to another registrar is optional and can be done later."
+  - q: "Will my new host migrate my website for free?"
+    a: "Many hosts offer free migration for WordPress sites, either through a plugin or by their support team. It is worth using, but still test the site before switching DNS and run the post-move checks yourself."
+---
+Moving hosts sounds risky, so people put it off and keep paying for a host they don't like: slow pages, unhelpful support, a renewal price that doubled. Done in the right order, though, a host move is a calm afternoon's work with no downtime and no lost rankings.
+
+We move sites for clients regularly, and we recently moved this blog from Ghost to a new platform and new hosting without losing a single URL. This is the process we follow.
+
+> **Short answer**
+> To move hosts safely: **back up everything**, **copy the site to the new host**, **test it before changing DNS**, **lower your DNS TTL** a day early, **switch DNS**, then **check SSL, email, redirects and Search Console**. Keep the old host running for at least a week as a safety net.
+
+## Before you start: map your setup
+
+People get caught out because the pieces of a website often live with different companies. Before touching anything, write down where each one is:
+
+| Item | Where it often lives | Why it matters |
+|---|---|---|
+| Domain registration | A registrar, or your old host | You need access to change DNS |
+| DNS records | Registrar, host or Cloudflare | This is the switch you flip |
+| Website files | Old host | What you're moving |
+| Database | Old host | Posts, pages, orders, users |
+| Email | Host, Google or Microsoft | Easy to break by accident |
+| SSL certificate | Host | Must be issued again on the new host |
+| Scheduled tasks and settings | Old host's control panel | Cron jobs, PHP version, redirects |
+
+Also make a note of logins for everything. Discovering mid-move that the domain is registered under a former employee's email is a bad afternoon.
+
+## Choose the right time
+
+- **Pick your quietest hours.** Check analytics for the time of day and day of week with the least traffic.
+- **Avoid busy periods.** Not the week of a sale, launch or campaign.
+- **Freeze content changes.** Ask everyone not to publish or edit during the move, or new content may be lost.
+- **For stores, plan around orders.** Orders placed on the old server after you copy the database won't be on the new one. Use a short maintenance window, or move during the quietest hour and copy recent orders over.
+
+## Step-by-step: moving your website
+
+### Step 1: Take a full backup
+
+Download all your website files and export the database. Store the backup on your computer or in cloud storage, not only on the old server. If anything goes wrong, this is your way back.
+
+For WordPress, that means the whole site folder (including `wp-content`) plus a database export from phpMyAdmin or a backup plugin.
+
+### Step 2: Lower your DNS TTL a day early
+
+TTL (time to live) tells the internet how long to remember your DNS records. If it's set to 24 hours, some visitors may keep going to your old server for a day after you switch.
+
+A day before the move, set the TTL on your main A and CNAME records to around 300 seconds (five minutes). Then, when you switch, the change spreads in minutes instead of hours.
+
+### Step 3: Set up the new hosting account
+
+Create the account, add your domain to it, and set the same PHP version and settings your site uses now. Mismatched PHP versions are a common cause of errors after a move.
+
+### Step 4: Copy the site to the new host
+
+Upload the files and import the database. For WordPress, you have three options:
+
+1. **Your new host's free migration service**, if offered. Easiest.
+2. **A migration plugin**, which packages and moves the site for you.
+3. **Manual copy** via SFTP and a database import, if you're comfortable with it.
+
+### Step 5: Update the configuration
+
+Point the site to its new database. For WordPress, that's the database name, user and password in [`wp-config.php`](https://developer.wordpress.org/advanced-administration/wordpress/wp-config/). Check file permissions and any server-specific settings, such as redirects in `.htaccess`.
+
+### Step 6: Test before switching
+
+This is the step that prevents downtime. Before changing DNS, preview the site on the new server using either:
+
+- **A temporary URL** provided by the new host, or
+- **Your computer's hosts file**, which makes only your computer load the domain from the new server
+
+Click through key pages, submit forms, test search, log in to the admin, and for stores, run a test order. Fix any problem now, while visitors are still on the old server.
+
+### Step 7: Switch DNS
+
+Point your domain's A record (or nameservers) to the new host. Because you lowered the TTL, most visitors will reach the new server within minutes.
+
+**Leave MX records alone** unless you're moving email too. If you're changing nameservers entirely, recreate every existing DNS record at the new nameserver first, especially MX, SPF, DKIM and any verification records.
+
+### Step 8: Issue SSL and force HTTPS
+
+Once DNS points to the new server, enable the free SSL certificate (usually from [Let's Encrypt](https://letsencrypt.org/)) in your new host's control panel. Then make sure every HTTP request redirects to HTTPS, and check for "mixed content" warnings where images or scripts still load over HTTP.
+
+### Step 9: Run the post-move checks
+
+Go through the checklist in the next section. Then raise your DNS TTL back to its normal value after a day or two.
+
+### Step 10: Keep the old host for a week
+
+Don't cancel the old account on the same day. Some visitors may still reach it for a while, and if something was missed, you can copy it across. After a week with no issues, download a final backup and cancel.
+
+## Post-move SEO checklist
+
+The move itself rarely hurts rankings; Google's guide to [moving a site without URL changes](https://developers.google.com/search/docs/crawling-indexing/site-move-no-url-changes) treats it as a routine change. Small mistakes afterwards do. Check each of these:
+
+1. **Same URLs.** Every page should load at exactly the same address as before. If any changed, add a [301 redirect](https://developers.google.com/search/docs/crawling-indexing/301-redirects) from old to new. Our guide to [fixing broken links and 404 errors in WordPress](/blog/how-to-fix-broken-links-404-error-in-wordpress/) shows how to find and redirect them.
+2. **[robots.txt](https://developers.google.com/search/docs/crawling-indexing/robots/intro).** New and staging servers sometimes block all crawlers by default. Make sure yours allows search engines.
+3. **No "noindex" left on.** A [noindex rule](https://developers.google.com/search/docs/crawling-indexing/block-indexing) removes pages from Google. WordPress has a "Discourage search engines from indexing this site" setting that's often ticked on fresh installs.
+4. **HTTPS works everywhere**, with no mixed-content warnings.
+5. **Sitemap loads** at its usual address and is still submitted in Google Search Console.
+6. **Canonical tags** still point to the correct domain, not a temporary URL.
+7. **Speed is the same or better.** Run PageSpeed Insights on key pages and compare with your before numbers.
+8. **Search Console shows no new errors** over the following week.
+
+When we moved this blog, we pulled every URL from the old sitemap and checked that all 100 returned the right page on the new site. Titles, descriptions and canonical tags matched as well. It's tedious work, and it's exactly what protects your traffic.
+
+## Moving email safely
+
+Email is the part most likely to break. Before switching DNS:
+
+- **Find out where email is hosted.** Look up your MX records with a free DNS lookup tool.
+- **If it's Google Workspace or Microsoft 365**, copy their MX, SPF and DKIM records exactly to any new DNS provider.
+- **If it's with your old web host**, decide whether to move it to the new host or to a dedicated email service. Copy existing mailboxes first, then switch MX records.
+- **Send test emails both ways** after the switch.
+
+## Common mistakes
+
+**Do:**
+
+- Keep the old hosting active for at least a week
+- Write down your current DNS records before changing anything
+- Test forms, logins and checkout on the new server
+- Move during your quietest hours
+
+**Don't:**
+
+- Cancel the old host the same day
+- Change domain, design and host all at once
+- Forget MX records and break your email
+- Skip checking robots.txt and noindex settings
+
+## Should you change platforms at the same time?
+
+Sometimes a host move is a good moment to ask a bigger question: does this site need a server at all? Our [static vs dynamic website guide](/blog/static-website-vs-dynamic-website/) helps you answer that. Brochure sites and blogs often run better, and free, as static sites. We covered that in [how to start a website without monthly fees](/blog/how-to-start-a-website-without-monthly-fees/). If you're leaving WordPress for Ghost, follow our guide to [migrating from WordPress to Ghost](/blog/migrate-from-wordpress-to-ghost/).
+
+If you're moving because of cost, read [how to reduce hosting costs](/blog/how-to-reduce-website-hosting-costs/) first. And if you're not sure which kind of hosting to move to, see [cheap vs premium hosting](/blog/cheap-hosting-vs-premium-hosting/).
+
+But don't change everything at once. Move the host first, confirm everything works, then redesign or change platforms later. One change at a time makes problems easy to trace.
+
+## Related guides
+
+- [Cheap hosting vs premium hosting](/blog/cheap-hosting-vs-premium-hosting/): choosing where to move
+- [How to reduce website hosting costs](/blog/how-to-reduce-website-hosting-costs/): if cost is why you're moving
+- [Static website vs dynamic website](/blog/static-website-vs-dynamic-website/): does your site need a server?
+- [How to migrate from WordPress to Ghost](/blog/migrate-from-wordpress-to-ghost/): changing platforms, not just hosts
+- [How to set up Google Analytics with Ghost CMS](/blog/how-to-set-up-google-analytics-with-ghost-cms/): keep tracking after the move
+
+> **Key takeaways**
+>
+> - Back up, copy, test, then switch DNS. Never the other way round.
+> - Lower your DNS TTL a day early so the switch takes minutes.
+> - Leave MX records alone unless you're moving email too.
+> - Keep URLs identical and check robots.txt and noindex settings after the move.
+> - Keep the old host running for a week before cancelling.
+
+Rather not do it yourself? [Themeix handles site migrations](https://themeix.com/contact/): host moves, platform changes and full rebuilds, with URLs and rankings preserved.

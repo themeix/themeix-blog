@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600">
+<defs>
+  <radialGradient id="bg" cx="0.62" cy="0.38" r="0.85">
+    <stop offset="0" stop-color="#2e6bff"/><stop offset="0.45" stop-color="#1238c9"/><stop offset="1" stop-color="#06104a"/>
+  </radialGradient>
+  <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#5fa8ff" stop-opacity="0.55"/><stop offset="1" stop-color="#5fa8ff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1b4fff" stop-opacity="0.0"/><stop offset="0.5" stop-color="#3d7bff" stop-opacity="0.55"/><stop offset="1" stop-color="#1b4fff" stop-opacity="0.15"/></linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/><stop offset="1" stop-color="#dfe7ff" stop-opacity="0.9"/></linearGradient>
+  <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a4fd6" stop-opacity="0.85"/><stop offset="1" stop-color="#0d1f7a" stop-opacity="0.9"/></linearGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1757"/><stop offset="1" stop-color="#071043"/></linearGradient>
+  <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3ee3ff"/><stop offset="1" stop-color="#6fb2ff"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe17a"/><stop offset="1" stop-color="#f2b425"/></linearGradient>
+  <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="6"/><feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer><feFlood flood-color="#7fb4ff"/><feComposite operator="in" in2="SourceAlpha"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="blur40"><feGaussianBlur stdDeviation="40"/></filter>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#020a3a" flood-opacity="0.6"/></filter>
+</defs>
+<rect width="1200" height="600" fill="url(#bg)"/>
+<circle cx="880" cy="250" r="330" fill="url(#glow)"/>
+<path d="M0 520 C 220 450 420 600 700 520 S 1050 430 1200 470 L1200 600 L0 600 Z" fill="#0b2bb0" fill-opacity="0.55"/>
+<path d="M0 548 C 260 490 470 610 760 545 S 1080 480 1200 505" fill="none" stroke="url(#wave)" stroke-width="3"/>
+<path d="M0 575 C 300 525 520 620 820 570 S 1100 520 1200 540" fill="none" stroke="url(#wave)" stroke-width="2"/>
+<!-- logo -->
+<g transform="translate(60,52) scale(0.86)">
+<path d="M64.5349 30.7323C64.5349 36.5928 66.7733 39.8486 72.0233 39.8893C72.7558 39.8893 75.157 39.7265 76.1337 39.523V34.68C75.6046 34.8021 73.4477 34.9242 72.6744 34.9242C70.5174 34.9242 69.9477 33.3369 69.9477 30.773V23.8951H76.1337V19.2555H69.9477V11.8486H64.5349V30.7323Z" fill="#FFFFFF"/>
+<path d="M79.8769 39.523H85.249V26.4183C86.5107 24.9125 87.9758 23.9765 89.6444 23.9765C91.1095 23.9765 92.7374 24.709 92.7374 27.7207V39.523H98.3537V25.523C98.3537 21.7788 95.4642 18.8893 91.5572 18.8893C88.7897 18.8893 86.7549 19.9067 85.249 21.4939V11.8486H79.8769V39.523Z" fill="#FFFFFF"/>
+<path d="M101.749 29.3486C101.749 35.1683 105.615 39.8893 112.493 39.8893C116.767 39.8893 119.778 37.8137 121.61 34.7207L117.336 32.6044C116.482 34.0288 114.65 35.2497 112.534 35.2497C110.133 35.2497 108.22 33.5811 107.691 31.6683H122.505C122.505 31.0579 122.505 30.0404 122.464 29.43C122.017 22.7962 118.028 18.8893 112.046 18.8893C106.511 18.8893 101.749 23.6509 101.749 29.3486ZM107.61 27.68C108.057 25.4416 109.644 23.5695 112.29 23.5695C114.854 23.5695 116.482 25.5637 116.685 27.68H107.61Z" fill="#FFFFFF"/>
+<path d="M131.312 39.523V25.93C132.411 24.7904 133.795 24.0172 135.3 24.0172C136.481 24.0172 137.905 24.5462 137.905 27.3544V39.523H143.481V25.6858C144.58 24.6683 146.004 24.0172 147.428 24.0172C148.609 24.0172 150.033 24.5462 150.033 27.3544V39.523H155.649V25.523C155.649 21.7788 152.882 18.8893 149.341 18.8893C146.452 18.8893 144.254 20.3137 142.667 22.2265C141.568 20.1509 139.614 18.8893 137.173 18.8893C134.69 18.8893 132.777 19.9474 131.312 21.5346V19.2555H125.899V39.523H131.312Z" fill="#FFFFFF"/>
+<path d="M159.02 29.3486C159.02 35.1683 162.886 39.8893 169.764 39.8893C174.037 39.8893 177.049 37.8137 178.88 34.7207L174.607 32.6044C173.752 34.0288 171.921 35.2497 169.805 35.2497C167.404 35.2497 165.491 33.5811 164.962 31.6683H179.776C179.776 31.0579 179.776 30.0404 179.735 29.43C179.287 22.7962 175.299 18.8893 169.316 18.8893C163.782 18.8893 159.02 23.6509 159.02 29.3486ZM164.88 27.68C165.328 25.4416 166.915 23.5695 169.561 23.5695C172.125 23.5695 173.752 25.5637 173.956 27.68H164.88Z" fill="#FFFFFF"/>
+<path d="M183.17 39.523H188.583V19.2555H183.17V39.523ZM188.624 17.1393V11.8486H183.17V17.1393H188.624Z" fill="#FFFFFF"/>
+<path d="M198.397 29.43L191.112 39.523H197.257L201.327 33.4997L205.722 39.523H212.153L204.746 29.3079L211.949 19.2555H205.804L201.775 25.2381L197.461 19.2555H191.031L198.397 29.43Z" fill="#FFFFFF"/>
+<path d="M50 25.802C50 39.6091 38.8071 50.802 25 50.802C11.1929 50.802 0 39.6091 0 25.802C0 11.9949 11.1929 0.802002 25 0.802002C38.8071 0.802002 50 11.9949 50 25.802Z" fill="white"/>
+<path opacity="0.9" fill-rule="evenodd" clip-rule="evenodd" d="M21.9444 50.6171C9.57862 49.1102 0 38.5747 0 25.802C0 11.9949 11.1929 0.802002 25 0.802002C28.9548 0.802002 32.6952 1.72032 36.0195 3.35535L10.8333 18.0242V31.0798L21.9444 37.4686L21.9444 50.6171ZM32.7778 49.5685C42.7768 46.2983 50 36.8937 50 25.802C50 20.1629 48.1329 14.9599 44.9833 10.7773L21.9444 23.9662V37.4686L32.7778 30.5242V49.5685Z" fill="#2E4DFE"/>
+</g>
+<!-- headline -->
+<text font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700" fill="#ffffff" font-size="60" letter-spacing="-1">
+  <tspan x="60" y="205">How Much Does</tspan>
+  <tspan x="60" y="275">a Website Cost?</tspan>
+</text>
+<rect x="60" y="312" width="468" height="96" rx="26" fill="#071252" fill-opacity="0.92" stroke="#4fd6ff" stroke-width="2.5"/>
+<text x="294" y="378" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="800" font-size="56" fill="url(#cyan)" text-anchor="middle" letter-spacing="-1">$0 – $25k+</text>
+<text x="62" y="452" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="500" font-size="22" fill="#c9d6ff">Build costs, yearly fees &amp; hidden extras</text>
+<!-- browser window -->
+<g filter="url(#shadow)" transform="rotate(-3 880 260)">
+  <rect x="700" y="80" width="400" height="330" rx="22" fill="url(#win)" stroke="#8fb6ff" stroke-opacity="0.55" stroke-width="2"/>
+  <circle cx="730" cy="108" r="7" fill="#ff5f57"/><circle cx="752" cy="108" r="7" fill="#febc2e"/><circle cx="774" cy="108" r="7" fill="#28c840"/>
+  <rect x="800" y="100" width="270" height="16" rx="8" fill="#ffffff" fill-opacity="0.15"/>
+  <rect x="722" y="132" width="356" height="256" rx="14" fill="url(#screen)" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="748" y="170" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#7fa3ff">COST BREAKDOWN</text>
+  
+  <text x="748" y="208" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#cdd8ff">Domain</text>
+  <text x="1046" y="208" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#ffffff" text-anchor="end">$12/yr</text>
+  <rect x="748" y="220" width="298" height="9" rx="4.5" fill="#ffffff" fill-opacity="0.10"/>
+  <rect x="748" y="220" width="40" height="9" rx="4.5" fill="#3ee3ff"/>
+  
+  <text x="748" y="258" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#cdd8ff">Hosting</text>
+  <text x="1046" y="258" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#ffffff" text-anchor="end">$0–600/yr</text>
+  <rect x="748" y="270" width="298" height="9" rx="4.5" fill="#ffffff" fill-opacity="0.10"/>
+  <rect x="748" y="270" width="120" height="9" rx="4.5" fill="#6fb2ff"/>
+  
+  <text x="748" y="308" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#cdd8ff">Theme / design</text>
+  <text x="1046" y="308" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#ffffff" text-anchor="end">$50–5k</text>
+  <rect x="748" y="320" width="298" height="9" rx="4.5" fill="#ffffff" fill-opacity="0.10"/>
+  <rect x="748" y="320" width="205" height="9" rx="4.5" fill="#a78bfa"/>
+  
+  <text x="748" y="358" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#cdd8ff">Build</text>
+  <text x="1046" y="358" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#ffffff" text-anchor="end">$1k–25k</text>
+  <rect x="748" y="370" width="298" height="9" rx="4.5" fill="#ffffff" fill-opacity="0.10"/>
+  <rect x="748" y="370" width="298" height="9" rx="4.5" fill="#34d399"/>
+</g>
+<!-- coins -->
+<g transform="translate(1110,505)"><ellipse cx="0" cy="40" rx="44" ry="13" fill="#e9a91a"/><ellipse cx="0" cy="34" rx="44" ry="13" fill="url(#gold)" stroke="#b97f0b" stroke-width="1.5"/><ellipse cx="0" cy="18" rx="44" ry="13" fill="#e9a91a"/><ellipse cx="0" cy="12" rx="44" ry="13" fill="url(#gold)" stroke="#b97f0b" stroke-width="1.5"/><ellipse cx="0" cy="-4" rx="44" ry="13" fill="#e9a91a"/><ellipse cx="0" cy="-10" rx="44" ry="13" fill="url(#gold)" stroke="#b97f0b" stroke-width="1.5"/><ellipse cx="0" cy="-26" rx="44" ry="13" fill="#e9a91a"/><ellipse cx="0" cy="-32" rx="44" ry="13" fill="url(#gold)" stroke="#b97f0b" stroke-width="1.5"/></g>
+<g transform="translate(1040,535)"><ellipse cx="0" cy="20" rx="44" ry="13" fill="#e9a91a"/><ellipse cx="0" cy="14" rx="44" ry="13" fill="url(#gold)" stroke="#b97f0b" stroke-width="1.5"/><ellipse cx="0" cy="-2" rx="44" ry="13" fill="#e9a91a"/><ellipse cx="0" cy="-8" rx="44" ry="13" fill="url(#gold)" stroke="#b97f0b" stroke-width="1.5"/></g>
+<!-- icons -->
+
+  <g transform="translate(600,470)">
+    <rect width="86" height="86" rx="22" fill="url(#glass)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.5" filter="url(#softGlow)"/>
+    <rect x="6" y="6" width="74" height="74" rx="18" fill="#eef2ff"/>
+    <circle cx="43" cy="43" r="19" fill="none" stroke="#2e4dfe" stroke-width="4"/><ellipse cx="43" cy="43" rx="8" ry="19" fill="none" stroke="#2e4dfe" stroke-width="3.5"/><line x1="24" y1="43" x2="62" y2="43" stroke="#2e4dfe" stroke-width="3.5"/>
+  </g>
+  <g transform="translate(706,470)">
+    <rect width="86" height="86" rx="22" fill="url(#glass)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.5" filter="url(#softGlow)"/>
+    <rect x="6" y="6" width="74" height="74" rx="18" fill="#ecfdf3"/>
+    <rect x="24" y="25" width="38" height="14" rx="4" fill="none" stroke="#16a34a" stroke-width="4"/><rect x="24" y="47" width="38" height="14" rx="4" fill="none" stroke="#16a34a" stroke-width="4"/><circle cx="32" cy="32" r="2.6" fill="#16a34a"/><circle cx="32" cy="54" r="2.6" fill="#16a34a"/>
+  </g>
+  <g transform="translate(812,470)">
+    <rect width="86" height="86" rx="22" fill="url(#glass)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.5" filter="url(#softGlow)"/>
+    <rect x="6" y="6" width="74" height="74" rx="18" fill="#f5f0ff"/>
+    <path d="M27 59 L45 27 a6 6 0 0 1 10 6 L37 63 Z" fill="none" stroke="#7c3aed" stroke-width="4" stroke-linejoin="round"/><circle cx="29" cy="62" r="5" fill="#7c3aed"/>
+  </g>
+  <g transform="translate(918,470)">
+    <rect width="86" height="86" rx="22" fill="url(#glass)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.5" filter="url(#softGlow)"/>
+    <rect x="6" y="6" width="74" height="74" rx="18" fill="#fff4ec"/>
+    <path d="M34 31 L22 43 L34 55 M52 31 L64 43 L52 55" fill="none" stroke="#ea580c" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

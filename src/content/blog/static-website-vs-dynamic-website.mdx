@@ -1,0 +1,198 @@
+---
+title: "Static Website vs Dynamic Website: What's the Difference?"
+description: "Static vs dynamic websites explained in plain English: how each works, real pros and cons, costs, speed and SEO, and how to know which one your site needs."
+pubDate: "2026-12-13T00:00:00.000Z"
+updatedDate: "2026-12-13T00:00:00.000Z"
+author: "nurullah"
+tags: ["beginners", "astro", "web-hosting"]
+featuredImage: "/blog/content/images/2026/12/static-website-vs-dynamic-website.webp"
+featuredImageAlt: "Static vs dynamic websites: HTML files compared with database-driven sites"
+draft: false
+faqs:
+  - q: "What is the difference between a static and a dynamic website?"
+    a: "A static website serves pages that were built in advance, so every visitor gets the same ready-made file. A dynamic website builds each page when it is requested, usually by running code and querying a database, so pages can change for each visitor."
+  - q: "Is a static website better for SEO?"
+    a: "Not automatically, but static sites have advantages: they are usually very fast, rarely go down and serve clean HTML that search engines and AI crawlers read easily. A well-built dynamic site can rank just as well. Content quality matters more than the architecture."
+  - q: "Can a static website have a blog?"
+    a: "Yes. Static site generators like Astro, Jekyll and Hugo are widely used for blogs. You write posts in Markdown or a Git-based CMS, and the site rebuilds automatically when you publish. This blog is a static site."
+  - q: "Is WordPress static or dynamic?"
+    a: "WordPress is dynamic by default. It builds pages with PHP and a MySQL database on each request. Caching plugins make it behave partly like a static site by saving finished pages, and some tools can export WordPress as fully static files."
+  - q: "Can a static website have a contact form?"
+    a: "Yes. The form sends submissions to a form service or a small serverless function instead of a server running on your hosting. Visitors see a normal contact form."
+  - q: "Are static websites more secure?"
+    a: "Generally yes. With no database, no server-side code and no admin login on the live site, there is much less to attack. The main risks move to your build tools and accounts, which are easier to protect."
+---
+If you've been told your next website should be "static," or that you need something "dynamic," you've probably also noticed nobody explains what those words mean for you: your costs, your speed, your daily work.
+
+This guide explains it in plain English. We run both kinds. The blog you're reading is a static site built with Astro. Our main store is a dynamic Next.js application. We chose each one for a reason, and by the end you'll know which one your site needs.
+
+> **Short answer**
+> A **static website** serves pages built in advance, so every visitor gets the same ready-made file. It's fast, cheap and secure, and ideal for blogs, portfolios and business sites. A **dynamic website** builds pages on request using code and a database, so content can change per visitor. It's needed for stores, logins, dashboards and anything personalized.
+
+## How a static website works
+
+Think of a static site like a printed brochure. The content is prepared once, then handed out to everyone who asks.
+
+1. You write content (usually in Markdown files or a Git-based CMS).
+2. A **static site generator** like [Astro](https://docs.astro.build/en/getting-started/), [Jekyll](https://jekyllrb.com/) or [Hugo](https://gohugo.io/) combines your content with the design templates.
+3. It outputs a folder of finished HTML, CSS, JavaScript and images.
+4. That folder goes to a host or CDN.
+5. When someone visits, the server just sends the file. Nothing is calculated.
+
+When you publish a new post, the site rebuilds. For this blog, more than 100 pages rebuild in about two seconds.
+
+## How a dynamic website works
+
+A dynamic site is more like a restaurant kitchen. Each order is cooked when it comes in.
+
+1. A visitor requests a page.
+2. The server runs code (PHP for WordPress, Node.js for Next.js, and so on).
+3. The code queries a database for the content, user details, cart and so on.
+4. The server assembles the HTML and sends it back.
+5. This happens again for the next visitor.
+
+That's what makes it possible to show "Welcome back, Sarah," a cart with three items, or prices in the visitor's currency. It's also why dynamic sites need more server power, and why they usually rely on caching to stay fast.
+
+## Static vs dynamic at a glance
+
+| | Static website | Dynamic website |
+|---|---|---|
+| How pages are made | Built once, ahead of time | Built on every request |
+| Speed | Very fast by default | Depends on server, caching and code |
+| Hosting cost | Often free | $3 to $60+ a month, more at scale |
+| Security | Very little to attack | Database, admin login and plugins to protect |
+| Personalized content | Limited, via JavaScript or services | Yes, built in |
+| Logins and user accounts | Need an external service | Built in |
+| Updating content | Rebuild on publish (automatic) | Changes appear instantly |
+| Maintenance | Very low | Updates, backups, security patches |
+| Examples | Astro, Jekyll, Hugo, plain HTML | WordPress, Shopify, Ghost, Next.js apps |
+
+## The advantages of static websites
+
+### Speed
+
+There's no code to run and no database to query, so pages are ready the moment they're requested. Served from a CDN, they load quickly anywhere in the world. That makes good [Core Web Vitals](https://web.dev/articles/vitals) much easier to achieve.
+
+### Cost
+
+Serving files is cheap. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) and [Cloudflare Pages](https://developers.cloudflare.com/pages/) host static sites for free, so your only cost can be the domain name. We explain the full setup in [how to start a website without monthly fees](/blog/how-to-start-a-website-without-monthly-fees/).
+
+### Security
+
+With no database, no server-side code and no admin login on the live site, there's very little for attackers to target. No plugin vulnerabilities, no brute-force login attempts, no SQL injection.
+
+### Reliability
+
+Static files rarely break. There's no database to crash and no PHP error to take the site down. Traffic spikes are handled by the CDN.
+
+### Ownership and portability
+
+Your whole site is a folder of files in a Git repository. Moving to another host takes minutes.
+
+## The limitations of static websites
+
+- **No built-in personalization.** Every visitor gets the same page, unless you add JavaScript or outside services.
+- **Logins, carts and accounts need external services** or a separate dynamic part of the site.
+- **Content changes need a rebuild.** It's automatic and usually fast, but very large sites can take minutes to build.
+- **Editing is less visual.** Most static sites are edited through Markdown or a Git-based CMS rather than a drag-and-drop builder.
+
+## The advantages of dynamic websites
+
+- **Personalized content.** Different visitors see different things: carts, accounts, recommendations, dashboards.
+- **Instant updates.** Publish in the admin and the change is live immediately.
+- **Built-in user features.** Logins, memberships, comments, search and forms work out of the box.
+- **Familiar editing.** Platforms like WordPress, Shopify and Ghost have friendly admin screens.
+- **Handles large, fast-changing catalogues** like product inventories and news sites with constant updates.
+
+## The limitations of dynamic websites
+
+- **Higher hosting costs**, because a server must run all the time.
+- **More maintenance:** updates, backups, security patches and plugin conflicts.
+- **Slower by default** unless caching is set up well.
+- **Bigger attack surface:** databases, admin logins and plugins are common targets.
+
+For a closer look at where dynamic sites lose speed, see [why is my website so slow](/blog/why-is-my-website-so-slow/).
+
+## What about SEO?
+
+Search engines don't rank sites by architecture. [Helpful content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content), links and [page experience](https://developers.google.com/search/docs/appearance/page-experience) decide rankings. But static sites start with some useful advantages:
+
+- **Fast pages** support good Core Web Vitals.
+- **Clean, complete HTML** is easy for search engines and AI crawlers to read.
+- **High uptime** means crawlers rarely hit errors.
+
+A well-built dynamic site can rank just as well. It just takes more care with caching, speed and server reliability. For content-heavy sites, static usually gets you there with fewer things that can go wrong. For platform-specific tips, see our [Ghost blog SEO guide](/blog/ghost-blog-seo/).
+
+## The middle ground: hybrid websites
+
+The line between static and dynamic is blurrier than it used to be. Most modern sites mix both:
+
+- **Cached dynamic sites:** WordPress with full page caching serves saved copies of pages to most visitors, which is effectively static, while still running dynamically for logged-in users.
+- **Static sites with dynamic pieces:** a static site can include a contact form via a serverless function, search built at publish time, or a hosted checkout.
+- **Hybrid frameworks:** [Astro](https://docs.astro.build/en/concepts/islands/) and [Next.js](https://nextjs.org/docs) can build some pages statically and render others on the server. We compared them in [Astro vs Next.js](/blog/astro-vs-nextjs/).
+- **Split sites:** a dynamic store at the main domain with a static blog at `/blog`. That's exactly how themeix.com works.
+
+## Which one does your site need?
+
+**Choose a static website if:**
+
+- Your site is mainly pages and posts that everyone sees the same way
+- You want the lowest hosting cost and the least maintenance
+- Speed and security are priorities
+- Content changes a few times a day at most
+
+Typical examples: business brochure sites, portfolios, blogs, documentation, landing pages, event sites. Our roundups of [GitHub Pages templates](/blog/best-github-pages-templates/) and [Jekyll portfolio themes](/blog/best-jekyll-portfolio-themes/) are good starting points.
+
+**Choose a dynamic website if:**
+
+- Visitors log in and see their own data
+- You sell many products with carts, inventory and accounts
+- Content changes constantly, or comes from users
+- Non-technical editors need a familiar visual admin
+
+Typical examples: online stores, membership sites, online courses, SaaS apps, forums, booking platforms. If you need a dynamic CMS for content, see [Ghost vs WordPress](/blog/ghost-vs-wordpress-which-cms-platform-is-better/).
+
+## Real-world costs
+
+Here's how the two compare for a typical small business site over a year:
+
+| Cost item | Static website | Dynamic website (e.g. WordPress) |
+|---|---|---|
+| Hosting | $0 | $50–600 |
+| Domain | $10–20 | $10–20 |
+| Security tools | Usually none needed | $0–200 |
+| Backups | Built into Git | $0–60 |
+| Maintenance time | Minimal | A few hours a month |
+
+When we moved a long-term client's Webflow sites to static Astro builds, their hosting cost went from $115 to $145 a month to nothing extra. The details are in our [Webflow to Astro case study](/blog/webflow-to-astro-migration-case-study/). For a full breakdown of website costs, see [how much it costs to build a website in 2027](/blog/how-much-does-it-cost-to-build-a-website/).
+
+## Can you switch from dynamic to static?
+
+Yes, and for content sites it's one of the most effective upgrades you can make. The process looks like this:
+
+1. Export your content (posts, pages, images).
+2. Rebuild the design as a static template, or start from an existing theme.
+3. Keep every URL exactly the same, or [redirect](https://developers.google.com/search/docs/crawling-indexing/301-redirects) any that change.
+4. Carry over titles, descriptions and canonical tags.
+5. Set up a free host and automatic builds.
+6. Switch DNS, then monitor Google Search Console.
+
+We did exactly this with this blog, moving from Ghost to Astro and checking all 100 old URLs along the way. If you're moving hosts at the same time, follow our guide to [moving your website to a new hosting provider](/blog/how-to-move-your-website-to-a-new-hosting-provider/).
+
+## Related guides
+
+- [How to start a website without monthly fees](/blog/how-to-start-a-website-without-monthly-fees/): set up a static site step by step
+- [Astro vs Next.js](/blog/astro-vs-nextjs/): static-first vs app-first frameworks
+- [How much does it cost to build a website in 2027?](/blog/how-much-does-it-cost-to-build-a-website/): costs for both kinds of site
+- [How to move your website to a new hosting provider](/blog/how-to-move-your-website-to-a-new-hosting-provider/): switching without losing rankings
+- [Webflow to Astro migration case study](/blog/webflow-to-astro-migration-case-study/): a real move to static, with numbers
+
+> **Key takeaways**
+>
+> - Static sites serve ready-made pages. Dynamic sites build pages on each request.
+> - Static is faster, cheaper and more secure by default.
+> - Dynamic is needed for logins, carts, personalization and constantly changing content.
+> - Many modern sites are hybrids: a dynamic app plus a static blog or marketing site.
+> - Content sites can usually move from dynamic to static with no loss in rankings if URLs are kept.
+
+Wondering whether your site could go static? [Ask the Themeix team](https://themeix.com/contact/). We'll tell you what would change, what it would cost and what you'd save.
