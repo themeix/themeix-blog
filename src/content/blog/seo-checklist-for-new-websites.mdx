@@ -1,0 +1,245 @@
+---
+title: "SEO Checklist for New Websites: 30 Steps Before and After Launch"
+description: "A complete SEO checklist for new websites: 30 steps covering setup, technical SEO, on-page, content, local SEO and AI search, in the order you should do them."
+pubDate: "2027-01-04T00:00:00.000Z"
+updatedDate: "2027-01-04T00:00:00.000Z"
+author: "nurullah"
+tags: ["seo", "beginners", "small-business"]
+featuredImage: "/blog/content/images/2026/12/seo-checklist-for-new-websites.webp"
+featuredImageAlt: "SEO checklist for new websites with launch steps ticked off"
+draft: false
+faqs:
+  - q: "How long does SEO take for a new website?"
+    a: "Most new websites start getting meaningful search traffic in three to six months, and it often takes six to twelve months to rank for competitive terms. Low-competition, long-tail topics and local searches can rank within weeks."
+  - q: "What is the first SEO step for a new website?"
+    a: "Make sure search engines can crawl and index the site: remove any noindex tags or password protection left from development, set up HTTPS, then verify the site in Google Search Console and submit your XML sitemap."
+  - q: "How many pages does a new website need for SEO?"
+    a: "There's no minimum. A small business site with five strong pages (home, services, about, contact and one page per main service) can rank locally. For broader traffic, a regularly updated blog that answers customer questions builds visibility over time."
+  - q: "Do I need an SEO plugin?"
+    a: "On WordPress, an SEO plugin like Yoast or Rank Math makes it easy to set titles, descriptions, sitemaps and schema. Ghost, Astro themes, Shopify and most modern platforms include these features built in, so no plugin is needed."
+  - q: "Should a new website start a blog for SEO?"
+    a: "Usually yes. Service and product pages target people ready to buy; blog posts target the questions people ask earlier. A blog also gives other sites a reason to link to you. Publish fewer, better posts rather than many thin ones."
+  - q: "How do I get backlinks for a new website?"
+    a: "Start with legitimate listings like your Google Business Profile, industry directories and supplier or partner pages. Then earn links by publishing original data, useful guides and case studies, and by contributing expert answers to journalists and industry sites. Avoid buying links."
+---
+A new website has no history, no links and no rankings. That's actually an advantage: it's far easier to set SEO up properly from day one than to fix it later.
+
+This is the checklist we use when launching sites built on [Themeix themes](https://themeix.com/), in the order we do it. It works for WordPress, Ghost, Astro, Shopify or anything else. Platform notes are included where the steps differ.
+
+> **Short answer**
+> For a new website, SEO comes down to five stages: **(1) make it crawlable and indexable** (HTTPS, no noindex, sitemap, Search Console), **(2) get the technical basics right** (speed, mobile, clean URLs, redirects), **(3) optimize each page** (one target topic, title, meta description, headings, internal links, schema), **(4) publish genuinely helpful content** that answers real customer questions, and **(5) build trust** with a Google Business Profile, author pages and earned links. Expect results in 3–6 months.
+
+## Stage 1: Before launch, foundations
+
+### 1. Choose a good domain
+
+Short, brandable, easy to spell. Keywords in the domain barely matter now. See [how to choose a domain name](/blog/how-to-choose-a-domain-name/).
+
+### 2. Pick a fast, SEO-friendly platform and theme
+
+Clean HTML, mobile-friendly design and good Core Web Vitals out of the box. A heavy theme is the hardest SEO problem to fix later. Compare options in [best website builders for small businesses](/blog/best-website-builders-for-small-businesses/).
+
+### 3. Plan your site structure
+
+Sketch your main pages and how they link before building. A typical small business structure:
+
+```txt
+Home
+├── Services
+│   ├── Service A
+│   └── Service B
+├── About
+├── Blog
+│   ├── Category 1
+│   └── Category 2
+└── Contact
+```
+
+Keep important pages within **three clicks** of the homepage.
+
+### 4. Do basic keyword research
+
+For each main page, write down the one topic and the main phrase customers would search. Free tools: Google autocomplete, "People also ask" boxes, [Google Keyword Planner](https://ads.google.com/home/tools/keyword-planner/) and Search Console (once you have data).
+
+**One page, one main topic.** Two pages targeting the same phrase compete with each other.
+
+### 5. Set clean URL slugs
+
+Short, lowercase, hyphenated, descriptive: `/services/kitchen-renovation/`, not `/page?id=123` or `/services/our-amazing-kitchen-renovation-services-in-2027/`. Leave dates out of slugs so pages can be updated.
+
+### 6. Enable HTTPS
+
+An SSL certificate is free from most hosts and CDNs. Make sure all HTTP URLs redirect to HTTPS.
+
+### 7. Choose www or non-www and stick to it
+
+Redirect the other version with a 301 redirect so there's one canonical version of every URL.
+
+## Stage 2: Launch day, technical SEO
+
+### 8. Remove noindex and password protection
+
+The most common launch mistake we see. Development sites are often set to "discourage search engines." On WordPress, check **Settings → Reading**. Also check `robots.txt` isn't blocking everything:
+
+```txt
+# Bad — blocks the whole site
+User-agent: *
+Disallow: /
+
+# Good
+User-agent: *
+Allow: /
+Sitemap: https://example.com/sitemap.xml
+```
+
+### 9. Verify Google Search Console and Bing Webmaster Tools
+
+[Google Search Console](https://search.google.com/search-console) shows indexing, queries and errors. [Bing Webmaster Tools](https://www.bing.com/webmasters) matters more than ever because Bing's index feeds several AI assistants.
+
+### 10. Submit your XML sitemap
+
+Usually at `/sitemap.xml` or `/sitemap-index.xml`. WordPress SEO plugins, Ghost, Astro and Shopify generate one automatically.
+
+### 11. Set up analytics
+
+Google Analytics 4 or a privacy-friendly alternative like Plausible or Fathom. For Ghost, see [setting up Google Analytics with Ghost](/blog/how-to-set-up-google-analytics-with-ghost-cms/).
+
+### 12. Redirect old URLs (if replacing a site)
+
+If this "new" site replaces an old one, map **every** old URL to its new equivalent with 301 redirects. Skipping this throws away years of ranking history. Our [hosting migration guide](/blog/how-to-move-your-website-to-a-new-hosting-provider/) covers the process.
+
+### 13. Check mobile usability
+
+Google indexes the mobile version of your site. Test on real phones: readable text, tappable buttons, no horizontal scrolling.
+
+### 14. Check page speed and Core Web Vitals
+
+Run key pages through [PageSpeed Insights](https://pagespeed.web.dev/). Aim for LCP of 2.5 seconds or less, INP of 200 ms or less and CLS of 0.1 or less. See [Core Web Vitals explained](/blog/core-web-vitals-explained/).
+
+### 15. Create a helpful 404 page
+
+Include search, links to popular pages and a link home.
+
+## Stage 3: On-page SEO for every page
+
+### 16. Write a unique title tag
+
+About 50–60 characters, main topic near the start, brand at the end.
+
+`Kitchen Renovation in Leeds | Oak & Stone Builders`
+
+### 17. Write a meta description
+
+About 140–160 characters that summarize the page and give a reason to click. It doesn't directly affect rankings, but it affects click-through rate.
+
+### 18. Use one H1 and logical headings
+
+One H1 per page (usually the title), then H2s for main sections and H3s inside them. Phrase some H2s as questions people actually ask.
+
+### 19. Answer the main question early
+
+Put a clear, direct answer in the first paragraph or two. This helps readers, featured snippets and AI answer engines. We explain why in [what is answer engine optimization](/blog/what-is-answer-engine-optimization/).
+
+### 20. Optimize images
+
+- Descriptive file names (`oak-kitchen-island.webp`, not `IMG_4821.jpg`)
+- Useful alt text that describes the image
+- WebP or AVIF, compressed, with width and height set
+
+### 21. Add internal links
+
+Link each new page from at least two or three related pages, using descriptive anchor text. Internal links help Google discover pages and understand which ones matter most.
+
+### 22. Add structured data
+
+At minimum: `Organization` (or `LocalBusiness`), `WebSite`, and `Article` / `BlogPosting` on posts. Add `FAQPage`, `Product` or `HowTo` where relevant. Validate with the [Rich Results Test](https://search.google.com/test/rich-results).
+
+### 23. Set canonical tags
+
+Every page should declare its canonical URL, especially when the same content is reachable from several URLs (filters, tracking parameters, pagination).
+
+## Stage 4: Content that ranks
+
+### 24. Build pages around customer questions
+
+List every question customers ask before buying. Each substantial question can be a section of a service page or its own blog post. If you're not sure where to start, our guide to [choosing the right content topics](/blog/choosing-right-topic-content-guide/) helps.
+
+### 25. Publish fewer, better pages
+
+One thorough, accurate, well-structured guide beats five thin posts. Google's [helpful content guidance](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) rewards content written for people, from experience.
+
+### 26. Show expertise and authorship
+
+Real author names, author bios, an About page with your credentials and real photos of your work. These support trust, for both search engines and visitors. On Ghost, [create proper author pages](/blog/how-to-create-authors-page-in-your-ghost-blog/).
+
+### 27. Plan regular updates
+
+Set a reminder to review key pages every quarter. Update facts, prices and screenshots, and change the "updated" date only when you've made real changes.
+
+## Stage 5: Authority and trust
+
+### 28. Set up a Google Business Profile (local businesses)
+
+If you serve customers in a location, [Google Business Profile](https://www.google.com/business/) is the single biggest local SEO step. Use the same name, address and phone number (NAP) as your website.
+
+### 29. Earn your first links
+
+Good starter sources:
+
+- Industry associations and directories you genuinely belong to
+- Suppliers, partners and clients who list who they work with
+- Local news, events and sponsorships
+- Expert quotes for journalists and industry blogs
+- Original data or case studies others want to reference
+
+Avoid buying links or joining link schemes. They violate [Google's spam policies](https://developers.google.com/search/docs/essentials/spam-policies).
+
+### 30. Share and promote new content
+
+Search takes months to build. Meanwhile, send posts to your email list, share them on social media and in communities where your customers spend time. Our [guide to increasing website traffic](/blog/how-to-increase-website-traffic-fast/) covers non-search channels.
+
+## The whole checklist at a glance
+
+| Stage | Steps | When |
+|---|---|---|
+| Foundations | Domain, platform, structure, keywords, URLs, HTTPS, www choice | Before building |
+| Technical | Noindex removed, Search Console, sitemap, analytics, redirects, mobile, speed, 404 | Launch day |
+| On-page | Titles, descriptions, headings, early answers, images, internal links, schema, canonicals | Every page |
+| Content | Customer questions, depth over volume, authorship, updates | Ongoing |
+| Authority | Business profile, earned links, promotion | First 6 months and beyond |
+
+## Platform notes
+
+| Platform | Built-in SEO | What to add |
+|---|---|---|
+| **WordPress** | Basic | An SEO plugin (Yoast, Rank Math) for titles, schema and sitemaps |
+| **Ghost** | Strong: meta, sitemaps, canonicals, structured data | Nothing essential. See our [Ghost SEO guide](/blog/ghost-blog-seo/) |
+| **Astro and static sites** | Depends on theme | `@astrojs/sitemap`, meta tags and schema in your layout |
+| **Shopify** | Good | Clean up duplicate collection URLs, add product schema if your theme lacks it |
+| **Wix, Squarespace** | Good | Review auto-generated titles and URLs |
+
+## What to expect in the first year
+
+| Timeframe | What usually happens |
+|---|---|
+| Weeks 1–4 | Pages get indexed. Brand searches start working. |
+| Months 2–3 | First impressions for long-tail questions in Search Console. |
+| Months 3–6 | Clicks start on low-competition topics and local searches. |
+| Months 6–12 | Growing traffic as content and links build up. Competitive terms start moving. |
+
+Patience matters. Most sites that "fail at SEO" stopped publishing in month three.
+
+## Related guides
+
+- [Core Web Vitals explained](/blog/core-web-vitals-explained/): the speed side of SEO
+- [What is answer engine optimization?](/blog/what-is-answer-engine-optimization/): getting cited by AI search
+- [How to choose a domain name](/blog/how-to-choose-a-domain-name/): step one of the checklist
+- [Ghost blog SEO](/blog/ghost-blog-seo/): platform-specific setup for Ghost
+
+> **Key takeaways**
+>
+> - Make the site crawlable first: HTTPS, no noindex, sitemap, Search Console.
+> - Give every page one topic, a clear title, a direct answer and internal links.
+> - Helpful, experience-based content beats volume.
+> - Local businesses: Google Business Profile is the biggest single win.
+> - Expect 3–6 months for real traffic. Keep publishing.

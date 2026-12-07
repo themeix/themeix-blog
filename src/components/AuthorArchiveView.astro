@@ -1,0 +1,170 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from './PostCard.astro';
+import Pagination from './Pagination.astro';
+import {
+  type BlogPost,
+  type AuthorEntry,
+  type TagEntry,
+  estimateReadingTime,
+  resolvePostTags,
+  getPageUrl,
+} from '../lib/blog';
+
+export interface Props {
+  authorSlug: string;
+  authorData?: AuthorEntry['data'];
+  posts: BlogPost[];
+  totalPosts: number;
+  currentPage: number;
+  totalPages: number;
+  tagsMap: Map<string, TagEntry['data']>;
+}
+
+const {
+  authorSlug,
+  authorData,
+  posts,
+  totalPosts,
+  currentPage,
+  totalPages,
+  tagsMap,
+} = Astro.props;
+
+const authorName = authorData?.name || authorSlug;
+const authorBio = authorData?.bio || `Articles written by ${authorName} on Themeix Blog.`;
+const authorAvatar = authorData?.avatar || '/blog/images/logo.png';
+
+const siteOrigin = 'https://themeix.com';
+const basePath = `/blog/author/${authorSlug}`;
+const canonicalUrl = `${siteOrigin}${getPageUrl(basePath, currentPage)}`;
+const prevUrl = currentPage > 1 ? `${siteOrigin}${getPageUrl(basePath, currentPage - 1)}` : undefined;
+const nextUrl = currentPage < totalPages ? `${siteOrigin}${getPageUrl(basePath, currentPage + 1)}` : undefined;
+const pageTitle =
+  currentPage === 1
+    ? `Articles by ${authorName} - Themeix`
+    : `Articles by ${authorName} - Page ${currentPage} - Themeix`;
+
+const breadcrumbs = [
+  { name: 'Home', url: 'https://themeix.com/' },
+  { name: 'Blog', url: 'https://themeix.com/blog/' },
+  ...(currentPage === 1
+    ? [{ name: authorName, url: canonicalUrl }]
+    : [
+        { name: authorName, url: `${siteOrigin}${basePath}/` },
+        { name: `Page ${currentPage}`, url: canonicalUrl },
+      ]),
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={`${authorBio} Read tutorials, guides, and articles by ${authorName} on Themeix Blog.`}
+  canonical={canonicalUrl}
+  prevUrl={prevUrl}
+  nextUrl={nextUrl}
+  image={authorAvatar}
+  authorName={authorName}
+  authorUrl={`${siteOrigin}${basePath}/`}
+  schemaType="ProfilePage"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="bg-themeix-gradient border-b border-slate-100 py-14">
+    <div class="max-w-[1280px] mx-auto px-[15px]">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+        <img
+          src={authorAvatar}
+          alt={authorName}
+          width="88"
+          height="88"
+          class="w-22 h-22 rounded-full object-cover border-4 border-white shadow-md"
+        />
+        <div>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#e2e7ff] text-[#2e4dfe] mb-2">
+            {totalPosts} {totalPosts === 1 ? 'Article' : 'Articles'}
+          </span>
+          <h1 class="text-3xl md:text-4xl font-bold text-[#001f3f] mb-2">{authorName}</h1>
+          <p class="text-[15px] md:text-base font-medium text-[#475569] max-w-2xl leading-relaxed">{authorBio}</p>
+          {
+            (authorData?.facebook || authorData?.linkedin || authorData?.tiktok || authorData?.twitter || authorData?.website) && (
+              <div class="flex flex-wrap items-center gap-2.5 mt-4">
+                {authorData?.facebook && (
+                  <a
+                    href={authorData.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-[#001f3f] hover:border-[#2e4dfe] hover:text-[#2e4dfe] transition-colors"
+                  >
+                    Facebook
+                  </a>
+                )}
+                {authorData?.linkedin && (
+                  <a
+                    href={authorData.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-[#001f3f] hover:border-[#2e4dfe] hover:text-[#2e4dfe] transition-colors"
+                  >
+                    LinkedIn
+                  </a>
+                )}
+                {authorData?.tiktok && (
+                  <a
+                    href={authorData.tiktok}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-[#001f3f] hover:border-[#2e4dfe] hover:text-[#2e4dfe] transition-colors"
+                  >
+                    TikTok
+                  </a>
+                )}
+                {authorData?.twitter && (
+                  <a
+                    href={authorData.twitter.startsWith('http') ? authorData.twitter : `https://x.com/${authorData.twitter.replace(/^@/, '')}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-[#001f3f] hover:border-[#2e4dfe] hover:text-[#2e4dfe] transition-colors"
+                  >
+                    X (Twitter)
+                  </a>
+                )}
+                {authorData?.website && (
+                  <a
+                    href={authorData.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-[#001f3f] hover:border-[#2e4dfe] hover:text-[#2e4dfe] transition-colors"
+                  >
+                    Website
+                  </a>
+                )}
+              </div>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-[1280px] mx-auto px-[15px] pt-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      {
+        posts.map((post) => (
+          <PostCard
+            slug={post.id}
+            title={post.data.title}
+            description={post.data.description}
+            pubDate={post.data.pubDate}
+            featuredImage={post.data.featuredImage}
+            featuredImageAlt={post.data.featuredImageAlt}
+            tags={resolvePostTags(post.data.tags, tagsMap)}
+            author={{ slug: authorSlug, name: authorName, avatar: authorAvatar }}
+            readingTime={estimateReadingTime(post.body)}
+          />
+        ))
+      }
+    </div>
+
+    <Pagination currentPage={currentPage} totalPages={totalPages} basePath={basePath} />
+  </section>
+</BaseLayout>

@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from './PostCard.astro';
+import Pagination from './Pagination.astro';
+import {
+  type BlogPost,
+  type AuthorEntry,
+  type TagEntry,
+  estimateReadingTime,
+  resolvePostTags,
+  getPageUrl,
+} from '../lib/blog';
+
+export interface Props {
+  tagSlug: string;
+  tagData?: TagEntry['data'];
+  posts: BlogPost[];
+  totalPosts: number;
+  currentPage: number;
+  totalPages: number;
+  authorsMap: Map<string, AuthorEntry['data']>;
+  tagsMap: Map<string, TagEntry['data']>;
+}
+
+const {
+  tagSlug,
+  tagData,
+  posts,
+  totalPosts,
+  currentPage,
+  totalPages,
+  authorsMap,
+  tagsMap,
+} = Astro.props;
+
+const tagName =
+  tagData?.name ||
+  tagSlug
+    .split('-')
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ');
+const tagDesc =
+  tagData?.description ||
+  `Browse all ${totalPosts} articles tagged with ${tagName} on Themeix Blog.`;
+
+const siteOrigin = 'https://themeix.com';
+const basePath = `/blog/tag/${tagSlug}`;
+const canonicalUrl = `${siteOrigin}${getPageUrl(basePath, currentPage)}`;
+const prevUrl = currentPage > 1 ? `${siteOrigin}${getPageUrl(basePath, currentPage - 1)}` : undefined;
+const nextUrl = currentPage < totalPages ? `${siteOrigin}${getPageUrl(basePath, currentPage + 1)}` : undefined;
+const pageTitle = currentPage === 1 ? `${tagName} - Themeix Blog` : `${tagName} - Page ${currentPage} - Themeix Blog`;
+
+const breadcrumbs = [
+  { name: 'Home', url: 'https://themeix.com/' },
+  { name: 'Blog', url: 'https://themeix.com/blog/' },
+  { name: 'Tags', url: 'https://themeix.com/blog/tags/' },
+  ...(currentPage === 1
+    ? [{ name: tagName, url: canonicalUrl }]
+    : [
+        { name: tagName, url: `${siteOrigin}${basePath}/` },
+        { name: `Page ${currentPage}`, url: canonicalUrl },
+      ]),
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={tagDesc}
+  canonical={canonicalUrl}
+  prevUrl={prevUrl}
+  nextUrl={nextUrl}
+  image={tagData?.image || '/blog/images/logo.png'}
+  schemaType="CollectionPage"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="bg-themeix-gradient border-b border-slate-100 py-14">
+    <div class="max-w-[1280px] mx-auto px-[15px]">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-medium text-[#5c6671] mb-4">
+        <a href="/blog/" class="hover:text-[#2e4dfe]">Blog</a>
+        <span>/</span>
+        <a href="/blog/tags/" class="hover:text-[#2e4dfe]">Tags</a>
+        <span>/</span>
+        <span class="text-[#001f3f]">{tagName}</span>
+      </nav>
+      <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#e2e7ff] text-[#2e4dfe] mb-4">
+        {totalPosts} {totalPosts === 1 ? 'Article' : 'Articles'}
+      </div>
+      <h1 class="text-3xl md:text-5xl font-bold text-[#001f3f] mb-4">{tagName}</h1>
+      <p class="text-lg text-[#5c6671] max-w-2xl leading-relaxed">{tagDesc}</p>
+    </div>
+  </section>
+
+  <section class="max-w-[1280px] mx-auto px-[15px] pt-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      {
+        posts.map((post) => (
+          <PostCard
+            slug={post.id}
+            title={post.data.title}
+            description={post.data.description}
+            pubDate={post.data.pubDate}
+            featuredImage={post.data.featuredImage}
+            featuredImageAlt={post.data.featuredImageAlt}
+            tags={resolvePostTags(post.data.tags, tagsMap)}
+            author={authorsMap.get(post.data.author)}
+            readingTime={estimateReadingTime(post.body)}
+          />
+        ))
+      }
+    </div>
+
+    <Pagination currentPage={currentPage} totalPages={totalPages} basePath={basePath} />
+  </section>
+</BaseLayout>

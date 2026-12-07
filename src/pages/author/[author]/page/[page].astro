@@ -1,0 +1,54 @@
+---
+import AuthorArchiveView from '../../../../components/AuthorArchiveView.astro';
+import {
+  getPublishedPosts,
+  getAuthorsMap,
+  getTagsMap,
+  paginatePosts,
+  POSTS_PER_PAGE,
+} from '../../../../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  const authorsMap = await getAuthorsMap();
+
+  const allAuthorSlugs = new Set<string>(authorsMap.keys());
+  for (const p of posts) {
+    if (p.data.author) allAuthorSlugs.add(p.data.author);
+  }
+
+  const paths = [];
+  for (const slug of allAuthorSlugs) {
+    const count = posts.filter((p) => p.data.author === slug).length;
+    const totalPages = Math.max(1, Math.ceil(count / POSTS_PER_PAGE));
+    for (let page = 2; page <= totalPages; page++) {
+      paths.push({
+        params: { author: slug, page: String(page) },
+        props: {
+          authorSlug: slug,
+          authorData: authorsMap.get(slug),
+          page,
+        },
+      });
+    }
+  }
+  return paths;
+}
+
+const { authorSlug, authorData, page } = Astro.props;
+const allPosts = await getPublishedPosts();
+const tagsMap = await getTagsMap();
+
+const authorPosts = allPosts.filter((p) => p.data.author === authorSlug);
+const { items, currentPage, totalPages, totalItems } = paginatePosts(authorPosts, page);
+---
+
+<AuthorArchiveView
+  authorSlug={authorSlug}
+  authorData={authorData}
+  posts={items}
+  totalPosts={totalItems}
+  currentPage={currentPage}
+  totalPages={totalPages}
+  tagsMap={tagsMap}
+/>

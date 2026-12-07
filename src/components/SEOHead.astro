@@ -22,6 +22,8 @@ export interface Props {
   faqs?: { q: string; a: string }[];
   authorSameAs?: string[];
   wordCount?: number;
+  prevUrl?: string;
+  nextUrl?: string;
 }
 
 const {
@@ -42,6 +44,8 @@ const {
   faqs = [],
   authorSameAs = [],
   wordCount,
+  prevUrl,
+  nextUrl,
 } = Astro.props;
 
 const siteOrigin = 'https://themeix.com';
@@ -159,6 +163,8 @@ const faqSchema =
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonicalUrl} />
+{prevUrl && <link rel="prev" href={prevUrl} />}
+{nextUrl && <link rel="next" href={nextUrl} />}
 {noindex ? (
   <meta name="robots" content="noindex, follow" />
 ) : (

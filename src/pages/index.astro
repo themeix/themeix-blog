@@ -1,21 +1,18 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PostCard from '../components/PostCard.astro';
+import BlogIndexView from '../components/BlogIndexView.astro';
 import {
   getPublishedPosts,
   getAuthorsMap,
   getTagsMap,
-  estimateReadingTime,
-  resolvePostTags,
+  paginatePosts,
 } from '../lib/blog';
 
-const posts = await getPublishedPosts();
+const allPosts = await getPublishedPosts();
 const authorsMap = await getAuthorsMap();
 const tagsMap = await getTagsMap();
 
-// Top tags by post count
 const tagCounts = new Map<string, number>();
-for (const p of posts) {
+for (const p of allPosts) {
   for (const t of p.data.tags) {
     tagCounts.set(t, (tagCounts.get(t) || 0) + 1);
   }
@@ -28,190 +25,16 @@ const topTags = Array.from(tagCounts.entries())
     count,
     name: tagsMap.get(slug)?.name || slug,
   }));
+
+const { items, currentPage, totalPages, totalItems } = paginatePosts(allPosts, 1);
 ---
 
-<BaseLayout
-  title="Themeix Blog - Web Design and Digital Growth Insights"
-  description="Tutorials, guides, and insights on Ghost CMS, Tailwind CSS, Jekyll, Framer, WordPress, and modern web publishing from Themeix."
-  canonical="https://themeix.com/blog/"
-  schemaType="WebSite"
-  breadcrumbs={[{ name: 'Home', url: 'https://themeix.com/' }, { name: 'Blog', url: 'https://themeix.com/blog/' }]}
->
-  <!-- Compact Hero + Search Toolbar -->
-  <section class="bg-themeix-gradient border-b border-slate-100 py-8 md:py-10">
-    <div class="max-w-[1280px] mx-auto px-[15px]">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <div class="max-w-2xl">
-          <h1 class="text-3xl md:text-4xl font-bold text-[#001f3f] leading-tight mb-2">
-            Themeix Blog &amp; Insights
-          </h1>
-          <p class="text-[15px] md:text-base font-medium text-[#475569]">
-            Tutorials, Ghost CMS guides, and web design strategies for modern publishers.
-          </p>
-        </div>
-
-        <!-- Compact Inline Search -->
-        <div class="relative w-full lg:w-80 shrink-0">
-          <input
-            id="blog-search"
-            type="search"
-            placeholder="Search articles..."
-            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-medium text-[#001f3f] placeholder:text-slate-400 focus:outline-none focus:border-[#2e4dfe] focus:ring-2 focus:ring-[#2e4dfe]/15"
-          />
-          <svg
-            class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-            />
-          </svg>
-        </div>
-      </div>
-
-      <!-- Compact Topic Pills -->
-      <div class="flex flex-wrap items-center gap-2 mt-5">
-        {
-          topTags.map((tag) => (
-            <a
-              href={`/blog/tag/${tag.slug}/`}
-              class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-white/90 border border-slate-200/80 text-[#001f3f] hover:border-[#2e4dfe] hover:text-[#2e4dfe] transition-colors"
-            >
-              <span>{tag.name}</span>
-              <span class="text-slate-400">({tag.count})</span>
-            </a>
-          ))
-        }
-        <a
-          href="/blog/tags/"
-          class="inline-flex items-center px-2.5 py-1 text-xs font-semibold text-[#2e4dfe] hover:underline"
-        >
-          All tags &rarr;
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3-Column Borderless Blog Grid -->
-  <section class="max-w-[1280px] mx-auto px-[15px] pt-10">
-    <div class="flex flex-wrap items-center justify-between gap-4 mb-7">
-      <div class="flex items-center gap-3">
-        <h2 id="articles-heading" class="text-xl md:text-2xl font-bold text-[#001f3f]">
-          Latest Articles <span class="text-slate-400 font-medium text-base">({posts.length})</span>
-        </h2>
-        <button
-          id="clear-search-btn"
-          type="button"
-          class="hidden px-3 py-1 rounded-full text-xs font-semibold bg-[#e2e7ff] text-[#2e4dfe] hover:bg-[#2e4dfe] hover:text-white transition-colors"
-        >
-          Clear search
-        </button>
-      </div>
-      <a href="/blog/archive/" class="text-sm font-semibold text-[#2e4dfe] hover:underline">
-        View Archive &rarr;
-      </a>
-    </div>
-
-    <div id="posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-11">
-      {
-        posts.map((post) => {
-          const author = authorsMap.get(post.data.author);
-          const tags = resolvePostTags(post.data.tags, tagsMap);
-          return (
-            <div
-              class="post-item"
-              data-search={`${post.data.title} ${post.data.description} ${post.id.replace(/-/g, ' ')} ${tags.map((t) => t.name).join(' ')} ${author?.name || ''}`.toLowerCase()}
-            >
-              <PostCard
-                slug={post.id}
-                title={post.data.title}
-                description={post.data.description}
-                pubDate={post.data.pubDate}
-                featuredImage={post.data.featuredImage}
-                featuredImageAlt={post.data.featuredImageAlt}
-                tags={tags}
-                author={author}
-                readingTime={estimateReadingTime(post.body)}
-              />
-            </div>
-          );
-        })
-      }
-    </div>
-
-    <p id="no-results" class="hidden text-center py-12 text-[#475569] font-medium text-lg">
-      No articles matched your search. Try another keyword.
-    </p>
-  </section>
-</BaseLayout>
-
-<script is:inline>
-  (function () {
-    const searchInput = document.getElementById('blog-search');
-    const heading = document.getElementById('articles-heading');
-    const clearBtn = document.getElementById('clear-search-btn');
-    const items = document.querySelectorAll('.post-item');
-    const noResults = document.getElementById('no-results');
-    const totalCount = items.length;
-
-    function runFilter() {
-      const q = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
-      const isSearching = q.length > 0;
-
-      if (clearBtn) {
-        clearBtn.classList.toggle('hidden', !isSearching);
-      }
-
-      let visible = 0;
-      items.forEach(function (el) {
-        if (!isSearching) {
-          el.style.display = '';
-          visible++;
-        } else {
-          const hay = el.getAttribute('data-search') || '';
-          const terms = q.split(/\s+/).filter(Boolean);
-          const match = terms.every(function (t) {
-            return hay.includes(t);
-          });
-          el.style.display = match ? '' : 'none';
-          if (match) visible++;
-        }
-      });
-
-      if (heading) {
-        heading.innerHTML = isSearching
-          ? 'Search Results <span class="text-slate-400 font-medium text-base">(' + visible + ')</span>'
-          : 'Latest Articles <span class="text-slate-400 font-medium text-base">(' + totalCount + ')</span>';
-      }
-      if (noResults) {
-        noResults.classList.toggle('hidden', visible > 0);
-      }
-    }
-
-    if (searchInput) {
-      searchInput.addEventListener('input', runFilter);
-      searchInput.addEventListener('search', runFilter);
-      searchInput.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          runFilter();
-        }
-      });
-    }
-
-    if (clearBtn) {
-      clearBtn.addEventListener('click', function () {
-        if (searchInput) {
-          searchInput.value = '';
-          searchInput.focus();
-        }
-        runFilter();
-      });
-    }
-  })();
-</script>
+<BlogIndexView
+  posts={items}
+  totalPosts={totalItems}
+  currentPage={currentPage}
+  totalPages={totalPages}
+  authorsMap={authorsMap}
+  tagsMap={tagsMap}
+  topTags={topTags}
+/>

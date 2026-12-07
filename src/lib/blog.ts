@@ -5,6 +5,41 @@ export type BlogPost = CollectionEntry<'blog'>;
 export type AuthorEntry = CollectionEntry<'authors'>;
 export type TagEntry = CollectionEntry<'tags'>;
 
+export const POSTS_PER_PAGE = 30;
+
+export interface PaginatedResult<T> {
+  items: T[];
+  currentPage: number;
+  totalPages: number;
+  totalItems: number;
+  hasPrev: boolean;
+  hasNext: boolean;
+}
+
+export function paginatePosts<T>(
+  allItems: T[],
+  currentPage: number,
+  pageSize: number = POSTS_PER_PAGE
+): PaginatedResult<T> {
+  const totalItems = allItems.length;
+  const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+  const safePage = Math.min(Math.max(1, currentPage), totalPages);
+  const start = (safePage - 1) * pageSize;
+  return {
+    items: allItems.slice(start, start + pageSize),
+    currentPage: safePage,
+    totalPages,
+    totalItems,
+    hasPrev: safePage > 1,
+    hasNext: safePage < totalPages,
+  };
+}
+
+export function getPageUrl(basePath: string, page: number): string {
+  const normalizedBase = basePath.endsWith('/') ? basePath.slice(0, -1) : basePath;
+  return page <= 1 ? `${normalizedBase}/` : `${normalizedBase}/page/${page}/`;
+}
+
 /**
  * Posts that are live. A post with a future pubDate is scheduled: it is left
  * out of production builds until a build runs on or after that date (the

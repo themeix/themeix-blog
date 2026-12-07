@@ -288,6 +288,136 @@ def hero_static_dynamic(x, y):
   {pill(385, 290, 'DYNAMIC', CYAN, NAVY, 26)}
 </g>'''
 
+
+# ------------------------------------------------------------------ heroes for the second batch
+def hero_domain(x, y):
+    """Browser address bar with a domain, extension chips below."""
+    exts = [('.COM', YEL), ('.CO.UK', '#fff'), ('.IO', '#fff'), ('.STUDIO', '#fff')]
+    chips, cx = '', 0
+    for label, fill in exts:
+        w = tw(label, 30) + 44
+        chips += (f'<g transform="translate({cx},120)" filter="url(#sh)"><rect width="{w:.0f}" height="54" rx="27" fill="{fill}"/>'
+                  f'<text x="{w/2:.0f}" y="37" {C} font-size="30" fill="{NAVY if fill == YEL else BLUE}" text-anchor="middle">{label}</text></g>')
+        cx += w + 14
+    return f'''<g transform="translate({x},{y})">
+  <g filter="url(#sh)"><rect width="500" height="86" rx="22" fill="#fff"/>
+    {gl('lock', 44, 43, 0.7).replace('#1e40ff', BLUE).replace('stroke="#fff"', f'stroke="{BLUE}"').replace('fill="#fff"', f'fill="{BLUE}"')}
+    <text x="82" y="56" {SANS} font-size="34" font-weight="700" fill="{NAVY}">yourbrand<tspan fill="{BLUE}">.com</tspan></text>
+    <rect x="404" y="18" width="80" height="50" rx="14" fill="{BLUE}"/><text x="444" y="51" {C} font-size="22" fill="#fff" text-anchor="middle">GO</text></g>
+  {chips}
+  <g transform="translate(250,280)">{''.join(f'<g transform="translate({i*120-180},0)">' + circ(0, 0, 38, g) + '</g>' for i, g in enumerate(['check', 'shield', 'globe', 'user']))}</g>
+</g>'''
+
+def hero_cdn(cx, cy):
+    """Globe with edge nodes on a ring, lines to the centre origin server."""
+    nodes = ''
+    lines = ''
+    for i, a in enumerate(range(0, 360, 45)):
+        nx, ny = cx + 205*math.cos(math.radians(a)), cy + 150*math.sin(math.radians(a))
+        lines += f'<line x1="{cx}" y1="{cy}" x2="{nx:.0f}" y2="{ny:.0f}" stroke="{YEL if i % 2 else "#fff"}" stroke-width="3" stroke-dasharray="8 8" stroke-opacity="0.85"/>'
+        nodes += circ(round(nx), round(ny), 28, 'server' if i % 2 else 'user', fill=BLUE if i % 2 else NAVY)
+    return f'''<ellipse cx="{cx}" cy="{cy}" rx="205" ry="150" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="2"/>
+{lines}
+<g filter="url(#sh)"><circle cx="{cx}" cy="{cy}" r="78" fill="#fff"/></g>
+<g transform="translate({cx},{cy}) scale(3)"><g stroke-width="3" style="stroke:{BLUE}">{G['globe'].replace('stroke="#fff"', f'stroke="{BLUE}"')}</g></g>
+{nodes}'''
+
+def hero_vitals(x, y):
+    """Three score rings: LCP, INP, CLS."""
+    out = ''
+    for i, (lab, val, frac, col) in enumerate([('LCP', '1.8s', 0.82, '#22c55e'), ('INP', '140ms', 0.74, '#22c55e'), ('CLS', '0.05', 0.9, '#22c55e')]):
+        cx, cy, r = x + i*175 + 80, y + (40 if i == 1 else 0) + 80, 70
+        circ_len = 2*math.pi*r
+        out += (f'<g filter="url(#sh)"><circle cx="{cx}" cy="{cy}" r="{r+22}" fill="#fff"/></g>'
+                f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#e2e8f0" stroke-width="16"/>'
+                f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{col}" stroke-width="16" stroke-linecap="round" '
+                f'stroke-dasharray="{circ_len*frac:.0f} {circ_len:.0f}" transform="rotate(-90 {cx} {cy})"/>'
+                f'<text x="{cx}" y="{cy+4}" {C} font-size="{40 if len(val) < 5 else 32}" fill="{NAVY}" text-anchor="middle">{val}</text>'
+                f'<text x="{cx}" y="{cy+34}" {C} font-size="24" fill="{BLUE}" text-anchor="middle" letter-spacing="2">{lab}</text>')
+    return out
+
+def hero_newsletter(x, y):
+    """Envelope with a post card popping out, member badges."""
+    return f'''<g transform="translate({x},{y})">
+  <g transform="translate(70,0) rotate(-4)" filter="url(#sh)"><rect width="300" height="210" rx="16" fill="#fff"/>
+    <rect x="24" y="24" width="252" height="80" rx="10" fill="{BLUE}"/><rect x="24" y="122" width="200" height="14" rx="7" fill="{NAVY}"/>
+    <rect x="24" y="148" width="240" height="10" rx="5" fill="#c7d2fe"/><rect x="24" y="168" width="180" height="10" rx="5" fill="#c7d2fe"/></g>
+  <g transform="translate(0,130)" filter="url(#sh)">
+    <rect width="440" height="230" rx="20" fill="{YEL}"/>
+    <path d="M0 20 L220 140 L440 20" fill="none" stroke="#a16207" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M0 230 L170 112 M440 230 L270 112" stroke="#ca8a04" stroke-width="5"/></g>
+  {pill(110, 400, '0% REVENUE CUT', '#fff', BLUE, 24)}{pill(340, 400, '10% FEE', NAVY, '#fff', 24)}
+</g>'''
+
+def hero_answer(x, y):
+    """AI answer card with a highlighted citation chip."""
+    return f'''<g transform="translate({x},{y})">
+  <g filter="url(#sh)"><rect width="480" height="330" rx="24" fill="#fff"/></g>
+  <circle cx="46" cy="48" r="20" fill="{BLUE}"/><path d="M46 36 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3 z" fill="#fff"/>
+  <text x="80" y="57" {C} font-size="26" fill="{NAVY}" letter-spacing="1">AI ANSWER</text>
+  <rect x="26" y="90" width="428" height="14" rx="7" fill="#c7d2fe"/><rect x="26" y="116" width="390" height="14" rx="7" fill="#c7d2fe"/>
+  <rect x="26" y="142" width="410" height="14" rx="7" fill="#c7d2fe"/><rect x="26" y="168" width="250" height="14" rx="7" fill="#c7d2fe"/>
+  <text x="26" y="222" {SANS} font-size="15" font-weight="700" fill="#64748b" letter-spacing="1">SOURCES</text>
+  <g transform="translate(26,240)"><rect width="200" height="58" rx="14" fill="{YEL}" stroke="{NAVY}" stroke-width="3"/>
+    <circle cx="30" cy="29" r="14" fill="{NAVY}"/><text x="30" y="35" {C} font-size="18" fill="#fff" text-anchor="middle">1</text>
+    <text x="54" y="37" {SANS} font-size="19" font-weight="800" fill="{NAVY}">yoursite.com</text></g>
+  <g transform="translate(240,240)"><rect width="200" height="58" rx="14" fill="#f1f5f9"/>
+    <circle cx="30" cy="29" r="14" fill="#94a3b8"/><text x="30" y="35" {C} font-size="18" fill="#fff" text-anchor="middle">2</text>
+    <rect x="54" y="23" width="120" height="12" rx="6" fill="#cbd5e1"/></g>
+  {gl('cursor', 200, 300, 1.5)}
+</g>'''
+
+def hero_checklist(x, y, items, title):
+    """Clipboard with checked rows."""
+    rows = ''
+    for i, (txt, done) in enumerate(items):
+        yy = 110 + i*52
+        rows += (f'<rect x="34" y="{yy-18}" width="34" height="34" rx="8" fill="{"#22c55e" if done else "#fff"}" stroke="{"#22c55e" if done else "#cbd5e1"}" stroke-width="3"/>'
+                 + (f'<path d="M42 {yy} l7 7 l12 -14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' if done else '')
+                 + f'<text x="84" y="{yy+8}" {SANS} font-size="22" font-weight="700" fill="{NAVY}">{esc(txt)}</text>')
+    return f'''<g transform="translate({x},{y})" filter="url(#sh)">
+  <rect width="380" height="{120 + len(items)*52}" rx="22" fill="#fff"/>
+  <rect x="120" y="-22" width="140" height="44" rx="12" fill="{NAVY}"/><circle cx="190" cy="-2" r="7" fill="{YEL}"/>
+  <text x="34" y="62" {C} font-size="28" fill="{BLUE}" letter-spacing="2">{esc(title)}</text>
+  {rows}
+</g>'''
+
+def hero_themes(x, y):
+    """Two theme preview cards: FREE and PREMIUM."""
+    def card(px, py, tilt, label, fill, prem):
+        return (f'<g transform="translate({px},{py}) rotate({tilt})" filter="url(#sh)"><rect width="240" height="300" rx="20" fill="#fff"/>'
+                f'<rect x="16" y="16" width="208" height="110" rx="12" fill="{BLUE if prem else "#e0e7ff"}"/>'
+                + ''.join(f'<rect x="{16+j*72}" y="140" width="64" height="56" rx="8" fill="#e0e7ff"/>' for j in range(3))
+                + f'<rect x="16" y="210" width="160" height="12" rx="6" fill="#c7d2fe"/><rect x="16" y="232" width="120" height="12" rx="6" fill="#c7d2fe"/>'
+                f'<g transform="translate(120,276)"><rect x="-70" y="-22" width="140" height="44" rx="22" fill="{fill}"/>'
+                f'<text y="9" {C} font-size="24" fill="{NAVY if fill == YEL else "#fff"}" text-anchor="middle" letter-spacing="2">{label}</text></g></g>')
+    return card(x, y + 30, -5, 'FREE', NAVY, False) + card(x + 230, y, 5, 'PREMIUM', YEL, True)
+
+def hero_shield(cx, cy):
+    """Big shield with lock, orbiting security badges."""
+    badges = ''.join(circ(round(cx + 210*math.cos(math.radians(a))), round(cy + 165*math.sin(math.radians(a))), 36, g, fill=f)
+                     for a, g, f in [(200, 'user', NAVY), (250, 'server', BLUE), (290, 'globe', BLUE), (340, 'clock', NAVY), (25, 'check', '#22c55e'), (155, 'gear', BLUE)])
+    return f'''<g filter="url(#sh)"><path d="M{cx} {cy-150} L{cx+125} {cy-100} V{cy+5} C{cx+125} {cy+90} {cx+60} {cy+140} {cx} {cy+165} C{cx-60} {cy+140} {cx-125} {cy+90} {cx-125} {cy+5} V{cy-100} Z" fill="#fff"/></g>
+<path d="M{cx} {cy-122} L{cx+100} {cy-82} V{cy+5} C{cx+100} {cy+75} {cx+48} {cy+115} {cx} {cy+136} C{cx-48} {cy+115} {cx-100} {cy+75} {cx-100} {cy+5} V{cy-82} Z" fill="{BLUE}"/>
+<g transform="translate({cx},{cy+5}) scale(2.6)">{G['lock'].replace('#1e40ff', BLUE)}</g>
+{badges}'''
+
+def hero_wp_astro(y):
+    """WordPress card -> arrow of markdown files -> Astro rocket card."""
+    def card(x, glyph_svg, label, sub):
+        return (f'<g transform="translate({x},{y})" filter="url(#sh)"><rect width="240" height="210" rx="24" fill="#fff"/>'
+                f'<circle cx="120" cy="80" r="52" fill="{BLUE}"/>{glyph_svg}'
+                f'<text x="120" y="168" {C} font-size="34" fill="{NAVY}" text-anchor="middle">{label}</text>'
+                f'<text x="120" y="192" {SANS} font-size="15" font-weight="600" fill="#64748b" text-anchor="middle">{sub}</text></g>')
+    rocket = (f'<g transform="translate(120,80) rotate(45)"><path d="M0 -38 C16 -24 18 0 12 22 H-12 C-18 0 -16 -24 0 -38 Z" fill="#fff"/>'
+              f'<circle cy="-8" r="7" fill="{BLUE}"/><path d="M-12 10 L-22 26 L-10 22 Z M12 10 L22 26 L10 22 Z" fill="{YEL}"/><path d="M-7 22 L0 38 L7 22 Z" fill="#f97316"/></g>')
+    files = ''.join(f'<g transform="translate({500+i*70},{y+60+(i%2)*30}) rotate({-8+i*8})" filter="url(#sh)"><rect width="64" height="80" rx="8" fill="{YEL if i == 1 else "#fff"}"/>'
+                    f'<text x="32" y="48" {C} font-size="22" fill="{NAVY}" text-anchor="middle">.MD</text></g>' for i in range(3))
+    return (card(160, gl('wp', 120, 80, 1.6), 'WORDPRESS', 'Plugins · database') + files
+            + f'<path d="M420 {y+190} Q 600 {y+260} 800 {y+190}" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="14 12"/>'
+            + f'<path d="M780 {y+176} L804 {y+190} L782 {y+206}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+            + card(840, rocket, 'ASTRO', 'Static · zero JS'))
+
 # ------------------------------------------------------------------ frame
 BG = {
  'blue':   ('#1a3cf0', '#1230d6', '#0a1c9e'),
@@ -365,6 +495,60 @@ def post_static_dynamic():    # diagram left, text right
                  + sparkles([('+', 610, 110), ('o', 90, 560)]),
                  tint='blue', glow=(330, 300))
 
+def post_domain():            # text left, address bar right
+    h, _ = headline([('HOW TO CHOOSE', 'big'), ('A DOMAIN', 'hl'), ('NAME', 'dark'), ('12 RULES THAT WORK', 'small')], max_w=470, accent='yellow')
+    return frame(dots(1040, 520, 8, 4) + logo() + h + hero_domain(640, 150) + sparkles([('+', 1160, 110), ('o', 620, 560)]),
+                 tint='bright', glow=(900, 300))
+
+def post_cdn():               # globe network left, text right
+    h, _ = headline([('WHAT IS', 'big'), ('A CDN?', 'hl'), ('DO YOU NEED ONE', 'small')], x=1130, align='right', max_w=440, accent='cyan')
+    return frame(dots(560, 40, 6, 4) + logo(980, 40) + h + hero_cdn(320, 320) + sparkles([('+', 600, 545), ('o', 70, 90)]),
+                 tint='deep', glow=(320, 320))
+
+def post_vitals():            # centred headline, three score rings below
+    h, _ = headline([('CORE WEB VITALS', 'big'), ('EXPLAINED', 'hl')], x=600, align='center', y_top=40, max_w=700, accent='yellow')
+    return frame(dots(40, 300, 6, 5) + dots(1080, 300, 6, 5) + logo(60, 540, 0.7) + h + hero_vitals(355, 290)
+                 + sparkles([('+', 160, 260), ('o', 1050, 260)]), tint='blue', glow=(600, 420))
+
+def post_ghost_substack():    # text left, envelope right
+    h, _ = headline([('GHOST', 'big'), ('VS', 'small'), ('SUBSTACK', 'hl'), ('NEWSLETTERS', 'dark')], max_w=440)
+    return frame(dots(40, 520, 7, 4) + logo() + h + hero_newsletter(650, 120) + sparkles([('+', 1165, 300), ('o', 630, 545)]),
+                 tint='indigo', glow=(880, 320))
+
+def post_aeo():               # answer card left, text right
+    h, _ = headline([('ANSWER ENGINE', 'big'), ('OPTIMIZATION', 'hl'), ('GET CITED BY AI SEARCH', 'small')], x=1130, align='right', max_w=520, accent='cyan')
+    return frame(dots(580, 520, 6, 4) + logo(980, 40) + h + hero_answer(60, 150) + sparkles([('+', 600, 110), ('o', 80, 560)]),
+                 tint='bright', glow=(300, 320))
+
+def post_maintenance():       # text left, clipboard right
+    h, _ = headline([('WEBSITE', 'big'), ('MAINTENANCE', 'hl'), ('CHECKLIST', 'dark'), ('WEEKLY · MONTHLY · YEARLY', 'small')], max_w=480, accent='yellow')
+    items = [('Backups ran', True), ('Updates applied', True), ('Forms tested', True), ('Speed checked', False), ('Domain renewed', False)]
+    return frame(dots(1040, 40, 8, 4) + logo() + h + hero_checklist(720, 140, items, 'THIS MONTH')
+                 + sparkles([('+', 1160, 540), ('o', 660, 120)]), tint='blue', glow=(900, 330))
+
+def post_themes():            # theme cards left, text right
+    h, _ = headline([('FREE', 'big'), ('VS', 'small'), ('PREMIUM', 'hl'), ('THEMES', 'dark')], x=1130, align='right', max_w=420, accent='yellow')
+    return frame(dots(600, 40, 6, 4) + logo(980, 40) + h + hero_themes(70, 150) + sparkles([('+', 620, 545), ('o', 80, 100)]),
+                 tint='indigo', glow=(320, 320))
+
+def post_seo_checklist():     # text left, clipboard right
+    h, _ = headline([('SEO CHECKLIST', 'big'), ('FOR NEW', 'small'), ('WEBSITES', 'hl'), ('30 STEPS', 'dark')], max_w=480, accent='cyan')
+    items = [('HTTPS + sitemap', True), ('Search Console', True), ('Titles + meta', True), ('Schema markup', True), ('Earn links', False)]
+    return frame(dots(40, 520, 7, 4) + logo() + h + hero_checklist(720, 140, items, 'LAUNCH LIST')
+                 + pill(910, 560, '★ BEFORE & AFTER LAUNCH', YEL, NAVY, 22) + sparkles([('+', 1165, 120), ('o', 660, 300)]),
+                 tint='deep', glow=(900, 330))
+
+def post_security():          # shield left, text right
+    h, _ = headline([('WEBSITE', 'big'), ('SECURITY', 'hl'), ('CHECKLIST', 'dark'), ('FOR SMALL BUSINESSES', 'small')], x=1130, align='right', max_w=480)
+    return frame(dots(560, 520, 6, 4) + logo(980, 40) + h + hero_shield(320, 310) + sparkles([('+', 600, 110), ('o', 70, 560)]),
+                 tint='deep', glow=(320, 310))
+
+def post_wp_astro():          # centred headline, migration scene below
+    h, _ = headline([('MIGRATE WORDPRESS', 'big'), ('TO ASTRO', 'hl')], x=600, align='center', y_top=40, max_w=700, accent='yellow')
+    return frame(dots(40, 320, 6, 5) + dots(1080, 320, 6, 5) + logo(60, 540, 0.7) + h + hero_wp_astro(300)
+                 + pill(600, 560, 'KEEP YOUR SEO', '#fff', BLUE, 24) + sparkles([('+', 100, 260), ('o', 1110, 260)]),
+                 tint='bright', glow=(600, 420))
+
 POSTS = {
  'best-website-builders-for-small-businesses': post_builders,
  'wordpress-vs-shopify': post_wp_shopify,
@@ -374,6 +558,16 @@ POSTS = {
  'cheap-hosting-vs-premium-hosting': post_cheap_premium,
  'how-to-move-your-website-to-a-new-hosting-provider': post_move,
  'static-website-vs-dynamic-website': post_static_dynamic,
+ 'how-to-choose-a-domain-name': post_domain,
+ 'what-is-a-cdn': post_cdn,
+ 'core-web-vitals-explained': post_vitals,
+ 'ghost-vs-substack': post_ghost_substack,
+ 'what-is-answer-engine-optimization': post_aeo,
+ 'website-maintenance-checklist': post_maintenance,
+ 'free-vs-premium-website-themes': post_themes,
+ 'seo-checklist-for-new-websites': post_seo_checklist,
+ 'website-security-checklist-for-small-businesses': post_security,
+ 'how-to-migrate-wordpress-to-astro': post_wp_astro,
 }
 
 def build(slug):

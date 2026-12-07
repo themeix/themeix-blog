@@ -1,0 +1,182 @@
+---
+title: "Core Web Vitals Explained: LCP, INP and CLS for Beginners"
+description: "Core Web Vitals in plain English: what LCP, INP and CLS measure, the good scores to aim for, how to test them for free, and the fixes that move the needle."
+pubDate: "2026-12-25T00:00:00.000Z"
+updatedDate: "2026-12-25T00:00:00.000Z"
+author: "nurullah"
+tags: ["seo", "tips-tricks", "beginners"]
+featuredImage: "/blog/content/images/2026/12/core-web-vitals-explained.webp"
+featuredImageAlt: "Core Web Vitals explained: LCP, INP and CLS score gauges"
+draft: false
+faqs:
+  - q: "What are the three Core Web Vitals?"
+    a: "Largest Contentful Paint (LCP) measures loading speed, Interaction to Next Paint (INP) measures responsiveness, and Cumulative Layout Shift (CLS) measures visual stability. Google uses them as part of its page experience signals."
+  - q: "What are good Core Web Vitals scores?"
+    a: "Good scores are LCP of 2.5 seconds or less, INP of 200 milliseconds or less, and CLS of 0.1 or less, measured at the 75th percentile of real visits on mobile and desktop separately."
+  - q: "Do Core Web Vitals affect Google rankings?"
+    a: "Yes, but modestly. They are one of many page experience signals. Relevant, helpful content still matters far more. Core Web Vitals tend to decide close calls between similar pages and strongly affect how many visitors stay and convert."
+  - q: "What replaced FID in Core Web Vitals?"
+    a: "Interaction to Next Paint (INP) replaced First Input Delay (FID) in March 2024. INP looks at the responsiveness of all interactions during a visit, not just the first one, so it's a stricter and more realistic measure."
+  - q: "Why is my PageSpeed Insights score different from Search Console?"
+    a: "PageSpeed Insights shows a lab test from one simulated device plus field data if available. Search Console only shows field data from real Chrome users over the last 28 days. Google uses the field data for ranking, so trust that when the two disagree."
+  - q: "How long does it take to see Core Web Vitals improvements in Search Console?"
+    a: "Field data is a rolling 28-day average, so improvements usually take two to four weeks to fully appear. Use PageSpeed Insights lab results to confirm your fix worked immediately, then wait for the field data to catch up."
+---
+"Your site has poor Core Web Vitals." If you've seen that message in Google Search Console, you've probably also wondered what it actually means, and whether it matters.
+
+It does matter, though perhaps not in the way you'd expect. Core Web Vitals are Google's way of measuring whether a page *feels* fast and stable to real people. They nudge rankings a little. They affect bounce rate and conversions a lot.
+
+This guide explains each metric in plain English, shows you how to test for free and lists the fixes we use when tuning [Themeix themes](https://themeix.com/) for speed.
+
+> **Short answer**
+> Core Web Vitals are three Google metrics for real-world page experience: **LCP** (how fast the main content loads, aim for **2.5 seconds or less**), **INP** (how quickly the page responds to clicks and taps, aim for **200 ms or less**) and **CLS** (how much the layout jumps around, aim for **0.1 or less**). They're measured on real Chrome visitors and are a modest ranking signal, but a big factor in whether visitors stay.
+
+## The three Core Web Vitals at a glance
+
+| Metric | What it measures | Good | Needs improvement | Poor |
+|---|---|---|---|---|
+| **LCP**, Largest Contentful Paint | Loading: when the biggest visible element appears | 2.5 s or less | 2.5–4 s | Over 4 s |
+| **INP**, Interaction to Next Paint | Responsiveness: delay between a tap and the screen updating | 200 ms or less | 200–500 ms | Over 500 ms |
+| **CLS**, Cumulative Layout Shift | Visual stability: how much content moves unexpectedly | 0.1 or less | 0.1–0.25 | Over 0.25 |
+
+Thresholds come from [Google's web.dev documentation](https://web.dev/articles/vitals). A page "passes" when **75% of real visits** hit the good threshold for all three metrics. Mobile and desktop are measured separately.
+
+## LCP: Largest Contentful Paint
+
+**What it is:** the time from when a visitor starts loading the page to when the largest image or text block in the viewport is displayed. On a blog post, that's usually the featured image or the headline. On a homepage, it's often the hero image.
+
+**Why it matters:** LCP is the moment a visitor feels "the page has loaded." Before that, they're staring at a partly blank screen.
+
+### What usually causes slow LCP
+
+1. **Slow server response (TTFB).** If the server takes 1.5 seconds to send the HTML, you've used most of your budget before anything renders.
+2. **A huge hero image.** A 2 MB JPEG takes a long time on mobile data.
+3. **Lazy-loading the hero image.** Lazy loading is great below the fold, and harmful on the main image.
+4. **Render-blocking CSS and JavaScript.** The browser waits for these before painting.
+5. **Web fonts that hide text** until they finish downloading.
+
+### How to fix LCP
+
+- Serve the hero image in **WebP or AVIF**, sized correctly for each screen with `srcset`.
+- **Don't lazy-load** the LCP image. Add `fetchpriority="high"` to it instead.
+- Use **page caching** and a **CDN** to cut server response time. See [what is a CDN](/blog/what-is-a-cdn/).
+- **Inline critical CSS** and defer non-essential JavaScript.
+- Use `font-display: swap` so text appears in a fallback font immediately.
+
+```html
+<img src="/hero-1200.webp"
+     srcset="/hero-600.webp 600w, /hero-1200.webp 1200w"
+     sizes="(max-width: 600px) 100vw, 1200px"
+     width="1200" height="600"
+     fetchpriority="high"
+     alt="Product dashboard screenshot">
+```
+
+## INP: Interaction to Next Paint
+
+**What it is:** when a visitor clicks a button, taps a menu or types in a field, INP measures how long until the screen visibly responds. It looks at interactions across the whole visit and reports roughly the worst one.
+
+INP [replaced First Input Delay (FID)](https://web.dev/blog/inp-cwv-march-12) as a Core Web Vital in March 2024. FID only measured the first interaction, and almost every site passed it. INP is stricter, and many sites that looked fine now fail.
+
+**Why it matters:** a menu that takes half a second to open feels broken. People tap again, get frustrated and leave.
+
+### What usually causes poor INP
+
+1. **Too much JavaScript running on the main thread.** Long tasks block the browser from responding.
+2. **Heavy third-party scripts:** chat widgets, ad scripts, tag managers loaded with ten trackers, A/B testing tools.
+3. **Page builders and sliders** that attach lots of event handlers.
+4. **Large DOM size.** Thousands of elements make every update slower.
+
+### How to fix INP
+
+- **Audit third-party scripts.** Remove what you don't use. Load chat widgets only when someone clicks "Chat."
+- **Ship less JavaScript.** Frameworks like [Astro](/blog/astro-vs-nextjs/) send zero JavaScript by default and add it only where needed.
+- **Break up long tasks** so the browser can respond between chunks.
+- **Avoid heavy page builders** for simple content pages.
+- **Simplify the DOM:** fewer nested wrappers, fewer elements per page.
+
+## CLS: Cumulative Layout Shift
+
+**What it is:** a score for how much visible content moves unexpectedly while the page is open. You know the feeling: you go to tap a link, an ad loads above it, and you tap the wrong thing.
+
+**Why it matters:** layout shifts cause mis-clicks, lost reading position and a feeling that the site is low quality.
+
+### What usually causes CLS
+
+1. **Images and videos without width and height** attributes, so the browser doesn't reserve space.
+2. **Ads, embeds and iframes** that load late and push content down.
+3. **Cookie banners and promo bars** injected at the top of the page.
+4. **Web fonts** that swap in at a different size from the fallback.
+
+### How to fix CLS
+
+- Always set **`width` and `height`** (or CSS `aspect-ratio`) on images, videos and iframes.
+- **Reserve space** for ad slots and embeds with a fixed minimum height.
+- Show banners as **overlays** at the bottom, not as bars that push content down.
+- Use `size-adjust` in `@font-face` to match fallback and web font sizes.
+
+## How to measure Core Web Vitals for free
+
+There are two kinds of data, and knowing the difference saves a lot of confusion:
+
+| Data type | Where it comes from | Used for ranking? | Tools |
+|---|---|---|---|
+| **Field data** (real users) | Real Chrome visitors over 28 days ([CrUX](https://developer.chrome.com/docs/crux)) | **Yes** | Search Console, PageSpeed Insights (top section) |
+| **Lab data** (simulated) | One test on a simulated device | No | PageSpeed Insights (lower section), Lighthouse, DevTools |
+
+**The tools to use:**
+
+1. **[Google Search Console](https://search.google.com/search-console)**, under Experience → Core Web Vitals. Groups your URLs into Good, Needs improvement and Poor. Start here.
+2. **[PageSpeed Insights](https://pagespeed.web.dev/)**. Shows field data at the top (if your site has enough traffic) and a lab test with specific fixes below.
+3. **Chrome DevTools → Lighthouse and Performance panels**. For debugging a specific page.
+4. **The [web-vitals JavaScript library](https://github.com/GoogleChrome/web-vitals)**. Sends real-user metrics to your own analytics.
+
+**Low-traffic sites** often show "no field data available." That's normal. Use the lab results and focus on the fixes. Field data appears once enough Chrome users visit.
+
+## Do Core Web Vitals affect SEO?
+
+Yes, but keep it in proportion. Google's own [page experience documentation](https://developers.google.com/search/docs/appearance/page-experience) says it rewards content that offers a good page experience, while relevance and helpfulness come first.
+
+In practice:
+
+- Great Core Web Vitals won't rescue thin or unhelpful content.
+- Between two similarly useful pages, the faster, more stable one tends to win.
+- The bigger impact is on **users**: faster pages mean lower bounce rates, more pages per visit and more conversions.
+
+Treat Core Web Vitals as part of a solid technical base, alongside the items in our [SEO checklist for new websites](/blog/seo-checklist-for-new-websites/).
+
+## A fix-it priority list
+
+If your site fails, work through this in order. Each step tends to fix more than one metric.
+
+1. **Compress and resize images.** WebP or AVIF, correct dimensions, width and height set. Helps LCP and CLS.
+2. **Add page caching and a CDN.** Helps LCP.
+3. **Remove unused plugins and third-party scripts.** Helps INP and LCP.
+4. **Stop lazy-loading the hero image** and give it `fetchpriority="high"`. Helps LCP.
+5. **Reserve space for ads, embeds and banners.** Helps CLS.
+6. **Switch to a lighter theme** if the theme itself ships heavy CSS and JavaScript. Helps everything.
+7. **Upgrade hosting** if server response is still slow after caching. Helps LCP.
+
+Our article on [why websites are slow](/blog/why-is-my-website-so-slow/) goes deeper into each cause.
+
+## Platform-specific tips
+
+- **WordPress:** the most common problems are page builders, too many plugins and unoptimized images. A lightweight theme plus a caching plugin fixes most sites. If you're considering a plugin-based fix, read our notes on [speeding up WordPress with NitroPack](/blog/speed-up-your-wordpress-website-using-nitropack/).
+- **Ghost:** usually fast out of the box. Watch hero image sizes and heavy code injection scripts. Our [lightweight Ghost themes](/blog/lightweight-ghost-themes/) list focuses on themes that score well.
+- **Astro and other static sites:** typically pass easily. The usual weak point is unoptimized images or third-party embeds.
+- **Shopify:** apps add scripts to every page. Remove apps you've stopped using, since some leave code behind.
+
+## Related guides
+
+- [Why is my website so slow?](/blog/why-is-my-website-so-slow/): 12 reasons and fixes
+- [What is a CDN?](/blog/what-is-a-cdn/): the easiest LCP win for global audiences
+- [Astro vs Next.js](/blog/astro-vs-nextjs/): why less JavaScript means better INP
+- [SEO checklist for new websites](/blog/seo-checklist-for-new-websites/): where Core Web Vitals fit in
+
+> **Key takeaways**
+>
+> - LCP = loading (2.5 s or less), INP = responsiveness (200 ms or less), CLS = stability (0.1 or less).
+> - Field data from real users is what counts for Google. Lab data helps you debug.
+> - INP replaced FID in March 2024 and is much harder to pass on JavaScript-heavy sites.
+> - Images, caching and fewer scripts fix most failing sites.
+> - Core Web Vitals are a modest ranking factor but a big user-experience factor.

@@ -1,0 +1,216 @@
+---
+title: "Website Security Checklist for Small Businesses (20 Essential Steps)"
+description: "A plain-English website security checklist for small businesses: 20 steps covering logins, updates, backups, SSL, firewalls, email, and what to do if you're hacked."
+pubDate: "2027-01-06T00:00:00.000Z"
+updatedDate: "2027-01-06T00:00:00.000Z"
+author: "nurullah"
+tags: ["small-business", "wordpress", "tips-tricks"]
+featuredImage: "/blog/content/images/2026/12/website-security-checklist-for-small-businesses.webp"
+featuredImageAlt: "Website security checklist: a shield protecting a small business website"
+draft: false
+faqs:
+  - q: "How do small business websites get hacked?"
+    a: "Most small business sites are hacked through outdated plugins or themes with known vulnerabilities, weak or reused passwords, stolen login credentials, and nulled (pirated) themes or plugins. Attacks are usually automated bots scanning thousands of sites, not someone targeting you personally."
+  - q: "Is my small website really a target?"
+    a: "Yes. Attackers use automated tools that scan the whole internet for known weaknesses. A small site is valuable to them for hosting spam pages, sending spam email, redirecting visitors to scams or stealing customer data, regardless of the business's size."
+  - q: "Do I need a security plugin?"
+    a: "On self-hosted WordPress, a reputable security plugin or a host-level firewall is strongly recommended. On managed platforms like Ghost(Pro), Shopify or Squarespace, the platform handles server security, so you mainly need strong logins and two-factor authentication."
+  - q: "Does an SSL certificate make my website secure?"
+    a: "No. SSL (HTTPS) encrypts data travelling between the visitor and your site, which protects forms and logins from being intercepted. It does not stop hackers from exploiting outdated software or weak passwords. You need SSL plus the other steps in this checklist."
+  - q: "What should I do first if my website is hacked?"
+    a: "Stay calm and contain it: change all passwords, enable two-factor authentication, contact your host, take a copy of the hacked site for investigation, then restore a clean backup from before the hack and update everything. Check Google Search Console for security warnings and request a review once clean."
+  - q: "How much does website security cost?"
+    a: "Basic security is mostly free: strong passwords, two-factor authentication, updates, free SSL and a free CDN firewall. Paid security plugins and monitoring cost roughly $100 to $300 per year, and professional malware cleanup typically costs $150 to $500 per incident."
+---
+Small business owners often think, "Why would anyone hack my website? We're tiny." Unfortunately, hackers don't choose sites by size. Automated bots scan millions of websites a day looking for known weaknesses: an outdated plugin, a password like `Summer2026!`, an admin page with no login limit.
+
+When they find one, your site becomes a tool. It hosts spam pages, redirects your customers to scams, sends phishing emails from your domain or quietly collects form data. Google may flag it with a "This site may be hacked" warning, and your traffic disappears overnight.
+
+The good news: most of these attacks are easy to stop. This checklist covers the 20 steps that prevent the vast majority of small business hacks we've seen.
+
+> **Short answer**
+> To secure a small business website: **(1)** use unique passwords and two-factor authentication on every admin, hosting and domain account; **(2)** keep the CMS, themes and plugins updated and remove unused ones; **(3)** keep automatic off-site backups and test restoring them; **(4)** use HTTPS and a web application firewall (a free CDN plan works); **(5)** limit who has admin access; and **(6)** never use pirated "nulled" themes or plugins. Most of this is free.
+
+## The 20-step security checklist
+
+### Accounts and access
+
+#### 1. Use a password manager and unique passwords
+
+Reused passwords are the easiest way in. When another site leaks your password, attackers try it everywhere. A password manager (1Password, Bitwarden or your browser's built-in manager) makes unique, long passwords effortless.
+
+Check whether your email has appeared in breaches at [Have I Been Pwned](https://haveibeenpwned.com/).
+
+#### 2. Turn on two-factor authentication (2FA) everywhere
+
+Enable 2FA on:
+
+- Your CMS admin (WordPress, Ghost, Shopify)
+- Your hosting account
+- Your **domain registrar**, the most overlooked one
+- Your DNS or CDN account
+- Your business email
+
+An authenticator app or passkey is safer than SMS codes. [CISA's guidance on MFA](https://www.cisa.gov/MFA) explains why it blocks the vast majority of account-takeover attacks.
+
+#### 3. Give each person their own login
+
+No shared "admin" account. Each person gets their own user, so you can see who did what and remove access cleanly when someone leaves.
+
+#### 4. Use the lowest role that works
+
+A blogger needs Author or Contributor rights, not Administrator. In Ghost, use the Contributor, Author and Editor roles. Fewer admins means fewer accounts to steal.
+
+#### 5. Remove old users
+
+Review accounts quarterly. Ex-staff, past freelancers and agencies you no longer work with should be removed from the CMS, hosting, DNS and analytics.
+
+#### 6. Own your accounts
+
+The domain, hosting and CMS should be registered to the business, with a business email address. A freelancer can have access, but not ownership.
+
+### Software and updates
+
+#### 7. Keep everything updated
+
+Outdated plugins and themes are the number-one cause of hacked WordPress sites. [Patchstack's annual reports](https://patchstack.com/whitepaper/) consistently find that the vast majority of WordPress vulnerabilities are in plugins, not core.
+
+- Turn on automatic updates for minor and security releases.
+- Apply other updates monthly, after a backup.
+- Keep PHP, Node.js and server software on supported versions.
+
+#### 8. Remove unused plugins and themes
+
+Deactivated plugins can still be exploited if the files are on the server. Delete anything you're not using.
+
+#### 9. Never use nulled themes or plugins
+
+Pirated premium themes are one of the most common sources of malware we see. They often contain backdoors and hidden spam links. If budget is tight, use an official free theme instead. We explain the risks in [free vs premium website themes](/blog/free-vs-premium-website-themes/).
+
+#### 10. Choose well-maintained software
+
+Before installing any plugin or theme: last updated within the last few months, compatible with your current CMS version, active support, a sensible number of installs and good reviews.
+
+### Backups
+
+#### 11. Keep automatic, off-site backups
+
+At least daily for active sites, weekly for sites that rarely change. Store copies **off the server**, because if your host has a problem or the account is compromised, on-server backups go with it.
+
+#### 12. Follow the 3-2-1 rule
+
+3 copies of your data, on 2 different types of storage, with 1 copy off-site.
+
+#### 13. Test a restore
+
+Once a quarter, restore a backup to a staging site and check it works. Many people discover their backups are broken only when they need them.
+
+### Server and network protection
+
+#### 14. Use HTTPS everywhere
+
+A free SSL certificate from your host or CDN. Force HTTPS for every page and turn on HSTS once everything works over HTTPS.
+
+#### 15. Add a web application firewall (WAF)
+
+A WAF blocks known attack patterns and bad bots before they reach your site. Options:
+
+- **Free CDN plans** like Cloudflare's include basic DDoS protection and firewall rules. See [what is a CDN](/blog/what-is-a-cdn/).
+- **Security plugins** like Wordfence include an application-level firewall for WordPress.
+- **Managed hosts** often include a server firewall.
+
+#### 16. Limit login attempts and protect the admin
+
+- Limit failed login attempts (built into many security plugins, and into Ghost).
+- Consider a CAPTCHA or Cloudflare Turnstile on login and contact forms.
+- On WordPress, disable XML-RPC if you don't use it.
+
+#### 17. Choose a reputable host
+
+Isolated accounts, malware scanning, server-level firewalls and fast security patching matter more than an extra $2 a month saved. See [cheap vs premium hosting](/blog/cheap-hosting-vs-premium-hosting/) for what changes as you pay more.
+
+### Email, data and compliance
+
+#### 18. Set up SPF, DKIM and DMARC
+
+These DNS records stop scammers from sending email that appears to come from your domain, and they're now required by Gmail and Yahoo for bulk senders. Your email provider gives you the records to add. A simple starting DMARC record:
+
+```txt
+_dmarc.example.com  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@example.com"
+```
+
+Start with `p=none` to monitor, then move to `quarantine` or `reject` once legitimate mail passes.
+
+#### 19. Collect only the data you need
+
+Every field you collect is data you must protect. Don't store card numbers yourself. Use Stripe, PayPal or your platform's checkout. Keep your privacy policy accurate.
+
+#### 20. Monitor and get alerts
+
+- **Uptime monitoring**, so you know immediately if the site goes down
+- **Google Search Console**, which emails you about security issues and manual actions
+- **Security plugin or host alerts** for file changes and suspicious logins
+
+## How secure is your platform by default?
+
+| Platform | Who handles server security | What you still own |
+|---|---|---|
+| **Self-hosted WordPress** | You (and your host) | Everything: updates, plugins, backups, firewall, logins |
+| **Managed WordPress hosting** | Host (largely) | Logins, plugins, user roles |
+| **Self-hosted Ghost** | You | Server updates, Node.js, Ghost updates, backups, logins |
+| **Ghost(Pro)** | Ghost | Logins, 2FA, staff roles, theme code |
+| **Shopify, Squarespace, Wix** | Platform | Logins, 2FA, apps you install, staff accounts |
+| **Static site on a CDN** | Hosting platform | Logins to Git, CMS and hosting; third-party form services |
+
+Static sites have the smallest attack surface because there's no database or server-side code to exploit. It's one of the reasons we cover in [static website vs dynamic website](/blog/static-website-vs-dynamic-website/).
+
+## Signs your website may be hacked
+
+- Google shows "This site may be hacked" or a red warning screen
+- Visitors (especially on mobile) get redirected to other sites
+- Spam pages in Japanese or about pharmaceuticals appear in `site:yourdomain.com` searches
+- New admin users you didn't create
+- Your host suspends the account for sending spam
+- Unexpected files, or unusual spikes in CPU or bandwidth
+- Customers report odd emails "from" you
+
+## What to do if your site is hacked
+
+1. **Don't panic, and don't delete everything.** You'll need evidence to find how they got in.
+2. **Change every password:** CMS, hosting, FTP/SFTP, database, registrar and email. Turn on 2FA.
+3. **Contact your host.** Many will help scan or isolate the site.
+4. **Take a copy of the hacked site** for investigation.
+5. **Restore a clean backup** from before the hack, or have a professional clean the site.
+6. **Update everything** and remove the vulnerable plugin or theme that let them in.
+7. **Scan again** to confirm it's clean.
+8. **Check Google Search Console** for security issues and [request a review](https://support.google.com/webmasters/answer/9044101) once clean.
+9. **Notify customers** if personal data may have been exposed. Data protection laws may require it.
+10. **Fix the root cause** so it doesn't happen again.
+
+## A quick monthly security routine (20 minutes)
+
+- [ ] Apply updates after a backup
+- [ ] Run a malware scan
+- [ ] Review users and remove anyone who no longer needs access
+- [ ] Check Search Console for security issues
+- [ ] Confirm backups are running and stored off-site
+- [ ] Check SSL is valid
+
+This fits neatly into the broader [website maintenance checklist](/blog/website-maintenance-checklist/).
+
+## Related guides
+
+- [Website maintenance checklist](/blog/website-maintenance-checklist/): weekly, monthly and yearly tasks
+- [Free vs premium website themes](/blog/free-vs-premium-website-themes/): why nulled themes are dangerous
+- [What is a CDN?](/blog/what-is-a-cdn/): free firewall and DDoS protection
+- [Cheap vs premium hosting](/blog/cheap-hosting-vs-premium-hosting/): what security is included as you pay more
+
+> **Key takeaways**
+>
+> - Most hacks are automated and target known weaknesses, not specific businesses.
+> - Unique passwords plus 2FA on every account, including the domain registrar, stop most takeovers.
+> - Outdated and nulled plugins and themes are the biggest risk on WordPress.
+> - Keep off-site backups and test restoring them.
+> - SSL encrypts traffic but doesn't make a site secure on its own.
+
+Every [Themeix theme](https://themeix.com/) is built without bundled third-party plugins and kept updated for the latest platform versions, so your theme never becomes the weak point.

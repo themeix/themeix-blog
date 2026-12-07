@@ -1,0 +1,336 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from './PostCard.astro';
+import Pagination from './Pagination.astro';
+import {
+  type BlogPost,
+  type AuthorEntry,
+  type TagEntry,
+  estimateReadingTime,
+  resolvePostTags,
+  getPageUrl,
+} from '../lib/blog';
+
+export interface Props {
+  posts: BlogPost[];
+  totalPosts: number;
+  currentPage: number;
+  totalPages: number;
+  authorsMap: Map<string, AuthorEntry['data']>;
+  tagsMap: Map<string, TagEntry['data']>;
+  topTags: { slug: string; count: number; name: string }[];
+}
+
+const {
+  posts,
+  totalPosts,
+  currentPage,
+  totalPages,
+  authorsMap,
+  tagsMap,
+  topTags,
+} = Astro.props;
+
+const siteOrigin = 'https://themeix.com';
+const basePath = '/blog';
+const canonicalUrl = `${siteOrigin}${getPageUrl(basePath, currentPage)}`;
+const prevUrl = currentPage > 1 ? `${siteOrigin}${getPageUrl(basePath, currentPage - 1)}` : undefined;
+const nextUrl = currentPage < totalPages ? `${siteOrigin}${getPageUrl(basePath, currentPage + 1)}` : undefined;
+const pageTitle =
+  currentPage === 1
+    ? 'Themeix Blog - Web Design and Digital Growth Insights'
+    : `Themeix Blog - Page ${currentPage} - Web Design and Digital Growth Insights`;
+
+const breadcrumbs =
+  currentPage === 1
+    ? [
+        { name: 'Home', url: 'https://themeix.com/' },
+        { name: 'Blog', url: 'https://themeix.com/blog/' },
+      ]
+    : [
+        { name: 'Home', url: 'https://themeix.com/' },
+        { name: 'Blog', url: 'https://themeix.com/blog/' },
+        { name: `Page ${currentPage}`, url: canonicalUrl },
+      ];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description="Tutorials, guides, and insights on Ghost CMS, Tailwind CSS, Jekyll, Framer, WordPress, and modern web publishing from Themeix."
+  canonical={canonicalUrl}
+  prevUrl={prevUrl}
+  nextUrl={nextUrl}
+  schemaType="WebSite"
+  breadcrumbs={breadcrumbs}
+>
+  <!-- Compact Hero + Search Toolbar -->
+  <section class="bg-themeix-gradient border-b border-slate-100 py-8 md:py-10">
+    <div class="max-w-[1280px] mx-auto px-[15px]">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <h1 class="text-3xl md:text-4xl font-bold text-[#001f3f] leading-tight mb-2">
+            Themeix Blog &amp; Insights
+          </h1>
+          <p class="text-[15px] md:text-base font-medium text-[#475569]">
+            Tutorials, Ghost CMS guides, and web design strategies for modern publishers.
+          </p>
+        </div>
+
+        <!-- Compact Inline Search -->
+        <div class="relative w-full lg:w-80 shrink-0">
+          <input
+            id="blog-search"
+            type="search"
+            placeholder="Search articles..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-medium text-[#001f3f] placeholder:text-slate-400 focus:outline-none focus:border-[#2e4dfe] focus:ring-2 focus:ring-[#2e4dfe]/15"
+          />
+          <svg
+            class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+            />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Compact Topic Pills -->
+      <div class="flex flex-wrap items-center gap-2 mt-5">
+        {
+          topTags.map((tag) => (
+            <a
+              href={`/blog/tag/${tag.slug}/`}
+              class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-white/90 border border-slate-200/80 text-[#001f3f] hover:border-[#2e4dfe] hover:text-[#2e4dfe] transition-colors"
+            >
+              <span>{tag.name}</span>
+              <span class="text-slate-400">({tag.count})</span>
+            </a>
+          ))
+        }
+        <a
+          href="/blog/tags/"
+          class="inline-flex items-center px-2.5 py-1 text-xs font-semibold text-[#2e4dfe] hover:underline"
+        >
+          All tags &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Column Borderless Blog Grid -->
+  <section class="max-w-[1280px] mx-auto px-[15px] pt-10">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-7">
+      <div class="flex items-center gap-3">
+        <h2 id="articles-heading" class="text-xl md:text-2xl font-bold text-[#001f3f]">
+          Latest Articles <span class="text-slate-400 font-medium text-base">({totalPosts})</span>
+        </h2>
+        <button
+          id="clear-search-btn"
+          type="button"
+          class="hidden px-3 py-1 rounded-full text-xs font-semibold bg-[#e2e7ff] text-[#2e4dfe] hover:bg-[#2e4dfe] hover:text-white transition-colors"
+        >
+          Clear search
+        </button>
+      </div>
+      <a href="/blog/archive/" class="text-sm font-semibold text-[#2e4dfe] hover:underline">
+        View Archive &rarr;
+      </a>
+    </div>
+
+    <div id="posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-11">
+      {
+        posts.map((post) => {
+          const author = authorsMap.get(post.data.author);
+          const tags = resolvePostTags(post.data.tags, tagsMap);
+          return (
+            <div class="post-item">
+              <PostCard
+                slug={post.id}
+                title={post.data.title}
+                description={post.data.description}
+                pubDate={post.data.pubDate}
+                featuredImage={post.data.featuredImage}
+                featuredImageAlt={post.data.featuredImageAlt}
+                tags={tags}
+                author={author}
+                readingTime={estimateReadingTime(post.body)}
+              />
+            </div>
+          );
+        })
+      }
+    </div>
+
+    <div id="search-results-grid" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-11"></div>
+
+    <p id="no-results" class="hidden text-center py-12 text-[#475569] font-medium text-lg">
+      No articles matched your search. Try another keyword.
+    </p>
+
+    <Pagination currentPage={currentPage} totalPages={totalPages} basePath={basePath} />
+  </section>
+</BaseLayout>
+
+<script is:inline define:vars={{ totalPosts }}>
+  (function () {
+    const searchInput = document.getElementById('blog-search');
+    const heading = document.getElementById('articles-heading');
+    const clearBtn = document.getElementById('clear-search-btn');
+    const postsGrid = document.getElementById('posts-grid');
+    const searchGrid = document.getElementById('search-results-grid');
+    const paginationNav = document.getElementById('pagination-nav');
+    const noResults = document.getElementById('no-results');
+
+    let cachedIndex = null;
+    let loadingIndex = null;
+
+    function escHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderCard(item) {
+      const imgHtml = item.featuredImage
+        ? '<img src="' + escHtml(item.featuredImage) + '" alt="' + escHtml(item.featuredImageAlt) + '" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500" />'
+        : '<div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#e2e7ff] to-[#f2f4fb] text-[#2e4dfe] font-bold text-xl">Themeix</div>';
+
+      const tagsHtml = item.tags && item.tags.length
+        ? '<div class="flex flex-wrap gap-2 mb-2.5">' +
+          item.tags.map(function (t) {
+            return '<a href="/blog/tag/' + escHtml(t.slug) + '/" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#f2f4fb] text-[#2e4dfe] hover:bg-[#2e4dfe] hover:text-white transition-colors">' + escHtml(t.name) + '</a>';
+          }).join('') +
+          '</div>'
+        : '';
+
+      const descHtml = item.description
+        ? '<p class="text-[15px] font-medium text-[#475569] leading-relaxed line-clamp-2 mb-4 flex-1">' + escHtml(item.description) + '</p>'
+        : '';
+
+      const authorHtml = item.author
+        ? '<a href="/blog/author/' + escHtml(item.author.slug) + '/" class="inline-flex items-center gap-2 font-semibold text-[#001f3f] hover:text-[#2e4dfe] transition-colors"><img src="' + escHtml(item.author.avatar) + '" alt="' + escHtml(item.author.name) + '" width="22" height="22" class="w-5.5 h-5.5 rounded-full object-cover" /><span>' + escHtml(item.author.name) + '</span></a>'
+        : '<span class="font-semibold text-[#001f3f]">Themeix</span>';
+
+      const readingHtml = item.readingTime
+        ? '<span>&middot;</span><span>' + escHtml(item.readingTime) + '</span>'
+        : '';
+
+      return (
+        '<article class="group flex flex-col">' +
+          '<a href="/blog/' + escHtml(item.slug) + '/" class="block aspect-[2/1] rounded-2xl overflow-hidden bg-[#f5f5f7] mb-4">' +
+            imgHtml +
+          '</a>' +
+          '<div class="flex flex-col flex-1">' +
+            tagsHtml +
+            '<h2 class="text-xl font-bold text-[#001f3f] leading-snug mb-2 group-hover:text-[#2e4dfe] transition-colors line-clamp-2">' +
+              '<a href="/blog/' + escHtml(item.slug) + '/">' + escHtml(item.title) + '</a>' +
+            '</h2>' +
+            descHtml +
+            '<div class="flex items-center justify-between mt-auto text-xs font-medium text-[#475569]">' +
+              authorHtml +
+              '<div class="flex items-center gap-1.5">' +
+                '<time datetime="' + escHtml(item.pubDateISO) + '">' + escHtml(item.formattedDate) + '</time>' +
+                readingHtml +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</article>'
+      );
+    }
+
+    async function getSearchIndex() {
+      if (cachedIndex) return cachedIndex;
+      if (!loadingIndex) {
+        loadingIndex = fetch('/blog/api/search-index.json')
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            cachedIndex = data;
+            return data;
+          })
+          .catch(function () {
+            loadingIndex = null;
+            return [];
+          });
+      }
+      return loadingIndex;
+    }
+
+    async function runFilter() {
+      const q = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
+      const isSearching = q.length > 0;
+
+      if (clearBtn) {
+        clearBtn.classList.toggle('hidden', !isSearching);
+      }
+
+      if (!isSearching) {
+        if (postsGrid) postsGrid.classList.remove('hidden');
+        if (searchGrid) {
+          searchGrid.classList.add('hidden');
+          searchGrid.innerHTML = '';
+        }
+        if (paginationNav) paginationNav.classList.remove('hidden');
+        if (noResults) noResults.classList.add('hidden');
+        if (heading) {
+          heading.innerHTML = 'Latest Articles <span class="text-slate-400 font-medium text-base">(' + totalPosts + ')</span>';
+        }
+        return;
+      }
+
+      const index = await getSearchIndex();
+      // Re-check input in case user cleared while fetching
+      const latestQ = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
+      if (!latestQ) return;
+
+      const terms = latestQ.split(/\s+/).filter(Boolean);
+      const matches = index.filter(function (item) {
+        return terms.every(function (t) {
+          return item.search.includes(t);
+        });
+      });
+
+      if (postsGrid) postsGrid.classList.add('hidden');
+      if (paginationNav) paginationNav.classList.add('hidden');
+      if (searchGrid) {
+        searchGrid.innerHTML = matches.map(renderCard).join('');
+        searchGrid.classList.toggle('hidden', matches.length === 0);
+      }
+      if (heading) {
+        heading.innerHTML = 'Search Results <span class="text-slate-400 font-medium text-base">(' + matches.length + ')</span>';
+      }
+      if (noResults) {
+        noResults.classList.toggle('hidden', matches.length > 0);
+      }
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', runFilter);
+      searchInput.addEventListener('search', runFilter);
+      searchInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          runFilter();
+        }
+      });
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function () {
+        if (searchInput) {
+          searchInput.value = '';
+          searchInput.focus();
+        }
+        runFilter();
+      });
+    }
+  })();
+</script>

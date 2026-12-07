@@ -37,12 +37,8 @@ export default defineConfig({
   // noindex + canonical + meta-refresh page; also add real 301s at the proxy
   // (see REVERSE_PROXY.md).
   redirects: {
-    '/page/2/': '/blog/',
-    '/page/3/': '/blog/',
-    '/page/4/': '/blog/',
-    '/tag/ghost-cms/page/2/': '/blog/tag/ghost-cms/',
+    '/page/1/': '/blog/',
     '/tag/tutorial/page/2/': '/blog/tag/tutorial/',
-    '/author/nurullah/page/2/': '/blog/author/nurullah/',
     '/rss/': '/blog/rss.xml',
   },
   integrations: [
