@@ -7,12 +7,22 @@ import Footer from '../components/Footer.astro';
 export interface Props extends SEOProps {}
 
 const seoProps = Astro.props;
+// Same GTM container as themeix.com; only in production builds so local dev visits are not tracked.
+const GTM_ID = 'GTM-P2FWKSJ';
+const loadGtm = import.meta.env.PROD;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <SEOHead {...seoProps} />
+    {loadGtm && (
+      <script is:inline define:vars={{ GTM_ID }}>
+        window.addEventListener('load', function () {
+          (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',GTM_ID);
+        });
+      </script>
+    )}
   </head>
   <body class="min-h-screen flex flex-col bg-white text-[#5c6671] antialiased">
     <Header />
