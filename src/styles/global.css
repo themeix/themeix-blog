@@ -187,3 +187,19 @@
 .prose-themeix :where(code):not(:where(pre *, [class~="not-prose"], [class~="not-prose"] *))::after {
   content: none;
 }
+
+/* Anchor jumps land below the sticky header */
+.prose-themeix :where(h2, h3)[id] {
+  scroll-margin-top: 110px;
+}
+
+/* Table of contents: active section (set by the scroll spy) */
+.toc-link.is-active {
+  border-left-color: var(--color-primary);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+.toc-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}

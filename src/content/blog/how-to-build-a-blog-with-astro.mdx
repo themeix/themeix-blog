@@ -1,0 +1,379 @@
+---
+title: "How to Build a Blog with Astro: Step-by-Step Tutorial (2026)"
+description: "Build a fast Markdown blog with Astro 7 from scratch: content collections, post pages, tags, RSS feed and sitemap, then deploy it free. Every code sample is tested."
+pubDate: "2026-12-10T09:00:00.000Z"
+updatedDate: "2026-12-10T09:00:00.000Z"
+author: "nurullah"
+tags: ["astro", "tutorial"]
+featuredImage: "/blog/content/images/2026/12/how-to-build-a-blog-with-astro.webp"
+featuredImageAlt: "Build a blog with Astro: step-by-step tutorial with a content collection code sample"
+draft: false
+faqs:
+  - q: "Is Astro good for a blog?"
+    a: "Yes. Astro was built for content sites. Posts are Markdown or MDX files, every page is rendered to plain HTML at build time, and no JavaScript is sent to the browser unless you add it. That makes Astro blogs fast, cheap to host and easy for search engines to read."
+  - q: "Do I need to know JavaScript to build a blog with Astro?"
+    a: "You need the basics. Astro components look like HTML with a small script block on top, and most of the code in this tutorial can be copied as it is. Once the blog is set up, writing a post only means adding a Markdown file."
+  - q: "How long does it take to build an Astro blog?"
+    a: "Following this tutorial takes about 30 to 45 minutes for a working blog with post pages, tags, an RSS feed and a sitemap. Styling it to match your brand takes longer, which is why many people start from a theme."
+  - q: "Where can I host an Astro blog for free?"
+    a: "Cloudflare Pages, Netlify, Vercel and GitHub Pages all host static Astro sites for free. Connect your Git repository, set the build command to npm run build and the output folder to dist, and the host rebuilds the blog every time you push."
+  - q: "Should I use the official Astro blog template instead?"
+    a: "The official template (npm create astro@latest -- --template blog) is a good shortcut once you understand how it works. Building it yourself once, as in this tutorial, makes it much easier to change the template or a theme later."
+  - q: "Can I use MDX instead of Markdown?"
+    a: "Yes. Run npx astro add mdx and you can write posts as .mdx files with components inside them. The collection in this tutorial already accepts both .md and .mdx files."
+---
+Astro is one of the best tools for a blog in 2026. You write posts in Markdown, Astro turns them into plain HTML pages, and the finished site is fast enough to score near 100 in PageSpeed without any tuning. This blog runs on Astro too.
+
+In this tutorial you will build a complete blog from an empty folder: a post list, post pages, tag pages, an RSS feed and a sitemap. Then you will deploy it for free.
+
+> **Quick answer:** Create a project with `npm create astro@latest`, define a `blog` content collection in `src/content.config.ts`, put your Markdown posts in `src/content/blog/`, list them with `getCollection()` and render each one with `getStaticPaths()` and `render()`. Add `@astrojs/rss` and `@astrojs/sitemap`, then deploy the `dist` folder to any static host.
+
+*Tested in December 2026 with Astro 7.5, `@astrojs/rss` 4.0 and `@astrojs/sitemap` 3.7 on Node.js 22. Every code block below comes from a project we built and ran while writing this guide.*
+
+## What you'll build
+
+![The finished Astro blog post page with title, date, tag and Markdown content](/blog/content/images/2026/12/astro-blog-tutorial-finished-post.webp)
+
+| Page | URL | Built from |
+| --- | --- | --- |
+| Home with the latest posts | `/` | `src/pages/index.astro` |
+| One page per post | `/blog/hello-world/` | `src/pages/blog/[id].astro` |
+| One page per tag | `/tags/astro/` | `src/pages/tags/[tag].astro` |
+| RSS feed | `/rss.xml` | `src/pages/rss.xml.js` |
+| Sitemap | `/sitemap-index.xml` | `@astrojs/sitemap` |
+
+The design is deliberately plain so the code stays short. You can style it later, or start from a [ready-made Astro theme](https://themeix.com/product/category/astro-themes/?utm_source=blog&utm_medium=article&utm_campaign=astro-blog-tutorial).
+
+## What you need
+
+- **Node.js 22 or newer.** Check with `node -v`.
+- A code editor. VS Code with the official Astro extension gives you highlighting and type hints.
+- A terminal, and about 30 to 45 minutes.
+
+## Step 1: Create the Astro project
+
+Run this in the folder where you keep your projects:
+
+```bash
+npm create astro@latest my-blog -- --template minimal
+cd my-blog
+npm run dev
+```
+
+The setup asks whether to install dependencies and start a Git repository. Say yes to both. Open **http://localhost:4321** and you'll see an almost empty page. That's the point: we'll add every part ourselves so you know what each file does.
+
+Your project now looks like this:
+
+```text
+my-blog/
+├── astro.config.mjs     site settings and integrations
+├── package.json
+├── public/              files copied as they are (favicon, robots.txt)
+└── src/
+    └── pages/
+        └── index.astro  becomes the home page "/"
+```
+
+Every `.astro` file in `src/pages/` becomes a page. The file path is the URL.
+
+## Step 2: Define a content collection for posts
+
+A content collection tells Astro where your posts live and which fields each post must have. Create `src/content.config.ts`:
+
+```ts
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    pubDate: z.coerce.date(),
+    updatedDate: z.coerce.date().optional(),
+    tags: z.array(z.string()).default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { blog };
+```
+
+- `glob()` loads every `.md` and `.mdx` file in `src/content/blog/`.
+- The `schema` checks every post when you build. If a post is missing its title, the build stops and tells you which file is wrong, instead of publishing a broken page.
+- `z.coerce.date()` turns `2026-12-01` into a real date you can sort and format.
+- `draft: true` lets you keep unfinished posts in the folder without publishing them.
+
+## Step 3: Write your first posts
+
+Create `src/content/blog/hello-world.md`:
+
+```md
+---
+title: 'Hello, world'
+description: 'The first post on my new Astro blog.'
+pubDate: 2026-12-01
+tags: ['news']
+---
+
+Welcome to my new blog. It's built with **Astro**, so every page is plain HTML.
+
+## Why I picked Astro
+
+Pages load fast, posts are Markdown files, and hosting is free.
+```
+
+Add a second one, `src/content/blog/second-post.md`, with a different date and `tags: ['astro', 'tutorial']`, so the list and tag pages have something to show.
+
+The file name becomes the post's `id` and its URL: `hello-world.md` → `/blog/hello-world/`.
+
+## Step 4: Create a layout
+
+A layout is the HTML shell every page shares: `<head>`, header and styles. Create `src/layouts/BaseLayout.astro`:
+
+```astro
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = 'My Astro blog' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="application/rss+xml" title="My Astro blog" href="/rss.xml" />
+  </head>
+  <body>
+    <header>
+      <a href="/">My Astro blog</a>
+      <nav><a href="/">Home</a> · <a href="/rss.xml">RSS</a></nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  body { max-width: 42rem; margin: 0 auto; padding: 2rem 1rem; font-family: system-ui, sans-serif; line-height: 1.7; }
+  header { display: flex; justify-content: space-between; margin-bottom: 3rem; }
+  a { color: #2e4dfe; }
+  .meta { display: flex; gap: 0.75rem; color: #666; font-size: 0.9rem; }
+</style>
+```
+
+The `<slot />` is where each page's content goes. The canonical URL uses `Astro.site`, which you'll set in Step 8.
+
+## Step 5: List the posts on the home page
+
+Replace `src/pages/index.astro` with:
+
+```astro
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout title="My Astro blog" description="Notes and tutorials.">
+  <h1>Latest posts</h1>
+  <ul>
+    {posts.map((post) => (
+      <li>
+        <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+        <time datetime={post.data.pubDate.toISOString()}>
+          {post.data.pubDate.toLocaleDateString('en-US', { dateStyle: 'medium' })}
+        </time>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>
+```
+
+`getCollection('blog', filter)` returns every post that isn't a draft. We sort them newest first. The code between the `---` fences runs at build time, so none of it reaches the visitor's browser.
+
+## Step 6: Create a page for every post
+
+Create `src/pages/blog/[id].astro`. The square brackets make it a dynamic route: one file, one page per post.
+
+```astro
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article>
+    <h1>{post.data.title}</h1>
+    <p class="meta">
+      <time datetime={post.data.pubDate.toISOString()}>
+        {post.data.pubDate.toLocaleDateString('en-US', { dateStyle: 'long' })}
+      </time>
+      {post.data.tags.map((tag) => <a href={`/tags/${tag}/`}>#{tag}</a>)}
+    </p>
+    <Content />
+  </article>
+</BaseLayout>
+```
+
+- `getStaticPaths()` tells Astro which pages to build: one for each post, with the post passed in as a prop.
+- `render(post)` turns the Markdown into a `<Content />` component.
+
+Open http://localhost:4321/blog/hello-world/ and your first post is live.
+
+## Step 7: Add tag pages
+
+Tags help readers find related posts and give search engines more useful pages. Create `src/pages/tags/[tag].astro`:
+
+```astro
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const tags = [...new Set(posts.flatMap((post) => post.data.tags))];
+  return tags.map((tag) => ({
+    params: { tag },
+    props: { posts: posts.filter((post) => post.data.tags.includes(tag)) },
+  }));
+}
+
+const { tag } = Astro.params;
+const { posts } = Astro.props;
+---
+
+<BaseLayout title={`Posts tagged #${tag}`}>
+  <h1>#{tag}</h1>
+  <ul>
+    {posts.map((post) => <li><a href={`/blog/${post.id}/`}>{post.data.title}</a></li>)}
+  </ul>
+</BaseLayout>
+```
+
+We collect every unique tag from all posts, then build one page per tag with only the posts that use it. Keep tags lowercase and without spaces (`web-design`, not `Web Design`), because they become URLs.
+
+## Step 8: Set your site URL and add a sitemap
+
+Search engines need a sitemap, and both the sitemap and the RSS feed need your real domain. Add the official sitemap integration:
+
+```bash
+npx astro add sitemap
+```
+
+Then set `site` in `astro.config.mjs`:
+
+```js
+// @ts-check
+import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
+
+export default defineConfig({
+  site: 'https://example.com',
+  integrations: [sitemap()],
+});
+```
+
+Replace `https://example.com` with your domain. On the next build Astro writes `sitemap-index.xml` with every page on the site. Submit that URL in Google Search Console once the blog is live.
+
+## Step 9: Add an RSS feed
+
+RSS lets readers and newsletter tools follow your blog. Install the package:
+
+```bash
+npm install @astrojs/rss
+```
+
+Create `src/pages/rss.xml.js`:
+
+```js
+import rss from '@astrojs/rss';
+import { getCollection } from 'astro:content';
+
+export async function GET(context) {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return rss({
+    title: 'My Astro blog',
+    description: 'Notes and tutorials.',
+    site: context.site,
+    items: posts.map((post) => ({
+      title: post.data.title,
+      description: post.data.description,
+      pubDate: post.data.pubDate,
+      link: `/blog/${post.id}/`,
+    })),
+  });
+}
+```
+
+A file in `src/pages` that exports `GET` becomes an endpoint, so this one is served at `/rss.xml`. `context.site` is the `site` value from Step 8.
+
+## Step 10: Build and deploy
+
+Build the finished site:
+
+```bash
+npm run build
+npm run preview
+```
+
+`npm run build` writes plain HTML, CSS and XML into the `dist/` folder. `npm run preview` serves that folder so you can check it before it goes live. Our test blog built 6 pages in under a second.
+
+Push the project to GitHub, then connect the repository to a free static host:
+
+| Host | Build command | Output folder |
+| --- | --- | --- |
+| Cloudflare Pages | `npm run build` | `dist` |
+| Netlify | `npm run build` | `dist` |
+| Vercel | detected automatically | `dist` |
+| GitHub Pages | use the official `withastro/action` workflow | `dist` |
+
+From now on, publishing a post is: add a Markdown file, commit, push. The host rebuilds the blog in about a minute.
+
+## Common errors and how to fix them
+
+**`InvalidContentEntryDataError ... title: Required`**
+A post is missing a field the schema requires. The error names the file. Add the field, or make it optional in `content.config.ts` with `.optional()`.
+
+**`TypeError: Invalid URL` during the build**
+`site` isn't set in `astro.config.mjs`, so `new URL(..., Astro.site)` in the layout has no base URL. Add your domain as `site`.
+
+**A post doesn't show up**
+Check that the file is in `src/content/blog/`, ends in `.md` or `.mdx`, and doesn't have `draft: true`. Restart `npm run dev` if you created the folder while the server was running.
+
+**Changes to `astro.config.mjs` don't apply**
+Stop the dev server with <kbd>Ctrl</kbd> + <kbd>C</kbd> and run `npm run dev` again.
+
+## Where to go next
+
+- **Search:** add free, serverless site search in about ten minutes. See [How to Add Search to an Astro Site with Pagefind](/blog/how-to-add-search-to-astro-with-pagefind/).
+- **MDX:** run `npx astro add mdx` to use components such as callouts and galleries inside posts.
+- **Images:** use Astro's `<Image />` component from `astro:assets` to resize and convert images to WebP automatically.
+- **Design:** a theme gives you a finished design, authors, categories and SEO on top of the same structure. Compare options in [Best Free Astro Themes](/blog/best-free-astro-themes/), or see our [premium Astro themes](https://themeix.com/product/category/astro-themes/?utm_source=blog&utm_medium=article&utm_campaign=astro-blog-tutorial).
+- **Choosing a framework?** Read [Astro vs Next.js](/blog/astro-vs-nextjs/) to see when each one fits.
+
+## Final thoughts
+
+You now have a real blog: Markdown posts checked by a schema, post and tag pages, an RSS feed, a sitemap and free hosting. Nothing in it runs on a server, so there is nothing to patch, nothing to hack and almost nothing to pay. Start writing, and add features only when your readers need them.

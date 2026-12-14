@@ -1,0 +1,210 @@
+---
+title: "How to Add Search to an Astro Site with Pagefind (Free, No Server)"
+description: "Add fast, free site search to any static Astro site with Pagefind: install, index at build time, add a search page, tag filters and clean results. Tested on Astro 7."
+pubDate: "2026-12-12T09:00:00.000Z"
+updatedDate: "2026-12-12T09:00:00.000Z"
+author: "nurullah"
+tags: ["astro", "tutorial"]
+featuredImage: "/blog/content/images/2026/12/how-to-add-search-to-astro-with-pagefind.webp"
+featuredImageAlt: "Add search to your Astro site with Pagefind: search box with highlighted results"
+draft: false
+faqs:
+  - q: "What is Pagefind?"
+    a: "Pagefind is a free, open-source search library for static websites. It runs after your site is built, reads the HTML in your output folder and creates a small search index next to it. The search runs in the visitor's browser, so you need no server, database or paid search service."
+  - q: "Does Pagefind work with Astro?"
+    a: "Yes. Astro builds static HTML into the dist folder, and Pagefind indexes that folder. You add pagefind --site dist after astro build in your build script and add a search page that loads the Pagefind UI."
+  - q: "Why does Pagefind search not work in astro dev?"
+    a: "The search index is created after the build, in dist/pagefind. The dev server doesn't build the site, so that folder doesn't exist. Run npm run build and then npm run preview to test search locally."
+  - q: "Is Pagefind fast on large sites?"
+    a: "Yes. Pagefind splits the index into small chunks and the browser only downloads the chunks it needs for the words being searched, so a search usually loads a few dozen kilobytes even on sites with thousands of pages."
+  - q: "Is Pagefind better than Algolia for an Astro blog?"
+    a: "For most blogs and documentation sites, yes: it's free, needs no account or API keys, and the index always matches the last build. Algolia makes more sense for very large sites that need typo-tolerant search analytics, ranking rules or search across several sites."
+  - q: "Can I style the Pagefind search box?"
+    a: "Yes. The default UI uses CSS variables such as --pagefind-ui-primary, --pagefind-ui-text, --pagefind-ui-background, --pagefind-ui-border and --pagefind-ui-font, so you can match your brand with a few lines of CSS. For a fully custom design, use Pagefind's JavaScript API and build your own results list."
+---
+Static sites are fast because there's no server, and that's exactly why search is tricky: there's no database to query. The usual answers are a paid service like Algolia or a big JSON file that the browser downloads in full.
+
+**Pagefind** solves this better. It reads your built HTML, creates a search index split into small chunks, and the browser loads only the parts it needs for the words being typed. It's free, open source and needs no account. In this tutorial you'll add it to an Astro site in about ten minutes.
+
+> **Quick answer:** Run `npm install -D pagefind`, change your build script to `astro build && pagefind --site dist`, add `data-pagefind-body` to the element that holds your post content, and create a search page that loads `/pagefind/pagefind-ui.js` and calls `new PagefindUI({ element: '#search' })`. Test it with `npm run build && npm run preview`.
+
+*Tested in December 2026 with Astro 7.5 and Pagefind 1.6. We used the blog from our [Astro blog tutorial](/blog/how-to-build-a-blog-with-astro/), but the steps work on any Astro site that builds to static HTML.*
+
+![Pagefind search results in an Astro blog with highlighted matches and tag filters](/blog/content/images/2026/12/astro-pagefind-search-results.webp)
+
+## How Pagefind works
+
+1. `astro build` writes your site to `dist/` as normal.
+2. `pagefind --site dist` reads every HTML page in `dist/` and writes a search index to `dist/pagefind/`.
+3. Your search page loads Pagefind's small script. When someone types, it downloads only the index chunks that match their words and shows the results.
+
+Because the index is rebuilt on every build, search results always match what's published. There's nothing to sync and nothing to pay for.
+
+## What you need
+
+- An Astro site that builds static HTML (the default output). If you don't have one yet, follow [How to Build a Blog with Astro](/blog/how-to-build-a-blog-with-astro/) first.
+- Node.js 22 or newer.
+
+## Step 1: Install Pagefind
+
+```bash
+npm install -D pagefind
+```
+
+It's a dev dependency because it only runs at build time. Nothing from this package is added to your pages except the search files it generates.
+
+## Step 2: Run Pagefind after every build
+
+Open `package.json` and change the `build` script:
+
+```json
+{
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && pagefind --site dist",
+    "preview": "astro preview"
+  }
+}
+```
+
+Run `npm run build`. After Astro's output you'll see Pagefind's report:
+
+```text
+Running Pagefind v1.6.0 (Extended)
+  Indexed 1 language
+  Indexed 2 pages
+  Indexed 56 words
+```
+
+There's now a `dist/pagefind/` folder with the index and the search UI files. Your host uploads it with the rest of `dist/`, so you don't need to change your deploy settings.
+
+## Step 3: Tell Pagefind what to index
+
+By default Pagefind indexes the whole `<body>` of every page, including menus and footers. That fills your results with noise. Mark the element that holds the real content with `data-pagefind-body`.
+
+In `src/pages/blog/[id].astro`:
+
+```astro
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article data-pagefind-body>
+    <h1>{post.data.title}</h1>
+    <p class="meta" data-pagefind-ignore>
+      <time datetime={post.data.pubDate.toISOString()}>
+        {post.data.pubDate.toLocaleDateString('en-US', { dateStyle: 'long' })}
+      </time>
+      {post.data.tags.map((tag) => (
+        <a href={`/tags/${tag}/`} data-pagefind-filter="tag">#{tag}</a>
+      ))}
+    </p>
+    <Content />
+  </article>
+</BaseLayout>
+```
+
+Three attributes do the work:
+
+| Attribute | What it does |
+| --- | --- |
+| `data-pagefind-body` | Index only this element. Once any page uses it, pages without it (home, tag pages) are left out of search, which is usually what you want. |
+| `data-pagefind-ignore` | Skip this element's text. Without it, every result excerpt started with "December 5, 2026astrotutorial" in our test. |
+| `data-pagefind-filter="tag"` | Turn each tag into a filter. The tag text is still used for filtering even inside an ignored element. |
+
+The page title in results comes from the first `<h1>` automatically.
+
+## Step 4: Create the search page
+
+Create `src/pages/search.astro`:
+
+```astro
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Search" description="Search every post on this blog.">
+  <h1>Search</h1>
+  <div id="search"></div>
+
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      new PagefindUI({
+        element: '#search',
+        showSubResults: true,
+        showImages: false,
+      });
+    });
+  </script>
+</BaseLayout>
+```
+
+- `is:inline` tells Astro to leave these scripts exactly as written. Without it, Astro tries to bundle `/pagefind/pagefind-ui.js` at build time and fails, because that file only exists after Pagefind runs.
+- `showSubResults: true` also lists matching sections inside a post, linked to their headings.
+- `showImages: false` hides result thumbnails. Turn it on if your posts have featured images.
+
+Finally, add a link to the page in your header, for example `<a href="/search/">Search</a>`.
+
+## Step 5: Test it locally
+
+```bash
+npm run build
+npm run preview
+```
+
+Open http://localhost:4321/search/ and type a word from one of your posts. You should see results with the matches highlighted, matching sections underneath, and the tag filter on the left, as in the screenshot at the top of this post.
+
+> **Search shows nothing in `npm run dev`?** That's expected. The index is created after the build, so it doesn't exist while the dev server runs. Always test search with `build` + `preview`.
+
+## Step 6: Match your design
+
+The default UI is styled with CSS variables. Add them to your global styles:
+
+```css
+:root {
+  --pagefind-ui-primary: #2e4dfe;
+  --pagefind-ui-text: #1f2937;
+  --pagefind-ui-background: #ffffff;
+  --pagefind-ui-border: #e5e7eb;
+  --pagefind-ui-border-radius: 12px;
+  --pagefind-ui-font: inherit;
+}
+```
+
+For a dark theme, set the same variables inside your dark-mode selector. If you need a completely custom search box, Pagefind also has a JavaScript API (`pagefind.js`) that returns raw results for you to render yourself.
+
+## Optional: better results
+
+- **Boost important text.** Add `data-pagefind-weight="5"` to an element, such as a summary paragraph, to rank matches in it higher. Values go up to 10.
+- **Show extra details.** `data-pagefind-meta="date"` on an element saves its text as metadata you can show in results.
+- **Leave pages out.** Add `data-pagefind-ignore="all"` to content you never want indexed, or leave `data-pagefind-body` off pages such as legal notices.
+
+## If your site lives in a sub-folder
+
+If you set `base: '/blog'` in `astro.config.mjs`, the index is served from `/blog/pagefind/`. Update the two paths on the search page:
+
+```html
+<link href="/blog/pagefind/pagefind-ui.css" rel="stylesheet" />
+<script is:inline src="/blog/pagefind/pagefind-ui.js"></script>
+```
+
+Pagefind finds the rest of its files relative to the script, so nothing else changes.
+
+## Troubleshooting
+
+**`Indexed 0 pages`**
+Pagefind didn't find HTML in the folder you gave it. Check that the build script says `--site dist` and that Astro's output folder is `dist`.
+
+**Some pages are missing from results**
+Once any page has `data-pagefind-body`, pages without it aren't indexed. Add the attribute to those layouts too, or that's working as intended.
+
+**`PagefindUI is not defined`**
+The UI script didn't load before your code ran. Keep the `<script is:inline src=...>` tag above the script that calls `new PagefindUI`, and keep the `DOMContentLoaded` wrapper.
+
+**404 for `/pagefind/pagefind-ui.js` on the live site**
+Your host ran `astro build` instead of `npm run build`, so Pagefind never ran. Set the host's build command to `npm run build`.
+
+## Final thoughts
+
+With one dev dependency, one build-script change and one page, your static Astro site has fast, private search that costs nothing and never goes out of sync. It's the same approach we use for our theme documentation at [support.themeix.com](https://support.themeix.com).
+
+If you'd rather start with search, dark mode and SEO already built in, our [Astro themes](https://themeix.com/product/category/astro-themes/?utm_source=blog&utm_medium=article&utm_campaign=astro-pagefind-tutorial) include them out of the box.

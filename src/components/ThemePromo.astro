@@ -1,0 +1,118 @@
+---
+/**
+ * Sidebar marketing card for Themeix themes. Picks the offer that matches
+ * the post's topic (Astro, Ghost, Jekyll, HTML), else shows the whole store.
+ */
+interface Props {
+  tags?: string[];
+  class?: string;
+  /** Sidebar copy: drop the text line on very short screens so the TOC keeps room. */
+  compact?: boolean;
+}
+
+const { tags = [], class: className = '', compact = false } = Astro.props;
+const STORE = 'https://themeix.com';
+const utm = 'utm_source=blog&utm_medium=sidebar&utm_campaign=theme-promo';
+
+type Offer = {
+  eyebrow: string;
+  title: string;
+  text: string;
+  image: string;
+  imageAlt: string;
+  price?: string;
+  primary: { label: string; href: string };
+  secondary: { label: string; href: string };
+};
+
+const OFFERS: Record<string, Offer> = {
+  astro: {
+    eyebrow: 'Astro themes',
+    title: 'Launch a fast Astro site',
+    text: 'Blog, SaaS and business themes on Astro 7.',
+    image: '/images/product/meridian-travel-blog-astro-theme-cover.webp',
+    imageAlt: 'Meridian Astro theme preview',
+    price: 'From $29',
+    primary: { label: 'Browse Astro themes', href: '/product/category/astro-themes/' },
+    secondary: { label: 'Get the Astro bundle', href: '/bundles/astro-themes-bundle/' },
+  },
+  ghost: {
+    eyebrow: 'Ghost themes',
+    title: 'Themes by a Ghost Partner',
+    text: 'Publishing, membership and course themes.',
+    image: '/images/product/zora-ghost-blog-theme.webp',
+    imageAlt: 'Zora Ghost theme preview',
+    price: 'From $79',
+    primary: { label: 'Browse Ghost themes', href: '/product/category/ghost-themes/' },
+    secondary: { label: 'Get the Ghost bundle', href: '/bundles/ghost-themes-bundle/' },
+  },
+  jekyll: {
+    eyebrow: 'Jekyll themes',
+    title: 'Fast Jekyll themes',
+    text: 'Portfolio, blog and review site themes.',
+    image: '/images/product/topone-vpn-review-jekyll-theme-cover.webp',
+    imageAlt: 'TopOne Jekyll theme preview',
+    price: 'From $29',
+    primary: { label: 'Browse Jekyll themes', href: '/product/category/jekyll-themes/' },
+    secondary: { label: 'Get the Jekyll bundle', href: '/bundles/jekyll-themes-bundle/' },
+  },
+  html: {
+    eyebrow: 'HTML templates',
+    title: 'HTML templates, ready to ship',
+    text: 'Tailwind CSS templates, host anywhere.',
+    image: '/images/product/brandflow-html-site-template.webp',
+    imageAlt: 'Brandflow HTML template preview',
+    primary: { label: 'Browse HTML templates', href: '/product/category/html-templates/' },
+    secondary: { label: 'Get the HTML bundle', href: '/bundles/html-templates-bundle/' },
+  },
+  all: {
+    eyebrow: 'Themeix themes',
+    title: 'Premium website themes',
+    text: 'Ghost, Astro, Jekyll and HTML themes.',
+    image: '/images/product/meridian-travel-blog-astro-theme-cover.webp',
+    imageAlt: 'Themeix theme preview',
+    price: 'From $29',
+    primary: { label: 'Browse all themes', href: '/products/' },
+    secondary: { label: 'See bundles', href: '/bundles/' },
+  },
+};
+
+const slugs = tags.map((t) => t.toLowerCase());
+const key = ['astro', 'ghost', 'jekyll', 'html'].find((k) => slugs.some((s) => s.includes(k))) ?? 'all';
+const offer = OFFERS[key];
+const link = (path: string) => `${STORE}${path}?${utm}`;
+---
+
+<div class:list={['rounded-2xl border border-[#e2e7ff] bg-[#f2f4fb] p-3.5', className]}>
+  <a href={link(offer.primary.href)} class="group flex items-center gap-3">
+    <img
+      src={`${STORE}${offer.image}`}
+      alt={offer.imageAlt}
+      width="56"
+      height="56"
+      loading="lazy"
+      decoding="async"
+      class="h-14 w-14 shrink-0 rounded-lg border border-white bg-white object-cover object-top shadow-sm"
+    />
+    <span class="min-w-0">
+      <span class="flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-wider text-[#2e4dfe]">
+        {offer.eyebrow}
+        {offer.price && <span class="rounded-full bg-white px-1.5 py-px font-bold normal-case tracking-normal text-[#32a552]">{offer.price}</span>}
+      </span>
+      <span class="mt-0.5 block text-[15px] font-bold leading-snug text-[#001f3f] group-hover:text-[#2e4dfe]">{offer.title}</span>
+    </span>
+  </a>
+  <p class:list={['mt-2 text-[13px] font-medium leading-snug text-[#5c6671]', compact && '[@media(max-height:760px)]:hidden']}>
+    {offer.text} One-time price, free updates.
+  </p>
+  <a
+    href={link(offer.primary.href)}
+    class="mt-3 flex w-full items-center justify-center gap-1.5 rounded-full bg-[#2e4dfe] px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#1e3ae8]"
+  >
+    {offer.primary.label}
+    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+  </a>
+  <a href={link(offer.secondary.href)} class="mt-2 block text-center text-[12.5px] font-semibold text-[#001f3f] hover:text-[#2e4dfe]">
+    or {offer.secondary.label.charAt(0).toLowerCase() + offer.secondary.label.slice(1)} &rarr;
+  </a>
+</div>

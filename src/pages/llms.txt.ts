@@ -8,7 +8,7 @@ export const GET: APIRoute = async () => {
   const lines: string[] = [
     '# Themeix Blog',
     '',
-    '> Official blog of Themeix (https://themeix.com/), a Certified Ghost Partner crafting Tailwind CSS themes and templates for Ghost CMS, Jekyll, Framer, and HTML.',
+    '> Official blog of Themeix (https://themeix.com/), a Certified Ghost Partner crafting Tailwind CSS themes and templates for Ghost CMS, Astro, Jekyll and HTML. Product catalogue, prices and licenses: https://themeix.com/llms.txt',
     '',
     '## Main Links',
     '',
@@ -18,6 +18,8 @@ export const GET: APIRoute = async () => {
     '- [Blog Archive](https://themeix.com/blog/archive/)',
     '- [RSS Feed](https://themeix.com/blog/rss.xml)',
     '- [Full LLM Content](https://themeix.com/blog/llms-full.txt)',
+    '- [Themeix products for AI (llms.txt)](https://themeix.com/llms.txt)',
+    '- [Theme documentation](https://support.themeix.com)',
     '',
     '## Topics',
     '',

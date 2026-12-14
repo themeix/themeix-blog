@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
+import ThemePromo from '../components/ThemePromo.astro';
 import {
   getPublishedPosts,
   getAuthorsMap,
@@ -61,6 +62,11 @@ const formattedPub = post.data.pubDate.toLocaleDateString('en-US', {
   month: 'long',
   day: 'numeric',
 });
+const formattedUpdated = (post.data.updatedDate || post.data.pubDate).toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+});
 ---
 
 <BaseLayout
@@ -86,87 +92,109 @@ const formattedPub = post.data.pubDate.toLocaleDateString('en-US', {
   ]}
 >
   <article class="pb-16">
-    <!-- Article Header -->
-    <header class="bg-themeix-gradient border-b border-slate-100 py-10 md:py-12">
-      <div class="max-w-[1280px] mx-auto px-[15px]">
-        <div class="max-w-3xl">
-          <!-- Breadcrumb -->
-          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-medium text-[#5c6671] mb-5">
-            <a href="https://themeix.com/" class="hover:text-[#2e4dfe]">Home</a>
-            <span>/</span>
-            <a href="/blog/" class="hover:text-[#2e4dfe]">Blog</a>
+    <div class="max-w-[1280px] mx-auto px-[15px] pt-8 md:pt-10">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs font-medium text-[#5c6671] mb-6 md:mb-8">
+        <a href="https://themeix.com/" class="hover:text-[#2e4dfe]">Home</a>
+        <span>/</span>
+        <a href="/blog/" class="hover:text-[#2e4dfe]">Blog</a>
+        {
+          tags[0] && (
+            <>
+              <span>/</span>
+              <a href={`/blog/tag/${tags[0].slug}/`} class="hover:text-[#2e4dfe]">
+                {tags[0].name}
+              </a>
+            </>
+          )
+        }
+      </nav>
+
+      <div class="grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)] gap-10 xl:gap-16">
+        <!-- Left sidebar: table of contents + theme promo -->
+        <aside class="hidden lg:block">
+          <div class="sticky top-24 flex max-h-[calc(100vh-7rem)] flex-col gap-5">
             {
-              tags[0] && (
-                <>
-                  <span>/</span>
-                  <a href={`/blog/tag/${tags[0].slug}/`} class="hover:text-[#2e4dfe]">
-                    {tags[0].name}
-                  </a>
-                </>
+              tocHeadings.length > 0 && (
+                <nav aria-label="Table of contents" class="flex min-h-[13rem] flex-col rounded-[20px] border border-slate-200/80 bg-white p-5">
+                  <p class="mb-3 text-[11px] font-bold uppercase tracking-wider text-[#001f3f]">On this page</p>
+                  <div class="toc-scroll -mr-2 min-h-0 overflow-y-auto pr-2" data-toc-scroll>
+                    <ul class="toc-list space-y-0.5 border-l border-slate-200 text-[14px] font-medium">
+                  {tocHeadings.map((h) => (
+                    <li>
+                      <a
+                        href={`#${h.slug}`}
+                        data-toc-link={h.slug}
+                        class:list={[
+                          'toc-link -ml-px block border-l-2 border-transparent py-1.5 pr-2 leading-snug text-[#5c6671] transition-colors hover:text-[#2e4dfe]',
+                          h.depth === 3 ? 'pl-7 text-[13px]' : 'pl-4',
+                        ]}
+                      >
+                        {h.text}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                  </div>
+                </nav>
               )
             }
-          </nav>
+            <ThemePromo tags={post.data.tags} class="shrink-0" compact />
+          </div>
+        </aside>
 
-          <!-- Tags -->
-          {
-            tags.length > 0 && (
-              <div class="flex flex-wrap gap-2 mb-4">
-                {tags.map((t) => (
+        <!-- Main column -->
+        <div class="min-w-0 max-w-[780px]">
+          <header>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] font-semibold text-[#5c6671]">
+              {
+                tags[0] && (
                   <a
-                    href={`/blog/tag/${t.slug}/`}
+                    href={`/blog/tag/${tags[0].slug}/`}
                     class="px-3 py-1 rounded-full text-xs font-semibold bg-[#e2e7ff] text-[#2e4dfe] hover:bg-[#2e4dfe] hover:text-white transition-colors"
                   >
-                    {t.name}
+                    {tags[0].name}
                   </a>
-                ))}
-              </div>
-            )
-          }
+                )
+              }
+              <span>{readingTime}</span>
+              <span class="text-slate-300">&bull;</span>
+              <time datetime={post.data.pubDate.toISOString()}>{formattedPub}</time>
+            </div>
 
-          <h1 class="text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#001f3f] leading-[1.15] mb-4">
-            {post.data.title}
-          </h1>
+            <h1 class="mt-4 text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#001f3f] leading-[1.15]">
+              {post.data.title}
+            </h1>
 
-          {
-            post.data.description && (
-              <p class="text-lg font-medium text-[#475569] leading-relaxed mb-6">
-                {post.data.description}
-              </p>
-            )
-          }
+            {
+              post.data.description && (
+                <p class="mt-4 text-lg font-medium text-[#475569] leading-relaxed">
+                  {post.data.description}
+                </p>
+              )
+            }
 
-          <!-- Author & Meta -->
-          <div class="flex flex-wrap items-center gap-4 pt-1 text-sm font-medium text-[#475569]">
             <a
               href={`/blog/author/${author.slug}/`}
-              class="inline-flex items-center gap-2.5 font-semibold text-[#001f3f] hover:text-[#2e4dfe] transition-colors"
+              class="mt-6 inline-flex items-center gap-3 rounded-full border border-slate-200 bg-white py-1.5 pl-1.5 pr-5 transition-colors hover:border-[#2e4dfe]"
             >
               <img
                 src={author.avatar}
                 alt={author.name}
                 width="36"
                 height="36"
-                class="w-9 h-9 rounded-full object-cover border border-slate-200"
+                class="w-9 h-9 rounded-full object-cover"
               />
-              <span>{author.name}</span>
+              <span class="leading-tight">
+                <span class="block text-sm font-bold text-[#001f3f]">{author.name}</span>
+                <span class="block text-xs font-medium text-[#5c6671]">Updated {formattedUpdated}</span>
+              </span>
             </a>
-            <span class="text-slate-300">&bull;</span>
-            <time datetime={post.data.pubDate.toISOString()}>{formattedPub}</time>
-            <span class="text-slate-300">&bull;</span>
-            <span>{readingTime}</span>
-          </div>
-        </div>
-      </div>
-    </header>
+          </header>
 
-    <!-- Body + TOC Grid (TOC aligned from the very top) -->
-    <div class="max-w-[1280px] mx-auto px-[15px] pt-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-        <!-- Main Content -->
-        <div class="lg:col-span-8">
           {
             post.data.featuredImage && (
-              <div class="mb-8 rounded-2xl overflow-hidden border border-slate-200/80 bg-[#f5f5f7]">
+              <div class="mt-8 rounded-2xl overflow-hidden border border-slate-200/80 bg-[#f5f5f7]">
                 <img
                   src={post.data.featuredImage}
                   alt={post.data.featuredImageAlt || post.data.title}
@@ -179,7 +207,37 @@ const formattedPub = post.data.pubDate.toLocaleDateString('en-US', {
             )
           }
 
-          <div class="prose prose-lg prose-themeix max-w-none">
+          <!-- Mobile table of contents -->
+          {
+            tocHeadings.length > 0 && (
+              <details class="group mt-8 rounded-[20px] border border-slate-200/80 bg-white lg:hidden">
+                <summary class="flex cursor-pointer list-none items-center justify-between px-5 py-4 text-sm font-bold text-[#001f3f] [&::-webkit-details-marker]:hidden">
+                  <span>On this page <span class="font-medium text-[#5c6671]">({tocHeadings.length} sections)</span></span>
+                  <svg class="h-5 w-5 text-[#5c6671] transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                </summary>
+                <div class="px-5 pb-4">
+                  <ul class="toc-list space-y-0.5 border-l border-slate-200 text-[14px] font-medium">
+                  {tocHeadings.map((h) => (
+                    <li>
+                      <a
+                        href={`#${h.slug}`}
+                        data-toc-link={h.slug}
+                        class:list={[
+                          'toc-link -ml-px block border-l-2 border-transparent py-1.5 pr-2 leading-snug text-[#5c6671] transition-colors hover:text-[#2e4dfe]',
+                          h.depth === 3 ? 'pl-7 text-[13px]' : 'pl-4',
+                        ]}
+                      >
+                        {h.text}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                </div>
+              </details>
+            )
+          }
+
+          <div class="prose prose-lg prose-themeix max-w-none mt-10" data-toc-source>
             <Content />
             {
               faqs.length > 0 && (
@@ -195,6 +253,25 @@ const formattedPub = post.data.pubDate.toLocaleDateString('en-US', {
               )
             }
           </div>
+
+          {
+            tags.length > 0 && (
+              <div class="mt-12 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-6">
+                <span class="mr-1 text-sm font-bold text-[#001f3f]">Topics:</span>
+                {tags.map((t) => (
+                  <a
+                    href={`/blog/tag/${t.slug}/`}
+                    class="px-3 py-1 rounded-full text-xs font-semibold bg-[#e2e7ff] text-[#2e4dfe] hover:bg-[#2e4dfe] hover:text-white transition-colors"
+                  >
+                    {t.name}
+                  </a>
+                ))}
+              </div>
+            )
+          }
+
+          <!-- Theme promo on mobile and tablet -->
+          <ThemePromo tags={post.data.tags} class="mt-10 lg:hidden" />
 
           <!-- Author Box -->
           <div class="mt-14 p-6 md:p-8 rounded-[20px] bg-[#f2f4fb] border border-[#e2e7ff] flex flex-col sm:flex-row items-start sm:items-center gap-5">
@@ -241,31 +318,6 @@ const formattedPub = post.data.pubDate.toLocaleDateString('en-US', {
             </div>
           </div>
         </div>
-
-        <!-- Sticky Sidebar TOC -->
-        {
-          tocHeadings.length > 0 && (
-            <aside class="hidden lg:block lg:col-span-4">
-              <div class="sticky top-28 p-6 rounded-[20px] border border-slate-200/80 bg-white">
-                <h2 class="text-sm font-bold uppercase tracking-wider text-[#001f3f] mb-4">
-                  Table of Contents
-                </h2>
-                <ul class="space-y-3 text-[15px] font-medium">
-                  {tocHeadings.map((h) => (
-                    <li class={h.depth === 3 ? 'pl-3.5' : ''}>
-                      <a
-                        href={`#${h.slug}`}
-                        class="block text-[#475569] hover:text-[#2e4dfe] transition-colors leading-relaxed"
-                      >
-                        {h.text}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </aside>
-          )
-        }
       </div>
     </div>
   </article>
@@ -296,3 +348,63 @@ const formattedPub = post.data.pubDate.toLocaleDateString('en-US', {
     )
   }
 </BaseLayout>
+
+<script>
+  // Scroll spy: highlight the heading the reader is in, in every TOC on the page.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];
+  const ids = [...new Set(links.map((a) => a.dataset.tocLink!))];
+  const headings = ids
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => el !== null);
+  const scroller = document.querySelector<HTMLElement>('[data-toc-scroll]');
+  const OFFSET = 130;
+  let current = '';
+  let ticking = false;
+
+  const setActive = (id: string) => {
+    if (id === current) return;
+    current = id;
+    for (const a of links) {
+      const on = a.dataset.tocLink === id;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    }
+    // Keep the active link visible inside the sidebar without moving the page.
+    const active = scroller?.querySelector<HTMLElement>(`[data-toc-link="${CSS.escape(id)}"]`);
+    if (scroller && active) {
+      const top = active.offsetTop - scroller.offsetTop;
+      if (top < scroller.scrollTop || top + active.offsetHeight > scroller.scrollTop + scroller.clientHeight) {
+        scroller.scrollTo({ top: top - scroller.clientHeight / 3, behavior: 'smooth' });
+      }
+    }
+  };
+
+  const update = () => {
+    ticking = false;
+    if (!headings.length) return;
+    let id = headings[0].id;
+    for (const h of headings) {
+      if (h.getBoundingClientRect().top - OFFSET <= 0) id = h.id;
+      else break;
+    }
+    // At the very bottom, the last heading may never reach the top.
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+      id = headings[headings.length - 1].id;
+    }
+    setActive(id);
+  };
+
+  const onScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  };
+
+  if (headings.length) {
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
+  }
+</script>
