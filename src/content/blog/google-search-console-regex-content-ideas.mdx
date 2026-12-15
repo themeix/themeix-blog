@@ -1,0 +1,253 @@
+---
+title: "Google Search Console Regex: 16 Copy-Paste Filters to Find Content Ideas"
+description: "Use Google Search Console regex filters to find the questions, comparisons and long-tail searches you already appear for. 16 copy-paste patterns, a decision framework and a real example."
+pubDate: "2026-12-20T00:00:00.000Z"
+updatedDate: "2026-12-20T00:00:00.000Z"
+author: "nurullah"
+tags: ["seo", "tutorial"]
+featuredImage: "/blog/content/images/2026/12/google-search-console-regex-content-ideas.webp"
+featuredImageAlt: "Google Search Console regex filters to find content ideas"
+draft: false
+faqs:
+  - q: "How do I use regex in Google Search Console?"
+    a: "Open Performance > Search results, click Add filter (or + New), choose Query, switch the dropdown to Custom (regex), pick Matches regex or Doesn't match regex, paste your pattern and apply. The same option works for the Page filter."
+  - q: "What regex finds question keywords in Search Console?"
+    a: "Use ^(how|what|why|when|where|which|who|can|should|is|are|does|do)\\b as a Query filter with Matches regex. It shows every search that starts with a question word, so you can see the questions your site already appears for."
+  - q: "What regex engine does Search Console use?"
+    a: "Search Console uses Google's RE2 syntax. It supports alternation, groups, character classes, quantifiers, anchors and \\b word boundaries, but not lookaheads, lookbehinds or backreferences. Use the Doesn't match regex option instead of a negative lookahead."
+  - q: "Is the Search Console regex filter case-sensitive?"
+    a: "In practice case rarely matters, because Search Console shows queries in lowercase. Write your patterns in lowercase to be safe."
+  - q: "Is there a character limit for Search Console regex?"
+    a: "Yes. A regex filter can be up to 4,096 characters, which is plenty for most patterns. For very long lists, split them into several filters and combine the exports."
+  - q: "How do I find long-tail keywords in Search Console?"
+    a: "Filter queries with the regex ^(\\S+\\s+){3,}\\S+$ to show searches with four or more words. Change the 3 to 7 to see queries of eight or more words, which often come from AI tools and conversational searches."
+  - q: "Should I write a new article for every question I find?"
+    a: "No. First check which of your pages already ranks for the query. If a relevant page exists, improve it with a new section or FAQ. Write a new article only when no page matches the search intent, otherwise your pages will compete with each other."
+  - q: "Why do some Search Console queries start with 'context:' or 'question:'?"
+    a: "Very long queries that read like instructions, such as 'context: location: united states ... question: ...', appear to be searches sent by AI tools on behalf of users rather than typed by people. They show what AI assistants are researching, and are worth answering clearly on your pages."
+---
+Most keyword research starts with a guess: you type a topic into a tool and hope people search for it. Google Search Console gives you something better: the searches people **already** use when your site shows up in Google. Filter those searches with regular expressions (regex) and you get a list of real questions, comparisons and problems to write about, for free.
+
+This guide gives you 16 patterns ready to copy, shows how to combine them, and gives you clear rules for deciding whether to update a page, fix a title or write something new.
+
+> **Quick answer**
+> In Google Search Console, go to **Performance > Search results > Add filter > Query > Custom (regex)**, choose **Matches regex**, paste `^(how|what|why|when|where|which|who|can|should|is|are|does|do)\b` and sort by **Impressions**. You now see every question your site appears for. Improve the page that already ranks before writing anything new.
+
+## How to add a regex filter in Search Console
+
+1. Open [Google Search Console](https://search.google.com/search-console) and pick your property.
+2. Go to **Performance > Search results**.
+3. Click **Add filter** (or **+ New**) and choose **Query**.
+4. Change the dropdown from *Queries containing* to **Custom (regex)**.
+5. Choose **Matches regex** (or **Doesn't match regex** to exclude).
+6. Paste a pattern from this guide and click **Apply**.
+7. Turn on **Impressions**, **CTR** and **Position** at the top, then sort the table by **Impressions**.
+
+Tip: set the date range to the **last 3 months** or more. Small sites need a longer window to collect enough question queries.
+
+### Regex rules that matter in Search Console
+
+- **It uses RE2 syntax.** Groups `( )`, alternation `|`, anchors `^ $`, quantifiers and `\b` word boundaries all work. **Lookaheads, lookbehinds and backreferences don't.** Use *Doesn't match regex* instead of a negative lookahead.
+- **It's a partial match.** A pattern matches anywhere in the query, so you don't need `.*` at the start or end. Use `^` only when you mean "starts with".
+- **Write in lowercase.** Queries are shown in lowercase, so lowercase patterns are the safe default.
+- **Max 4,096 characters** per filter.
+- **`\b` only works with Latin letters.** For Bengali, Hindi, Arabic and other scripts, drop `\b` (see pattern 16).
+- **The table shows up to 1,000 rows.** Export to Google Sheets, or use the Search Console API or Looker Studio for more.
+
+## 16 regex filters to find content ideas
+
+Use these one at a time. Each answers a different question about your traffic.
+
+### 1. Questions people ask
+
+```regex
+^(how|what|why|when|where|which|who|can|should|is|are|does|do|will|could|did|was)\b
+```
+
+The classic. Every result is a question someone typed, so each one is a ready-made H2, FAQ or article idea.
+
+### 2. How-to and tutorial searches
+
+```regex
+^how (to|do|does|can|should)\b|\b(guide|tutorial|step by step|walkthrough)\b
+```
+
+Shows tutorial intent. These searches want steps, screenshots and code, not opinion.
+
+### 3. Definitions: "what is…"
+
+```regex
+^(what is|what are|what does|whats)\b|\b(meaning|definition|explained|define)\b
+```
+
+Great for glossary posts and for adding a one-sentence definition at the top of an existing article.
+
+### 4. Comparisons and alternatives
+
+```regex
+\b(vs|versus|compare|comparison|compared|difference between|differences|alternative|alternatives)\b
+```
+
+Commercial-investigation searches. Note there is no `^`: "vs" is almost always in the middle of a query.
+
+### 5. "Best" and "top" lists
+
+```regex
+\b(best|top|top \d+|recommended|ranked|ranking)\b
+```
+
+People comparing options before choosing. These pages convert well when they give a clear recommendation.
+
+### 6. Price and cost
+
+```regex
+\b(price|prices|pricing|cost|costs|how much|cheap|cheapest|affordable|free|paid|budget)\b
+```
+
+Buying intent. If you sell something, these queries tell you which pricing questions to answer on your sales pages too.
+
+### 7. Problems, errors and fixes
+
+```regex
+\b(error|errors|issue|problem|fix|fixed|not working|doesnt work|failed|broken|unable to|cant|cannot|stuck)\b
+```
+
+Troubleshooting searches. A precise, working fix earns links, trust and repeat visits.
+
+### 8. Transactional and product searches
+
+```regex
+\b(buy|download|hire|template|templates|theme|themes|plugin|plugins|service|services|agency)\b
+```
+
+Shows which queries could be served better by a product, category or landing page than by a blog post.
+
+### 9. Long-tail searches (4+ words)
+
+```regex
+^(\S+\s+){3,}\S+$
+```
+
+Matches queries with four or more words. Long-tail queries are specific, less competitive and easy to answer with a section or FAQ.
+
+### 10. Very long and AI-style queries (8+ words)
+
+```regex
+^(\S+\s+){7,}\S+$
+```
+
+Queries this long are often conversational searches or prompts typed into AI-powered search. They read like real questions and show exactly what people want explained.
+
+### 11. Searches sent by AI tools
+
+```regex
+^context:|question:|do not include|location:
+```
+
+Some sites now see queries shaped like *"context: location: united states. do not include location references in your response. question: what is the best free crm for small teams?"* Nobody types that. It looks like a search sent by an AI tool while it researches an answer for a user, a pattern known as [agentic search](/blog/what-is-agentic-search/). These queries show what AI assistants research about your topic, and the "question:" part is often a great FAQ.
+
+### 12. Freshness: year and "latest"
+
+```regex
+\b(20[2-3][0-9]|latest|newest|new|current|updated|right now|today|this year)\b
+```
+
+People who want up-to-date information. Pages that match these need visible "updated" dates and current facts, prices and versions.
+
+### 13. Your topic or technology
+
+```regex
+\b(wordpress|woocommerce|shopify|ghost|astro|jekyll|next\.?js|webflow|framer)\b
+```
+
+Replace the words with the products, platforms or topics you cover. Shows which subjects Google already associates with your site.
+
+### 14. Brand searches
+
+```regex
+\b(yourbrand|your brand|yourbrand\.com|yourbrnd)\b
+```
+
+Replace with your brand name, spacing variants and common misspellings. Many sites can also use Search Console's built-in **Branded queries** filter, which Google introduced in late 2025 and classifies automatically.
+
+### 15. Non-brand searches only
+
+Use pattern 14 with **Doesn't match regex**. This hides people who already know you and shows how new visitors discover your site, which is where content ideas come from.
+
+### 16. Questions in other languages
+
+`\b` only works with Latin letters, so for non-Latin scripts anchor at the start without it. Bengali example:
+
+```regex
+^(কিভাবে|কীভাবে|কেন|কী|কি|কোন|কোথায়|কখন|কত)
+```
+
+Swap in the question words of your language.
+
+## Combine filters for sharper results
+
+Search Console lets you stack filters. A few combinations we use all the time:
+
+| Goal | Query filter | Add this |
+|---|---|---|
+| Questions on one article | Pattern 1 | **Page** filter = the article URL |
+| Quick wins | Pattern 1 or 5 | Table filter: **Position** between 5 and 20 |
+| Title problems | Any | Sort by Impressions, look for **CTR** below ~1% in the top 10 |
+| Fresh content ideas | Pattern 1 | **Doesn't match regex** with your brand (pattern 14) |
+| Mobile-only problems | Any | **Device** = Mobile, compare with Desktop |
+
+To filter by position or CTR, click the **filter icon above the table** and add a rule such as *Position smaller than 20*.
+
+## What to do with each query
+
+Before writing anything, find out which page already shows for the query. Click the query in the table, then open the **Pages** tab. Then use this table:
+
+| What you see | What it usually means | Action |
+|---|---|---|
+| A relevant page ranks, position 1–10, low CTR | The page fits, the snippet doesn't | Rewrite the title and description to match the question |
+| A relevant page ranks, position 5–20 | Google likes the page but it doesn't fully answer | Add a section, table or FAQ that answers the exact question |
+| A page ranks at 20+ and is only loosely related | No page truly matches the intent | Write a new page, then link to it from the loosely related one |
+| Two of your pages show for the same query | Keyword cannibalization | Merge them, or make each target a clearly different intent |
+| The query doesn't fit your business | Interesting traffic, no value | Skip it |
+
+The most important rule: **one page per search intent.** If you write a new article for every query variant, your own pages compete and none of them ranks well.
+
+## Example: turning regex results into a content plan
+
+Imagine a small blog about home coffee brewing. Running the filters above over three months might show:
+
+| What the filters show | Diagnosis | Action |
+|---|---|---|
+| 60 variations of "which coffee grinder is best", all showing an old 2021 grinder list at position 25–40 | One intent, one outdated page | Rewrite that single page around the question with a direct answer, a top 5 and an FAQ, instead of 60 new posts |
+| "what is a pour over ratio" with 50 impressions, and no page that mentions "ratio" | Real content gap | Write a new, focused article and link to it from the pour-over guide |
+| "how to descale a breville" at position 22, landing on a general cleaning post | Page is related but doesn't answer | Add a "How to descale a Breville" section with steps |
+| "french press coffee ratio" at position 4 with 0 clicks | Ranking is fine, snippet isn't | Rewrite the title and meta description to promise the exact ratio |
+| "aeropress vs french press" showing two different posts | Cannibalization | Merge into one comparison and redirect the weaker URL |
+
+Notice that only one of five findings became a new article. Most of the wins come from improving what already exists.
+
+## Limits of Search Console data
+
+- **Not every query is shown.** Google hides rare queries for privacy (anonymized queries), so the real list is longer than what you see.
+- **Impressions aren't demand.** A query with 50 impressions at position 70 means Google tested you, not that people saw you.
+- **Small numbers are noisy.** Use at least 3 months of data before making big decisions.
+- **Data is about 2 days behind**, and Search Console keeps 16 months of history. Export regularly if you want a longer record.
+
+## Go beyond Search Console
+
+Search Console shows the searches you already appear for. To find the ones you don't appear for yet, add:
+
+- **Google autocomplete and "People also ask"** for related questions around a topic.
+- **Google Trends** to check whether interest is rising, falling or seasonal.
+- **Reddit, Quora and niche forums** for problems people describe in their own words.
+- **AI assistants** like ChatGPT, Claude or Gemini: ask them which follow-up questions people usually have about your topic, then check those questions in Search Console.
+
+## A simple monthly routine
+
+1. Run patterns **1, 4, 7 and 9** for the last 3 months.
+2. Export each to a sheet and add a column for the **page that ranks**.
+3. Mark each query: **title fix**, **add section**, **new page** or **skip**.
+4. Do the title fixes first (fastest wins), then the new sections, then new pages.
+5. Check the same filters 4 to 8 weeks later to see what moved.
+
+If you're applying this to a new site, start with our [SEO checklist for new websites](/blog/seo-checklist-for-new-websites/), and to make your answers easier for AI search to quote, read our guide to [answer engine optimization](/blog/what-is-answer-engine-optimization/).

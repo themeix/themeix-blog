@@ -106,6 +106,11 @@ G = {
  'bag': f'<path d="M-16 -8 H16 L14 20 H-14 Z" {W}/><path d="M-7 -8 V-12 a7 7 0 0 1 14 0 V-8" {W}/>',
  'clock': f'<circle r="20" {W}/><path d="M0 -10 V0 L8 6" {W}/>',
  'cursor': '<path d="M-10 -16 L14 6 L3 7 L9 19 L4 21 L-2 9 L-10 16 Z" fill="#fff" stroke="#0a1a8c" stroke-width="2.5" stroke-linejoin="round"/>',
+ 'search': f'<circle cx="-5" cy="-5" r="13" {W}/><path d="M5 5 L18 18" {W} stroke-width="6"/>',
+ 'doc': f'<path d="M-14 -20 H6 L15 -11 V20 H-14 Z" {W}/><path d="M-7 -4 H8 M-7 5 H8 M-7 13 H3" {W} stroke-width="3.5"/>',
+ 'spark': '<path d="M0 -20 L5 -5 L20 0 L5 5 L0 20 L-5 5 L-20 0 L-5 -5 Z" fill="#fff"/>',
+ 'pen': f'<path d="M-15 15 L-12 3 L8 -17 L17 -8 L-3 12 Z M4 -13 L13 -4" {W}/>',
+ 'play': '<path d="M-10 -16 L16 0 L-10 16 Z" fill="#fff"/>',
 }
 
 def gl(name, x=0, y=0, s=1.0, sw=4.5):
@@ -549,6 +554,100 @@ def post_wp_astro():          # centred headline, migration scene below
                  + pill(600, 560, 'KEEP YOUR SEO', '#fff', BLUE, 24) + sparkles([('+', 100, 260), ('o', 1110, 260)]),
                  tint='bright', glow=(600, 420))
 
+# ------------------------------------------------------------------ heroes for the third batch
+def hero_agent_loop(cx, cy):
+    """Search bar on top, AI core in the middle, four orbiting steps joined by a dashed loop."""
+    bar = (f'<g transform="translate({cx-230},{cy-245})" filter="url(#sh)"><rect width="460" height="64" rx="32" fill="#fff"/>'
+           f'{gl("search", 40, 32, 0.75).replace("#fff", BLUE)}'
+           f'<text x="74" y="41" {SANS} font-size="21" font-weight="700" fill="{NAVY}">Best CRM for a 5-person agency?</text></g>')
+    ring = f'<circle cx="{cx}" cy="{cy+40}" r="150" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="14 12" stroke-opacity="0.85"/>'
+    arrows = ''.join(f'<g transform="translate({cx},{cy+40}) rotate({a})"><path d="M-12 -160 L4 -150 L-12 -140" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>' for a in (45, 135, 225, 315))
+    core = (f'<g filter="url(#sh)"><circle cx="{cx}" cy="{cy+40}" r="70" fill="#fff"/></g>'
+            f'<circle cx="{cx}" cy="{cy+40}" r="56" fill="{BLUE}"/>' + gl('spark', cx, cy+40, 1.6)
+            + f'<text x="{cx}" y="{cy+138}" {C} font-size="24" fill="#fff" text-anchor="middle" letter-spacing="2">AI AGENT</text>')
+    steps = ''
+    for (dx, dy, g, label, fill) in [(0, -150, 'gear', 'PLAN', NAVY), (150, 0, 'globe', 'SEARCH', BLUE), (0, 150, 'doc', 'READ', BLUE), (-150, 0, 'check', 'ANSWER', '#22c55e')]:
+        x, y = cx + dx, cy + 40 + dy
+        steps += circ(x, y, 40, g, fill=fill)
+        lx = x + (-62 if dx < 0 else 62)
+        ly = y + (70 if dy > 0 else 9)
+        if dy > 0:
+            lx = x
+        anchor = 'end' if dx < 0 else ('middle' if dy > 0 else 'start')
+        steps += f'<text x="{lx}" y="{ly}" {C} font-size="26" fill="#fff" text-anchor="{anchor}" letter-spacing="1">{label}</text>'
+    return bar + ring + arrows + core + steps
+
+def hero_three_ai(y):
+    """Three assistant cards (generic glyphs, no brand logos)."""
+    out = ''
+    for i, (name, sub, g, fill, badge) in enumerate([
+        ('CHATGPT', 'All-round · voice · images', 'spark', BLUE, 'ALL-ROUNDER'),
+        ('CLAUDE', 'Writing · coding · long docs', 'pen', NAVY, 'WRITING + CODE'),
+        ('GEMINI', 'Google apps · video · research', 'play', BLUE, 'GOOGLE + VIDEO')]):
+        x = 135 + i * 330
+        tilt = (-3, 0, 3)[i]
+        out += (f'<g transform="translate({x},{y + (0 if i == 1 else 18)}) rotate({tilt})" filter="url(#sh)"><rect width="270" height="230" rx="24" fill="#fff"/>'
+                f'<circle cx="135" cy="70" r="44" fill="{fill}"/>{gl(g, 135, 70, 1.15)}'
+                f'<text x="135" y="152" {C} font-size="38" fill="{NAVY}" text-anchor="middle">{name}</text>'
+                f'<text x="135" y="180" {SANS} font-size="15" font-weight="600" fill="#64748b" text-anchor="middle">{esc(sub)}</text>'
+                f'<g transform="translate(135,212)"><rect x="-82" y="-17" width="164" height="34" rx="17" fill="{YEL if i == 1 else "#e0e7ff"}"/>'
+                f'<text y="7" {C} font-size="18" fill="{NAVY}" text-anchor="middle" letter-spacing="1">{badge}</text></g></g>')
+    vs = ''.join(f'<g transform="translate({x},{y+115})"><circle r="26" fill="{YEL}" stroke="{NAVY}" stroke-width="4"/>'
+                 f'<text y="9" {C} font-size="24" fill="{NAVY}" text-anchor="middle">VS</text></g>' for x in (435, 765))
+    return out + vs
+
+def hero_blog_templates(x, y):
+    """Three stacked blog-template cards labelled by platform."""
+    def card(px, py, tilt, label, accent, hero_fill):
+        return (f'<g transform="translate({px},{py}) rotate({tilt})" filter="url(#sh)"><rect width="300" height="250" rx="20" fill="#fff"/>'
+                f'<circle cx="24" cy="22" r="5" fill="#f87171"/><circle cx="40" cy="22" r="5" fill="{YEL}"/><circle cx="56" cy="22" r="5" fill="#4ade80"/>'
+                f'<rect x="18" y="42" width="264" height="92" rx="12" fill="{hero_fill}"/>'
+                f'<rect x="18" y="148" width="200" height="14" rx="7" fill="{NAVY}" fill-opacity="0.85"/>'
+                f'<rect x="18" y="172" width="250" height="10" rx="5" fill="#c7d2fe"/><rect x="18" y="190" width="220" height="10" rx="5" fill="#c7d2fe"/>'
+                f'<g transform="translate(150,226)"><rect x="-78" y="-17" width="156" height="34" rx="17" fill="{accent}"/>'
+                f'<text y="7" {C} font-size="19" fill="{NAVY if accent == YEL else "#fff"}" text-anchor="middle" letter-spacing="2">{label}</text></g></g>')
+    return (card(x, y + 120, -7, 'JEKYLL', NAVY, '#e0e7ff') + card(x + 120, y + 60, -2, 'ASTRO', BLUE, '#c7d2fe')
+            + card(x + 240, y, 4, 'GHOST', YEL, BLUE))
+
+def post_agentic_search():    # text left, agent loop right
+    h, _ = headline([('WHAT IS', 'big'), ('AGENTIC', 'hl'), ('SEARCH', 'dark'), ('AI THAT SEARCHES FOR YOU', 'small')], max_w=470, accent='cyan')
+    return frame(dots(40, 520, 7, 4) + logo() + h + hero_agent_loop(880, 300)
+                 + sparkles([('+', 1160, 560), ('o', 600, 560), ('+', 1150, 150)]), tint='deep', glow=(880, 340))
+
+def post_chatgpt_claude_gemini():   # centred headline, three cards below
+    h, _ = headline([('CHATGPT VS CLAUDE', 'big'), ('VS GEMINI', 'hl')], x=620, align='center', y_top=30, max_w=660, accent='yellow')
+    return frame(dots(40, 160, 5, 5) + dots(1090, 160, 6, 5) + logo(60, 40, 0.7) + h + hero_three_ai(300)
+                 + sparkles([('+', 90, 300), ('o', 1110, 300)]), tint='indigo', glow=(600, 440))
+
+def post_blog_templates():    # template cards left, text right
+    h, _ = headline([('BEST FREE', 'big'), ('BLOG', 'hl'), ('TEMPLATES', 'dark'), ('TO START A BLOG', 'small')], x=1140, align='right', max_w=440, accent='yellow')
+    return frame(dots(600, 520, 6, 4) + logo(980, 40) + h + hero_blog_templates(40, 110)
+                 + pill(470, 80, '★ 100% FREE', YEL, NAVY, 24) + sparkles([('+', 620, 300), ('o', 70, 70)]),
+                 tint='bright', glow=(330, 330))
+
+def hero_regex_filter(x, y):
+    """Search Console-style filter card with a regex and matching question rows."""
+    rows = [('how to fix 404 errors', 92), ('what is a cdn', 74), ('which theme is best', 61), ('why is my site slow', 48)]
+    out = (f'<g transform="translate({x},{y})" filter="url(#sh)"><rect width="500" height="370" rx="24" fill="#fff"/>'
+           f'<text x="28" y="48" {SANS} font-size="15" font-weight="800" fill="#64748b" letter-spacing="1.5">QUERY · CUSTOM (REGEX)</text>'
+           f'<rect x="28" y="64" width="444" height="54" rx="12" fill="{NAVY}"/>'
+           f'<text x="46" y="99" font-family="Menlo, Consolas, monospace" font-size="21" font-weight="700" fill="{YEL}">^(how|what|why|which)\\b</text>'
+           f'<text x="28" y="154" {SANS} font-size="14" font-weight="800" fill="#64748b" letter-spacing="1">QUERIES</text>'
+           f'<text x="472" y="154" {SANS} font-size="14" font-weight="800" fill="#64748b" letter-spacing="1" text-anchor="end">IMPRESSIONS</text>')
+    for i, (q, w) in enumerate(rows):
+        yy = 186 + i * 46
+        out += (f'<rect x="28" y="{yy-24}" width="444" height="38" rx="10" fill="{"#eef2ff" if i == 0 else "#f8fafc"}"/>'
+                f'<text x="44" y="{yy}" {SANS} font-size="19" font-weight="700" fill="{NAVY}">{q}</text>'
+                f'<rect x="{456 - w}" y="{yy-12}" width="{w}" height="12" rx="6" fill="{BLUE if i == 0 else "#a5b4fc"}"/>')
+    out += '</g>'
+    return out + circ(x + 478, y + 20, 36, 'search', fill=BLUE)
+
+def post_gsc_regex():         # filter card left, text right
+    h, _ = headline([('SEARCH CONSOLE', 'big'), ('REGEX', 'hl'), ('FILTERS', 'dark'), ('FIND CONTENT IDEAS FREE', 'small')], x=1140, align='right', max_w=470, accent='cyan')
+    return frame(dots(600, 520, 6, 4) + logo(980, 40) + h + hero_regex_filter(40, 140)
+                 + pill(285, 80, '16 COPY-PASTE PATTERNS', YEL, NAVY, 22) + sparkles([('+', 620, 300), ('o', 60, 560)]),
+                 tint='deep', glow=(320, 330))
+
 POSTS = {
  'best-website-builders-for-small-businesses': post_builders,
  'wordpress-vs-shopify': post_wp_shopify,
@@ -568,6 +667,10 @@ POSTS = {
  'seo-checklist-for-new-websites': post_seo_checklist,
  'website-security-checklist-for-small-businesses': post_security,
  'how-to-migrate-wordpress-to-astro': post_wp_astro,
+ 'what-is-agentic-search': post_agentic_search,
+ 'chatgpt-vs-claude-vs-gemini': post_chatgpt_claude_gemini,
+ 'best-free-blog-templates': post_blog_templates,
+ 'google-search-console-regex-content-ideas': post_gsc_regex,
 }
 
 def build(slug):

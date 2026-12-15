@@ -1,46 +1,196 @@
 ---
-title: "How to Add the Best Fade Effect on Page Load?"
-description: "Learn add the best fade effect on page load? with this step-by-step guide. Get practical tips, best practices, and expert advice to achieve your goals quickly and efficiently."
+title: "How to Make Elements Fade In After Page Load (CSS and JavaScript)"
+description: "How to make a page or individual elements fade in after loading: copy-paste CSS fade-in, staggered fades, fade in on scroll with JavaScript or pure CSS, without hurting speed or SEO."
 pubDate: "2021-06-14T00:00:00.000Z"
-updatedDate: "2026-05-20T01:58:41.000Z"
+updatedDate: "2026-12-15T09:00:00.000Z"
 author: "nurullah"
 tags: ["tutorial"]
 featuredImage: "/blog/content/images/2026/05/how-to-add-fade-effect-on-page-load.webp"
-featuredImageAlt: "How to Add the Best Fade Effect on Page Load?"
+featuredImageAlt: "How to make elements fade in after page load with CSS"
 draft: false
+faqs:
+  - q: "How do I make elements of a page fade in after loading?"
+    a: "Give the elements a CSS animation that goes from opacity 0 to 1, for example animation: fade-in 0.6s ease-out both, and define @keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }. The animation runs automatically when the page loads, with no JavaScript. Add animation-delay to each element to fade them in one after another."
+  - q: "How do I fade in elements when they scroll into view?"
+    a: "Use an IntersectionObserver in JavaScript to add a class such as is-visible when an element enters the viewport, and put the opacity transition on that class. Modern browsers can also do it in pure CSS with animation-timeline: view()."
+  - q: "Does a fade-in effect hurt SEO or page speed?"
+    a: "It can if you fade in the whole body or the main hero image, because the page looks blank for a moment and Largest Contentful Paint can get worse. Keep fades short (under 0.6 seconds), do not fade the main headline or hero image, and make sure content is still visible if JavaScript fails."
+  - q: "Can I fade in a page with only CSS?"
+    a: "Yes. A CSS @keyframes animation from opacity 0 to opacity 1 on the element runs on page load with no JavaScript, and works in every modern browser without vendor prefixes."
 ---
-If you are looking for a self-invoking transition fade effect then you should use [CSS 3 Animations](https://developer.mozilla.org/en-US/docs/Web/CSS/animation?ref=themeix.com). You don't need to use any javascript or hard html markup to achieve that. Anyone can add the fade effect easily by using the following ticks.
+A soft fade-in makes a page feel polished. Done badly, it makes the page feel slow. This guide shows the right way to make a page, or individual elements, fade in after loading, with copy-paste code for each case.
 
-##### **Use the following css to add fade effect on page load.**
+> **Quick answer**
+> Add this CSS and put the `fade-in` class on any element you want to fade in after the page loads. No JavaScript needed.
+>
+> ```css
+> .fade-in { animation: fade-in 0.6s ease-out both; }
+> @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+> ```
 
+## 1. Fade in elements after the page loads (CSS only)
+
+This is the simplest and fastest method. The browser starts the animation as soon as the element is rendered.
+
+```html
+<h2 class="fade-in">Our latest themes</h2>
+<p class="fade-in">Hand-built themes for Ghost, Jekyll and Astro.</p>
 ```
+
+```css
+.fade-in {
+  animation: fade-in 0.6s ease-out both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+```
+
+The `both` keyword keeps the element invisible until the animation starts and fully visible after it ends. Vendor prefixes like `-webkit-` and `-moz-` are no longer needed: every current browser supports plain `animation` and `@keyframes`.
+
+### Fade in and slide up
+
+A small movement makes the fade feel more natural:
+
+```css
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up {
+  animation: fade-up 0.6s ease-out both;
+}
+```
+
+Animate only `opacity` and `transform`. They run on the GPU and do not cause layout shifts, so they will not hurt your Core Web Vitals.
+
+## 2. Fade in elements one after another (staggered)
+
+To make a list of cards or features appear one by one, add a growing `animation-delay`:
+
+```css
+.stagger > * {
+  animation: fade-up 0.5s ease-out both;
+}
+.stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger > *:nth-child(2) { animation-delay: 0.15s; }
+.stagger > *:nth-child(3) { animation-delay: 0.25s; }
+.stagger > *:nth-child(4) { animation-delay: 0.35s; }
+```
+
+Or set the delay from the HTML with a CSS variable, which scales to any number of items:
+
+```html
+<ul class="stagger">
+  <li style="--i: 0">Fast</li>
+  <li style="--i: 1">Responsive</li>
+  <li style="--i: 2">SEO friendly</li>
+</ul>
+```
+
+```css
+.stagger > * {
+  animation: fade-up 0.5s ease-out both;
+  animation-delay: calc(var(--i, 0) * 100ms);
+}
+```
+
+## 3. Fade in elements when they scroll into view (JavaScript)
+
+Elements lower on the page should fade in when the visitor reaches them, not on load when nobody can see them. An `IntersectionObserver` does this efficiently:
+
+```html
+<section class="reveal">…</section>
+<section class="reveal">…</section>
+```
+
+```css
+/* Only hide elements when JavaScript is running */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+```
+
+```html
+<script>
+  document.documentElement.classList.add('js');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target); // animate once
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+</script>
+```
+
+The `.js` class matters: if the script fails or is blocked, the content stays visible instead of being stuck at `opacity: 0`.
+
+## 4. Fade in on scroll with pure CSS
+
+Newer browsers support scroll-driven animations, so you can skip JavaScript entirely. Wrap it in `@supports` so other browsers just show the content:
+
+```css
+@supports (animation-timeline: view()) {
+  .reveal-css {
+    animation: fade-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+```
+
+## 5. Fade in the whole page on load
+
+You can fade the entire page, but we do not recommend it on content sites:
+
+```css
 body {
- 
-    -webkit-animation: fadein 2s; / Safari, Chrome and Opera > 12.1 /
-       -moz-animation: fadein 2s; / Firefox < 16 /
-        -ms-animation: fadein 2s; / Internet Explorer /
-         -o-animation: fadein 2s; / Opera < 12.1 /
-            animation: fadein 2s;
-}
-@keyframes fadein {
-    from { opacity: 0; }
-    to   { opacity: 1; }
-}
-/ Firefox < 16 /
-@-moz-keyframes fadein {
-    from { opacity: 0; }
-    to   { opacity: 1; }
-}
-/ Safari, Chrome and Opera > 12.1 /
-@-webkit-keyframes fadein {
-    from { opacity: 0; }
-    to   { opacity: 1; }
-}
-/ Internet Explorer /
-@-ms-keyframes fadein {
-    from { opacity: 0; }
-    to   { opacity: 1; }
+  animation: fade-in 0.3s ease-out both;
 }
 ```
 
-It will support all modern browsers and Internet Explorer 10 (and later).
+A full-page fade hides your content for a moment, which can delay Largest Contentful Paint and make the site feel slower. If you want it, keep it at 0.3 seconds or less. A better alternative is to show the header and headline instantly and fade in the sections below. For smooth transitions *between* pages, look at the CSS View Transitions API instead.
+
+## Respect reduced motion
+
+Some visitors turn on "reduce motion" in their system settings. Turn the animations off for them:
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  .fade-in,
+  .fade-up,
+  .stagger > *,
+  .reveal-css {
+    animation: none;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+```
+
+## Fade-in best practices
+
+- **Keep it short:** 0.3–0.6 seconds feels smooth; anything over 1 second feels slow.
+- **Don't fade your main headline or hero image.** They are usually your LCP element.
+- **Animate only `opacity` and `transform`** to avoid layout shifts.
+- **Make content visible without JavaScript.**
+- **Use it sparingly.** If everything fades, nothing stands out.
+
+If your site feels slow even without animations, see [why your website is slow](/blog/why-is-my-website-so-slow/) and our guide to [Core Web Vitals](/blog/core-web-vitals-explained/).
